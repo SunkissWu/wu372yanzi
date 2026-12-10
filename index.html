@@ -1534,7 +1534,6 @@ function checkVoyage239(mission,selected,hours){
   if(options.some(option=>option.hours<=mission.deadline&&option.cost<ship.cost))return 'cost';
   return 'complete';
 }
-const previewMissions239=new URLSearchParams(location.search).get('mathPreview')==='1';
 const board239=document.createElement('button');
 board239.type='button';board239.textContent='商人的航海委託';
 board239.hidden=true;
@@ -1577,7 +1576,7 @@ board239.onclick=()=>{
   $('exit').onclick=()=>{animation?.cancel();close()};
 };
 function tickVoyage239(){
-  const visible=previewMissions239&&!modal&&!room217&&!inCave&&state.region===voyage239.regionId&&
+  const visible=!modal&&!room217&&!inCave&&state.region===voyage239.regionId&&
     Math.hypot(player.position.x-voyage239.x,player.position.z-voyage239.z)<3.5;
   board239.hidden=!visible;
 }
@@ -1625,7 +1624,7 @@ const mathLocations240={
   ratio:'比例梯田觀景點',speed:'港口商人公告欄'
 };
 function goToMath240(id,mission){
-  if(!previewMissions239||room217||inCave)return;
+  if(room217||inCave)return;
   close();
   if(state.region!==id){state.region=id;regionLook()}
   player.position.set(mission.x,0,mission.z);
@@ -1635,7 +1634,7 @@ function goToMath240(id,mission){
   else openMath240(id);
 }
 function refreshMissions240(){
-  const active=previewMissions239&&!modal&&!room217&&!inCave;
+  const active=!modal&&!room217&&!inCave;
   const current=missions240[state.region];
   if(active&&current&&mathRuns240.get(state.region)?.complete&&!mathMarks240.has(state.region))markMission240(state.region,current);
   mathJournal240.hidden=!active;
@@ -1664,7 +1663,7 @@ function markMission240(id,mission){
 }
 function openMath240(id){
   const mission=missions240[id];
-  if(!previewMissions239||!mission||state.region!==id||room217||inCave)return;
+  if(!mission||state.region!==id||room217||inCave)return;
   const run=mathRuns240.get(id)||{...missionSchema240,attempts:0,complete:false};
   mathRuns240.set(id,run);
   open('<h2 id="mathTitle240"></h2><p id="mathScenario240"></p><div id="mathWork240"></div><p id="mathResult240" role="status"></p><button id="mathCheck240">驗算</button> <button id="mathHint240">提示</button> <button id="mathReset240">重置操作</button> <button id="exit">返回</button>');
@@ -1736,7 +1735,7 @@ function openMath240(id){
 }
 mathEntry240.onclick=()=>{if(!mathEntry240.hidden)openMath240(state.region)};
 mathJournal240.onclick=()=>{
-  if(!previewMissions239||modal||room217||inCave)return;
+  if(modal||room217||inCave)return;
   open('<h2>情境任務日誌</h2><p>選擇任務即可前往地標，並開啟操作面板。</p><div id="mathJournalRows240"></div><button id="exit">返回</button>');
   for(const [id,mission] of Object.entries({...missions240,speed:{...voyage239,id:voyage239.missionId,name:'商人的航海委託',topic:voyage239.mathTopic}})){
     const region=regions.find(r=>r.id===id);
