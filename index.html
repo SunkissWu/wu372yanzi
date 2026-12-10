@@ -102,6 +102,15 @@ body.menu-open #menuToggle{visibility:hidden}body.menu-open #hud,body.menu-open 
 #menuToggle,#hudToggle225,#mapToggle,#social224>button,#jumpBtn,#potion229{background:linear-gradient(#fff2ce,#ebc16c);color:#25382b;border:1px solid #fff3d0;border-radius:14px;box-shadow:0 2px 5px #16352455;font-weight:700}
 #action{border-color:#ffe0a0}
 #artReadout235{position:fixed;z-index:6;left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(4px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 20px);padding:4px 7px;color:var(--art-paper);background:#19372de8;border:1px solid #ebc16ca8;border-radius:8px;font:11px/1.4 system-ui,sans-serif;pointer-events:none}
+.avatarLayout{display:grid;gap:14px;align-items:start;margin:10px 0 16px}
+.avatarFields{display:grid;gap:10px}
+.avatarFields label{display:grid;grid-template-columns:3em minmax(0,1fr);align-items:center;gap:8px}
+.avatarFields input,.avatarFields select{min-width:0;width:100%;box-sizing:border-box}
+.avatarPreview{min-width:0;margin:0;padding:10px;background:#e6eedf;border:1px solid #becdb5;border-radius:14px;text-align:center}
+.avatarPreview figcaption{font-weight:700;overflow-wrap:anywhere}
+.avatarPreview button{min-height:44px}
+.avatarPreview button[aria-pressed=true]{background:#28503d;color:#fff0cb}
+@media (min-width:600px){.avatarLayout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 #careerSuccess237{position:fixed;top:12%;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:12px;align-items:center;padding:12px;background:#234a37;color:#faf7ef;border:2px solid var(--career-accent);border-radius:14px;animation:career237 .35s ease-out}
 @keyframes career237{from{opacity:0;translate:0 -16px}}
 @media(prefers-reduced-motion:reduce){#careerSuccess237{animation:none}}
@@ -134,8 +143,24 @@ body.menu-open #menuToggle{visibility:hidden}body.menu-open #hud,body.menu-open 
 #mathWork240 label input,#mathWork240 label select{display:block;width:100%;min-height:40px;font-size:16px}
 #mathWork240 .mathAllocation241{margin:.45em 0 0;font-weight:700}
 #mathState241{margin-bottom:0}
-body.mathModal240 #modal{pointer-events:none}
+.rewardCard245{margin:8px 0 12px;padding:9px 12px;border:1px solid #bdc9af;border-radius:12px;background:#e7efdf;color:#244d3d}
+.rewardCard245 p{margin:2px 0 7px}
+.mathWaterBar243{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;width:min(100%,270px);margin:4px 0 8px}
+.mathWaterBar243 span{height:12px;border:1px solid #4c7780;border-radius:3px;background:#f6f3ea}
+.mathWaterBar243 .filled{background:#4d97aa}
+.mathFleet243{width:100%;border-collapse:collapse;margin:8px 0;font-size:.91em}
+.mathFleet243 th,.mathFleet243 td{padding:6px 3px;text-align:left;border-bottom:1px solid #c9c0a5}
+.mathFleet243 tr[aria-selected=true]{background:#e1eadb}
+#mathWork240 input[type=range]{accent-color:#3d796d;width:100%;min-height:44px}
+body.mathModal240 #modal{pointer-events:none;background:rgba(20,41,32,.075)}
 body.mathModal240 #panel{pointer-events:auto}
+body.mathModal240 #exit{position:sticky;bottom:0;min-height:44px}
+body.mathModal240 :is(#hud,#mapbox,#menuToggle,#interaction225,#action,#jumpBtn,#skillBtn,#potion229,#hint,#joystick,#companion237,#toast,#artReadout235){visibility:hidden}
+body.mathPanelCollapsed242 #panel{display:none}
+#mathCamera242{position:fixed;z-index:25;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}
+#mathCamera242 button{min-height:44px;min-width:44px;padding:4px 7px;pointer-events:auto;color:#234a37;background:#faf7ef;border:1px solid #ebc16c;border-radius:10px;font-size:14px}
+#mathCamera242 button[aria-pressed=true]{background:#234a37;color:#faf7ef}
+
 @media (max-width:799px){
   body.mathModal240 #modal{align-items:flex-end}
   body.mathModal240 #panel{max-height:64dvh}
@@ -152,11 +177,15 @@ body.mathModal240 #panel{pointer-events:auto}
 .mathCircle240{height:94px;width:94px;display:grid;place-items:center;text-align:center;border:2px solid #508d81;border-radius:50%;font-size:12px;margin:8px 0}
 .mathCircle240.view1{background:linear-gradient(transparent 48%,#ebc16c 48%,#ebc16c 52%,transparent 52%)}
 .mathCircle240.view2{border:4px dashed #408777}
-@media (orientation:landscape) and (min-width:800px){
-  body.mathModal240 #modal{justify-content:flex-end;background:#14292045}
-  body.mathModal240 #panel{width:min(480px,50vw)}
+@media (orientation:landscape) and (min-width:760px){
+  body.mathModal240 #modal{justify-content:flex-end;align-items:center}
+  body.mathModal240 #panel{width:min(480px,44vw);max-height:calc(var(--vv-h,100dvh) - 18px)}
 }
-</style><div id="heal229" aria-hidden="true"></div><div id="hurt227" aria-hidden="true"></div><div id="hud"><div id="hudHead225"><h1>齊思傳說：智慧之境</h1><button id="hudToggle225" type="button" aria-label="展開角色詳細資訊" aria-expanded="false">＋</button></div><small>V2.2.41 beta 歡樂交流進階版・雲端冒險</small><div id="stats"></div><div id="health" aria-label="生命值"><span></span></div><progress id="xp" value="0" max="100"></progress><div id="jobline"></div><div id="safeStatus"></div><div id="regionLine"></div><div id="version">V2.2.41 beta</div><div id="cloudStatus21"></div><div id="hudDetail225" hidden><div id="gear"></div><div id="questTrack"></div><div id="petHud226"></div></div></div><button id="menuToggle" aria-expanded="false">☰ 選單</button><div id="top" role="dialog" aria-label="冒險者選單" aria-modal="true"><header id="menuHead224"><button id="menuBack224" type="button" hidden>‹ 返回</button><strong id="menuTitle224">冒險者選單</strong><button id="menuClose224" type="button" aria-label="關閉選單">✕</button></header><div id="menuScroll224"><div id="menuGrid224"><button type="button" class="cat224" data-group="explore"><span aria-hidden="true">🧭</span><span><b>冒險探索</b><small>地圖・任務・圖鑑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="role"><span aria-hidden="true">⚔</span><span><b>角色養成</b><small>裝備・轉職・技能樹・坐騎・時裝</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="shop"><span aria-hidden="true">⚒</span><span><b>商店與工坊</b><small>裝備・寵物・鍛造・附魔・兌換</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="study"><span aria-hidden="true">📖</span><span><b>智慧學習</b><small>單元・星星・錯題・安心練習</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="honor"><span aria-hidden="true">🏆</span><span><b>英雄榮耀</b><small>英雄榜・稱號・里程碑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="settings"><span aria-hidden="true">⚙</span><span><b>系統設定</b><small>存檔・畫質・鏡頭</small></span><span aria-hidden="true">›</span></button></div><section class="group224" id="group-explore" hidden><button id="worldBtn">智慧群島地圖</button><button id="questBtn">任務日誌</button><button id="atlas228">怪物探索圖鑑</button><button id="goals228">冒險里程碑</button></section><section class="group224" id="group-role" hidden><button id="avatarBtn">角色創建</button><button id="bag">背包</button><button id="jobBtn">轉職公會</button></section><section class="group224" id="group-shop" hidden><button id="shop">裝備商店</button><button id="forge21">鐵匠強化／補給</button><button id="pets221">寵物夥伴</button><button id="craft221">森林工匠・鍛造</button><button id="relic211">群島戰利品・裝備兌換</button></section><section class="group224" id="group-study" hidden><label for="unit">練習數學單元</label><select id="unit"><option value="all">混合數學</option><option value="circle">圓面積與圓周</option><option value="speed">速率</option><option value="factor">因數倍數</option><option value="fraction">分數運算</option><option value="ratio">比例</option></select><button id="learnBtn">學習星星／錯題</button></section><section class="group224" id="group-honor" hidden><button id="heroes211">英雄榜</button><button id="titles221">成就／稱號</button></section><section class="group224" id="group-settings" hidden><button id="cloud21">帳號／雲端存檔</button><button id="help">操作說明</button><button id="quality">畫質：標準畫質</button><button id="artMetrics235" type="button" aria-pressed="false">效能資訊：關</button><button id="zoomIn">鏡頭拉近 ＋</button><button id="zoomOut">鏡頭拉遠 −</button><button id="cameraReset">重設視角</button></section><section id="shop226" hidden></section></div><footer id="menuFoot224">遊戲已暫停・可上下滑動</footer></div><div id="mapbox"><div>探索地圖 <button id="mapToggle" aria-label="切換地圖">−</button></div><canvas id="minimap" width="180" height="180"></canvas><small>● 玩家　◆ 寶箱　▲ 洞穴</small></div><button id="caveBtn" hidden>進入洞穴 G</button><button id="npcBtn" hidden>對話</button><div id="toast"></div><div id="hint">WASD／方向鍵移動・Shift 奔跑・空白鍵跳躍<br>靠近怪物按 E 攻擊・靠近寶箱按 F 開啟</div><button id="skillBtn">職業技能</button><button id="potion229" type="button" aria-label="使用生命藥水">藥水 ×0</button><button id="action">⚔<br>答題攻擊</button><button id="jumpBtn" style="position:absolute;z-index:2;right:104px;bottom:24px;padding:9px">跳躍</button><button id="collect" disabled>探索寶箱 F</button><div id="pad"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div id="joystick" aria-label="虛擬搖桿"><div id="stick"></div></div><div id="modal"><div id="panel"></div></div><div id="error"><strong id="loadTitle">尚未啟動 3D 遊戲</strong><p id="loadDetail">若此文字一直不變，代表啟動程式尚未執行。請將檔案部署至 HTTPS 網站，再用 Safari 或 Chrome 開啟正式網址。</p><button onclick="location.reload()">重新載入</button></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
+@media (orientation:portrait),(max-width:759px){
+  body.mathModal240 #modal{justify-content:center;align-items:flex-end}
+  body.mathModal240 #panel{max-height:60dvh;width:min(620px,100%)}
+}
+</style><div id="heal229" aria-hidden="true"></div><div id="hurt227" aria-hidden="true"></div><div id="hud"><div id="hudHead225"><h1>齊思傳說：智慧之境</h1><button id="hudToggle225" type="button" aria-label="展開角色詳細資訊" aria-expanded="false">＋</button></div><small>V2.2.41.1 歡樂交流進階版・雲端冒險</small><div id="stats"></div><div id="health" aria-label="生命值"><span></span></div><progress id="xp" value="0" max="100"></progress><div id="jobline"></div><div id="safeStatus"></div><div id="regionLine"></div><div id="version">V2.2.41.1</div><div id="cloudStatus21"></div><div id="hudDetail225" hidden><div id="gear"></div><div id="questTrack"></div><div id="petHud226"></div></div></div><button id="menuToggle" aria-expanded="false">☰ 選單</button><div id="top" role="dialog" aria-label="冒險者選單" aria-modal="true"><header id="menuHead224"><button id="menuBack224" type="button" hidden>‹ 返回</button><strong id="menuTitle224">冒險者選單</strong><button id="menuClose224" type="button" aria-label="關閉選單">✕</button></header><div id="menuScroll224"><div id="menuGrid224"><button type="button" class="cat224" data-group="explore"><span aria-hidden="true">🧭</span><span><b>冒險探索</b><small>地圖・任務・圖鑑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="role"><span aria-hidden="true">⚔</span><span><b>角色養成</b><small>裝備・轉職・技能樹・坐騎・時裝</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="shop"><span aria-hidden="true">⚒</span><span><b>商店與工坊</b><small>裝備・寵物・鍛造・附魔・兌換</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="study"><span aria-hidden="true">📖</span><span><b>智慧學習</b><small>單元・星星・錯題・安心練習</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="honor"><span aria-hidden="true">🏆</span><span><b>英雄榮耀</b><small>英雄榜・稱號・里程碑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="settings"><span aria-hidden="true">⚙</span><span><b>系統設定</b><small>存檔・畫質・鏡頭</small></span><span aria-hidden="true">›</span></button></div><section class="group224" id="group-explore" hidden><button id="worldBtn">智慧群島地圖</button><button id="questBtn">任務日誌</button><button id="atlas228">怪物探索圖鑑</button><button id="goals228">冒險里程碑</button></section><section class="group224" id="group-role" hidden><button id="avatarBtn">角色創建</button><button id="bag">背包</button><button id="jobBtn">轉職公會</button></section><section class="group224" id="group-shop" hidden><button id="shop">裝備商店</button><button id="forge21">鐵匠強化／補給</button><button id="pets221">寵物夥伴</button><button id="craft221">森林工匠・鍛造</button><button id="relic211">群島戰利品・裝備兌換</button></section><section class="group224" id="group-study" hidden><label for="unit">練習數學單元</label><select id="unit"><option value="all">混合數學</option><option value="circle">圓面積與圓周</option><option value="speed">速率</option><option value="factor">因數倍數</option><option value="fraction">分數運算</option><option value="ratio">比例</option></select><button id="learnBtn">學習星星／錯題</button></section><section class="group224" id="group-honor" hidden><button id="heroes211">英雄榜</button><button id="titles221">成就／稱號</button></section><section class="group224" id="group-settings" hidden><button id="cloud21">帳號／雲端存檔</button><button id="help">操作說明</button><button id="quality">畫質：標準畫質</button><button id="artMetrics235" type="button" aria-pressed="false">效能資訊：關</button><button id="zoomIn">鏡頭拉近 ＋</button><button id="zoomOut">鏡頭拉遠 −</button><button id="cameraReset">重設視角</button></section><section id="shop226" hidden></section></div><footer id="menuFoot224">遊戲已暫停・可上下滑動</footer></div><div id="mapbox"><div>探索地圖 <button id="mapToggle" aria-label="切換地圖">−</button></div><canvas id="minimap" width="180" height="180"></canvas><small>● 玩家　◆ 寶箱　▲ 洞穴</small></div><button id="caveBtn" hidden>進入洞穴 G</button><button id="npcBtn" hidden>對話</button><div id="toast"></div><div id="hint">WASD／方向鍵移動・Shift 奔跑・空白鍵跳躍<br>靠近怪物按 E 攻擊・靠近寶箱按 F 開啟</div><button id="skillBtn">職業技能</button><button id="potion229" type="button" aria-label="使用生命藥水">藥水 ×0</button><button id="action">⚔<br>答題攻擊</button><button id="jumpBtn" style="position:absolute;z-index:2;right:104px;bottom:24px;padding:9px">跳躍</button><button id="collect" disabled>探索寶箱 F</button><div id="pad"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div id="joystick" aria-label="虛擬搖桿"><div id="stick"></div></div><div id="modal"><div id="panel"></div></div><div id="error"><strong id="loadTitle">尚未啟動 3D 遊戲</strong><p id="loadDetail">若此文字一直不變，代表啟動程式尚未執行。請將檔案部署至 HTTPS 網站，再用 Safari 或 Chrome 開啟正式網址。</p><button onclick="location.reload()">重新載入</button></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script>
 window.gameReady=false;
 for(const type of ['gesturestart','gesturechange','gestureend']) document.addEventListener(type,e=>{if(e.cancelable)e.preventDefault()},{passive:false,capture:true});
@@ -175,7 +204,7 @@ setTimeout(()=>{if(!window.gameReady)gameFail('啟動逾時：請確認網路、
 const cloud={api:'',id:'',code:'',rev:0,remote:null,importGuest:false,active:false,dirty:false,busy:false,conflict:false};
 async function rpc(op,extra={}){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),25000);try{const r=await fetch(cloud.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({op,id:cloud.id,code:cloud.code,...extra}),signal:controller.signal,credentials:'omit'});const j=await r.json();if(!j.ok){const e=new Error(j.message||'雲端操作失敗');e.kind=j.kind;throw e}return j}finally{clearTimeout(timer)}}
 const CLASS211='606', SEATS211=60, API211=''; // 教師可填入部署網址、班級及最大座號
-await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41 beta ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}}});
+await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.1 ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.daily246=j.daily246;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}}});
 
 const test=document.createElement('canvas');const gl=test.getContext('webgl2')||test.getContext('webgl');if(!gl)throw new Error('此環境無法使用 WebGL');gl.getExtension('WEBGL_lose_context')?.loseContext();
 let T;
@@ -618,7 +647,7 @@ function tickGlow213(dt){const g=player.userData.glow213;if(g)for(const c of g.c
 body.geometry.dispose();body.geometry=new T.SphereGeometry(.5,16,12);body.scale.set(.82,1.03,.53);
 for(const l of legs){l.geometry.dispose();l.geometry=new T.CylinderGeometry(.12,.135,.55,10)}
 const pack= sphere(.32,0x947047,0,1.04,-.37,player);pack.scale.set(.9,1.1,.55);box(.30,.08,.08,0xd2af71,0,1.12,-.55,player);
-for(const a of [-1,1]){let fringe=sphere(.18,0x594335,a*.19,1.94,.24,player);fringe.scale.set(1,.75,.8);sphere(.12,0xf0c6a0,a*.51,.79,0,player)}
+for(const a of [-1,1])sphere(.12,0xf0c6a0,a*.51,.79,0,player);
 function variant228(zone,type){const data={all:[['草原兔靈',0xd4b995,'rabbit'],['琥珀甲蟲',0xb98a47,'beetle'],['石甲獠獸',0x899a78,'beast']],factor:[['葉耳兔靈',0x8abc65,'rabbit'],['橡木甲蟲',0x96713b,'beetle'],['荊棘獠獸',0x648a48,'beast']],fraction:[['沙丘狐靈',0xdca35d,'rabbit'],['黃金沙甲蟲',0xd4ad45,'beetle'],['赤岩獠獸',0xb17b4e,'beast']],circle:[['月耳幻兔',0xc0c5eb,'rabbit'],['星環甲蟲',0x8595d8,'beetle'],['月晶獠獸',0x9d9acd,'beast']],speed:[['浪花水靈',0x68c6ce,'rabbit'],['潮汐蟹甲',0xe18b75,'beetle'],['深海礁獸',0x508e9e,'beast']],ratio:[['山風兔靈',0xc1bb9e,'rabbit'],['紫岩甲蟲',0x9d87be,'beetle'],['山脊獠獸',0x9b8e83,'beast']],review:[['夢境兔靈',0xc2a1de,'rabbit'],['幽晶甲蟲',0xa77bbf,'beetle'],['迷霧獠獸',0x8065a4,'beast']]};return (data[zone]||data.all)[type]}function variantModel228(model,type,c,kind){if(kind==='rabbit'){sphere(.62,c,0,.65,0,model).scale.set(.85,1,1);sphere(.45,c,0,1.2,.24,model);for(const side of [-1,1]){sphere(.18,c,side*.24,1.77,.18,model).scale.set(.65,2.2,.8);sphere(.08,0xf5d9b4,side*.24,1.78,.3,model).scale.y=2.4;sphere(.07,0x25382e,side*.18,1.26,.62,model);sphere(.22,c,side*.32,.23,.27,model)}sphere(.23,0xf1e2c9,0,.6,-.55,model)}else if(kind==='beetle'){sphere(.78,c,0,.65,-.15,model).scale.set(1,.72,1.2);sphere(.38,0x554d42,0,.57,.65,model);for(const side of [-1,1]){for(let j=0;j<3;j++){const leg=box(.65,.12,.16,0x62584a,side*.68,.28,(j-1)*.45,model);leg.rotation.z=side*.35}sphere(.13,0xffe3a0,side*.18,.66,.94,model);const horn=cone(.15,.56,c,side*.22,.99,.66,model);horn.rotation.x=.55}box(.065,.04,1.5,0xf0d69a,0,1.21,-.2,model)}else{sphere(.85,c,0,1.05,-.15,model).scale.set(.85,.85,1.3);sphere(.52,c,0,1.18,.8,model);for(const side of [-1,1]){for(const z of [-.63,.5])box(.29,.74,.32,c,side*.43,.42,z,model);sphere(.09,0xf7d38a,side*.23,1.32,1.22,model);cone(.15,.48,0xead5ae,side*.32,.98,1.18,model).rotation.x=.7}for(let j=0;j<3;j++)cone(.24,.62,0xc6b080,0,1.83,-.65+j*.48,model)}}
 function atlasKey228(zone,type,variant,elite){return zone+':'+type+':'+(variant?1:0)+':'+(elite?1:0)}function atlasRecord228(m){const k=m.atlasKey228;if(!k)return '';const old=Number(state.atlas228[k])||0;state.atlas228[k]=Math.min(9999,old+1);return old===0?'・新圖鑑解鎖！':''}
 const bodyRadius241={foot:.43,mount:1.12,pet:.28,monster:.61,boss:1.07};
@@ -773,43 +802,54 @@ const cavePos=new T.Vector3(31,0,-31), caveRoom=new T.Vector3(-39,0,-39);let inC
 function bag(){if(modal)return;const a=shopPage226('冒險者背包','切換既有武器及衣甲；新增裝備可在多部位頁面管理。','role');action221(a,'多部位裝備・職業武裝 →',false,()=>equipmentPanel210('equip'));for(const [k,items] of [['weapon',weapons],['armor',armors]])for(const i of [...owned[k]].sort((a,b)=>a-b)){action221(a,items[i][0]+'｜'+(k==='weapon'?'攻擊':'防禦')+' +'+bonus(k,i)+'｜強化 +'+upgradeLevel(k,i)+(state[k]===i?'（裝備中）':''),state[k]===i,()=>{state[k]=i;gearLook();update();bag()})}} $('bag').onclick=bag;
 const map=$('minimap'),mc=map.getContext('2d');$('mapToggle').onclick=()=>{$('mapbox').classList.toggle('collapsed');$('mapToggle').textContent=$('mapbox').classList.contains('collapsed')?'+':'−'};let mapTime225=-Infinity;function drawMap(){const cave=$('caveBtn');cave.hidden=!inCave&&player.position.distanceTo(cavePos)>4;cave.textContent=inCave?'離開洞穴':'進入洞穴';const now=performance.now();if($('mapbox').classList.contains('collapsed')||now-mapTime225<100)return;mapTime225=now;const point=(x,z)=>[(x+50)*1.8,(z+50)*1.8];mc.fillStyle=sceneProfiles238[state.region]?.map!==undefined?('#'+sceneProfiles238[state.region].map.toString(16).padStart(6,'0')):({fraction:'#b99c66',circle:'#858da5',speed:'#538b9c',ratio:'#838678',review:'#8170a0'}[state.region]||'#527650');mc.fillRect(0,0,180,180);if(state.region==='speed'){mc.fillStyle='#52aec1';mc.fillRect(154.8,0,25.2,180);mc.fillStyle='#c29461';mc.fillRect(153,100,14.4,5.4)}mc.fillStyle='#c8b78f';mc.fillRect(83,40,14,100);if(!room217&&!inCave){const safe=state.region==='all'?townSafe239:{halfWidth:4.5,minZ:2,maxZ:13};mc.strokeStyle='#c4f0a5';mc.lineWidth=1;mc.strokeRect(...point(-safe.halfWidth,safe.minZ),safe.halfWidth*3.6,(safe.maxZ-safe.minZ)*1.8);if(state.region==='all'){mc.beginPath();mc.arc(...point(0,21),11.7,0,2*Math.PI);mc.stroke()}}for(const [x,z] of treeSpots){mc.fillStyle='#345a3e';mc.fillRect(...point(x,z),3,3)}function dot(x,z,c,r){mc.fillStyle=c;mc.beginPath();mc.arc(...point(x,z),r,0,Math.PI*2);mc.fill()}for(const m of monsters)if(!m.dead)dot(m.group.position.x,m.group.position.z,m.type===3?'#f16e78':m.elite?'#ffdc79':m.variant?'#b9dfff':'#d39876',m.type===3?4:m.elite?3:2);for(const c of chests){const [x,y]=point(c.g.position.x,c.g.position.z);mc.fillStyle='#'+c.tier.color.toString(16).padStart(6,'0');mc.save();mc.translate(x,y);mc.rotate(Math.PI/4);mc.fillRect(-3,-3,6,6);mc.restore()}for(const pos of [cavePos,caveRoom]){const [x,y]=point(pos.x,pos.z);mc.fillStyle='#e6c1ff';mc.beginPath();mc.moveTo(x,y-5);mc.lineTo(x-4,y+3);mc.lineTo(x+4,y+3);mc.fill()}for(const r of resources221)if(!inCave)dot(r.g.position.x,r.g.position.z,'#b9ef85',2);if(!room217&&scope229()===roomKey224&&scope229())for(const [id,p] of peers224)dot(p.g.position.x,p.g.position.z,teamSeats234.has(id)?'#ffe28e':'#63e9ff',teamSeats234.has(id)?4:3);for(const [,x,z] of sceneProfiles238[state.region]?.landmarks||[])dot(x,z,'#ffd38c',2.2);dot(player.position.x,player.position.z,'#fff',4)}
 let bossClock=0,warning=null;function tickBoss(dt){bossClock+=dt;if(warning){warning.left-=dt;warning.ring.scale.setScalar(1+.035*Math.sin(warning.left*18));if(warning.left<=0){const w=warning,dx=player.position.x-w.pos.x,dz=player.position.z-w.pos.z;const along=dx*w.ux+dz*w.uz,across=dx*w.uz-dz*w.ux;const hit=w.kind==='beam'?along>=0&&along<=w.radius&&Math.abs(across)<=1.5:w.kind==='donut'?Math.hypot(dx,dz)>=2.3&&Math.hypot(dx,dz)<=w.radius:Math.hypot(dx,dz)<=w.radius;if(!safeZone()&&hit&&(!w.jumpable||jump<.7)){const hit=damagePlayer227(Math.max(30,w.damage+28-Math.floor((bonus('armor')+jobDefense())/2)));toast(w.name+'！−'+hit.actual+' HP'+(hit.defeated?'・返回村莊・經驗 −'+hit.xpLost+' XP':''))}else toast('成功避開 '+w.name+'！');scene.remove(w.ring);disposeGroup(w.ring);warning=null;bossClock=0}return}const m=monsters.find(m=>m.type===3&&!m.dead&&m.group.position.distanceTo(player.position)<7);if(!safeZone()&&m&&bossClock>7){const profiles={factor:['樹藤束縛','circle',4,18,2.8,false],fraction:['沙塵暴','circle',6,19,3,false],circle:['月光射線','beam',10,24,2.8,false],speed:['潮汐衝擊','donut',6,22,3,true],ratio:['山岳震擊','circle',5,26,2.8,true],review:['幻影射線','beam',9,20,3,false]};const [name,kind,radius,damage,left,jumpable]=(m.regional?profiles[state.region]:null)||['大地震擊','circle',5,22,2.5,true];const pos=m.group.position.clone(),dir=player.position.clone().sub(pos);dir.y=0;dir.normalize();const ring=new T.Group();ring.position.set(pos.x,pos.y+.12,pos.z);scene.add(ring);const warnMat=o=>{o.material.transparent=true;o.material.opacity=.42;o.material.depthWrite=false;o.material.emissive.set(0xff3322);o.castShadow=false;};if(kind==='beam'){const b=box(3,.035,radius,0xff604e,0,0,radius/2,ring);ring.rotation.y=Math.atan2(dir.x,dir.z);warnMat(b)}else{let g=mesh(new T.RingGeometry(kind==='donut'?2.3:0.05,radius,48),0xff604e,0,0,0,ring);g.rotation.x=-Math.PI/2;warnMat(g)}warning={pos,ring,left,m,name,kind,radius,damage,jumpable,ux:dir.x,uz:dir.z};toast(name+'預警！'+(kind==='donut'?'移至內圈或外側':kind==='beam'?'向側面閃避':'離開紅色區域')+(jumpable?'或跳躍':''))}}
-function petTier229(i=state.pet221){if(!state.pets221?.[i])return 0;const xp=Number(state.pets221[i].xp)||0;return xp>=90?2:xp>=40?1:0}function petBonus229(i){return state.pet221===i?petTier229(i):0}function dragonDamage229(d){return Math.round(d*(1+.05*petBonus229(3)))}function petSkillText229(i,t){return ['答錯一次後提供學習提示'+(t===2?'（附加檢查方向）':''),'每次採集額外 +'+t+' 份素材','每次受到傷害減少 '+(t*3)+' HP','攻擊傷害增加 '+(t*5)+'%'][i]}function petHint229(q,t){const h={factor:'先判斷題目要找因數還是倍數。',fraction:'先確認分母是否相同，以及運算符號。',circle:'先辨認題目要求周長或面積，確認半徑與直徑。',speed:'先確認距離、時間、速率的關係與單位。',ratio:'先確認前項、後項及等值比。'};return (h[q.u]||'找出已知條件與題目要求，再選擇運算。')+(t===2?' 算完後檢查單位與答案是否合理。':'')}function incoming227(m){return Math.max(m.type===3?28:m.elite?20:12, [24,32,42,55][m.type]+Math.min(25,Math.max(0,Number(m.level)||0)*.8)+(m.elite?20:0)+(m.variant?8:0)-bonus('armor')-jobDefense())}let hurtTimer227;function damagePlayer227(amount){if(safeZone())return {actual:0,defeated:false,xpLost:0};const actual=Math.min(state.hp,Math.max(1,Math.round(amount)-3*petBonus229(2)));state.hp-=actual;const defeated=state.hp<=0;hurtAt236=performance.now();if(defeated)downAt236=hurtAt236;const el=$('hurt227');el.textContent='−'+actual+' HP';el.classList.remove('show227');void el.offsetWidth;el.classList.add('show227');clearTimeout(hurtTimer227);hurtTimer227=setTimeout(()=>el.classList.remove('show227'),1100);let xpLost=0;if(defeated){xpLost=Math.min(Math.max(0,Number(state.xp)||0),Math.ceil(state.lv*100*.08));state.xp=Math.max(0,(Number(state.xp)||0)-xpLost);state.mount215=-1;mountLook215();state.hp=100;inCave=false;player.position.set(0,0,8);jump=vel=0}update();return {actual,defeated,xpLost}}const combatQuestions226=new WeakMap();function engage(){if(modal||menuOpen())return;if(safeZone()){toast('離開村莊安全區後再戰鬥');return}const m=nearest();if(!m||m.group.position.distanceTo(player.position)>jobRange()){toast('請靠近怪物（'+jobRange()+' 公尺內）');return}target=m;let pending=combatQuestions226.get(m);if(!pending){pending={q:question(),wrong:[],solved:false};combatQuestions226.set(m,pending)}const q=pending.q;open(`<h2>⚔ Lv.${m.level} ${m.spec[0]}　HP ${m.hp}/${m.spec[1]}</h2><p id="question226"></p><div id="options"></div><div id="message" role="status"></div><button id="strike" disabled>發動知識斬擊</button> <button id="cancel">返回</button>`);$('question226').textContent=q.t;let finished=false;function status(){ $('message').textContent='剩餘作答機會：'+(2-pending.wrong.length)+' / 2。答錯兩次將遭反擊。'}status();for(const o of q.opts){const btn=document.createElement('button');btn.textContent=o;btn.disabled=pending.wrong.includes(o)||pending.solved;btn.onclick=()=>{if(finished||charged||pending.wrong.includes(o))return;if(o===q.v){pending.solved=true;charged=true;$('message').textContent='答對了！發動攻擊即可取得知識能量。';$('strike').disabled=false;btn.style.background='#a8d69a';[...$('options').children].forEach(b=>b.disabled=true)}else{pending.wrong.push(o);recordWrong(q,o);btn.disabled=true;if(pending.wrong.length<2){status();const tier=petBonus229(0);if(tier)$('message').textContent+=' 🦉 '+petHint229(q,tier);return}finished=true;combatQuestions226.delete(m);[...$('options').children].forEach(b=>{b.disabled=true;if(b.textContent===String(q.v))b.style.background='#a8d69a'});const hit=damagePlayer227(incoming227(m));$('message').textContent='兩次答錯！怪物反擊 −'+hit.actual+' HP。'+(hit.defeated?'已返回村莊，經驗 −'+hit.xpLost+' XP。':'')+'正確答案：'+q.v;$('cancel').textContent='繼續冒險';update()}};$('options').append(btn)}if(pending.solved){charged=true;$('strike').disabled=false;$('message').textContent='已答對，請發動攻擊。'}$('cancel').onclick=close;$('strike').onclick=()=>{if(!charged||!target||finished)return;combatQuestions226.delete(m);recordLearning(q,pending.wrong.length===0);state.correct++;state.energy=Math.min(5,state.energy+1);close();hitMonster(m,30+bonus('weapon')+(state.lv-1)*3+jobAttack())}}
+function petTier229(i=state.pet221){if(!state.pets221?.[i])return 0;const xp=Number(state.pets221[i].xp)||0;return xp>=90?2:xp>=40?1:0}function petBonus229(i){return state.pet221===i?petTier229(i):0}function dragonDamage229(d){return Math.round(d*(1+.05*petBonus229(3)))}function petSkillText229(i,t){return ['答錯一次後提供學習提示'+(t===2?'（附加檢查方向）':''),'每次採集額外 +'+t+' 份素材','每次受到傷害減少 '+(t*3)+' HP','攻擊傷害增加 '+(t*5)+'%'][i]}function petHint229(q,t){const h={factor:'先判斷題目要找因數還是倍數。',fraction:'先確認分母是否相同，以及運算符號。',circle:'先辨認題目要求周長或面積，確認半徑與直徑。',speed:'先確認距離、時間、速率的關係與單位。',ratio:'先確認前項、後項及等值比。'};return (h[q.u]||'找出已知條件與題目要求，再選擇運算。')+(t===2?' 算完後檢查單位與答案是否合理。':'')}function incoming227(m){return Math.max(m.type===3?28:m.elite?20:12, [24,32,42,55][m.type]+Math.min(25,Math.max(0,Number(m.level)||0)*.8)+(m.elite?20:0)+(m.variant?8:0)-bonus('armor')-jobDefense())}let hurtTimer227;function damagePlayer227(amount){if(mathScene241||safeZone())return {actual:0,defeated:false,xpLost:0};const actual=Math.min(state.hp,Math.max(1,Math.round(amount)-3*petBonus229(2)));state.hp-=actual;const defeated=state.hp<=0;hurtAt236=performance.now();if(defeated)downAt236=hurtAt236;const el=$('hurt227');el.textContent='−'+actual+' HP';el.classList.remove('show227');void el.offsetWidth;el.classList.add('show227');clearTimeout(hurtTimer227);hurtTimer227=setTimeout(()=>el.classList.remove('show227'),1100);let xpLost=0;if(defeated){xpLost=Math.min(Math.max(0,Number(state.xp)||0),Math.ceil(state.lv*100*.08));state.xp=Math.max(0,(Number(state.xp)||0)-xpLost);state.mount215=-1;mountLook215();state.hp=100;inCave=false;player.position.set(0,0,8);jump=vel=0}update();return {actual,defeated,xpLost}}const combatQuestions226=new WeakMap();function engage(){if(modal||menuOpen())return;if(safeZone()){toast('離開村莊安全區後再戰鬥');return}const m=nearest();if(!m||m.group.position.distanceTo(player.position)>jobRange()){toast('請靠近怪物（'+jobRange()+' 公尺內）');return}target=m;let pending=combatQuestions226.get(m);if(!pending){pending={q:question(),wrong:[],solved:false};combatQuestions226.set(m,pending)}const q=pending.q;open(`<h2>⚔ Lv.${m.level} ${m.spec[0]}　HP ${m.hp}/${m.spec[1]}</h2><p id="question226"></p><div id="options"></div><div id="message" role="status"></div><button id="strike" disabled>發動知識斬擊</button> <button id="cancel">返回</button>`);$('question226').textContent=q.t;let finished=false;function status(){ $('message').textContent='剩餘作答機會：'+(2-pending.wrong.length)+' / 2。答錯兩次將遭反擊。'}status();for(const o of q.opts){const btn=document.createElement('button');btn.textContent=o;btn.disabled=pending.wrong.includes(o)||pending.solved;btn.onclick=()=>{if(finished||charged||pending.wrong.includes(o))return;if(o===q.v){pending.solved=true;charged=true;$('message').textContent='答對了！發動攻擊即可取得知識能量。';$('strike').disabled=false;btn.style.background='#a8d69a';[...$('options').children].forEach(b=>b.disabled=true)}else{pending.wrong.push(o);recordWrong(q,o);btn.disabled=true;if(pending.wrong.length<2){status();const tier=petBonus229(0);if(tier)$('message').textContent+=' 🦉 '+petHint229(q,tier);return}finished=true;combatQuestions226.delete(m);[...$('options').children].forEach(b=>{b.disabled=true;if(b.textContent===String(q.v))b.style.background='#a8d69a'});const hit=damagePlayer227(incoming227(m));$('message').textContent='兩次答錯！怪物反擊 −'+hit.actual+' HP。'+(hit.defeated?'已返回村莊，經驗 −'+hit.xpLost+' XP。':'')+'正確答案：'+q.v;$('cancel').textContent='繼續冒險';update()}};$('options').append(btn)}if(pending.solved){charged=true;$('strike').disabled=false;$('message').textContent='已答對，請發動攻擊。'}$('cancel').onclick=close;$('strike').onclick=()=>{if(!charged||!target||finished)return;combatQuestions226.delete(m);recordLearning(q,pending.wrong.length===0);state.correct++;state.energy=Math.min(5,state.energy+1);close();hitMonster(m,30+bonus('weapon')+(state.lv-1)*3+jobAttack())}}
 function hitMonster(m,dmg){if(!m||m.dead||m.hp<=0)return;strike219(m);dmg=dragonDamage229(dmg);m.hp=Math.max(0,m.hp-dmg);m.bar.scale.x=m.hp/m.spec[1];m.hit=.35;attackAnim=.45;burst(m.group.position,dmg);player.rotation.y=Math.atan2(m.group.position.x-player.position.x,m.group.position.z-player.position.z);state.xp+=10;let msg=`攻擊！傷害 ${dmg}`;if(!m.hp){m.dead=m.type===3?Infinity:8;m.group.visible=false;if(m.type===3){state.bossKills++;if(m.regional){state.regionClears=state.regionClears||{};state.regionClears[state.region]=(state.regionClears[state.region]||0)+1;}if(m.cave)state.caveClears++;if(warning?.m===m){scene.remove(warning.ring);disposeGroup(warning.ring);warning=null;}scene.remove(m.group);monsters.splice(monsters.indexOf(m),1);disposeGroup(m.group);}state.gold+=m.spec[3];state.xp+=m.spec[4];state.kills++;const atlasMsg228=atlasRecord228(m)+relicNotice211(m);const petMsg226=grantPetXp226(state.pet221,1);if(m.type===0)state.slimeKills++;msg=`討伐成功！+${m.spec[3]} G / +${m.spec[4]+10} EXP`+petMsg226+atlasMsg228}while(state.xp>=state.lv*100){state.xp-=state.lv*100;state.lv++;state.hp=100;msg+='・升級！'}update();toast(msg)}
 function skill(){if(modal)return;if(safeZone()&&state.job!==3){toast("離開安全區後再使用攻擊技能");return;}if(!job()){toast('Lv.10 轉職後解鎖技能');return}const cost=state.stage===3?5:state.stage===2?3:2;if(state.energy<cost){toast('需要 '+cost+' 點知識能量，先答對題目');return}const m=nearest();if(state.job!==3&&(!m||m.group.position.distanceTo(player.position)>jobRange())){toast('附近沒有可攻擊的怪物');return}state.energy-=cost;if(state.job===3){state.hp=Math.min(100,state.hp+Math.round((25+state.stage*15)*(1+buffs210().heal)));update();burst(player.position,0);toast(skillName()+'！恢復生命')}else{const dmg=Math.round((30+bonus('weapon')+(state.lv-1)*3+jobAttack())*(1+state.stage*.6)*(1+buffs210().skill));hitMonster(m,dmg);if(state.stage>=2&&(state.job===1||state.job===0))for(const other of [...monsters])if(other!==m&&!other.dead&&other.group.position.distanceTo(player.position)<=jobRange())hitMonster(other,Math.round(dmg*.5));toast(skillName()+'！')}update()}
 let careerPreview214=0;
 
-let previewJob237=null,successTimer237;
-function careerPreview237(parent,job,branch,stage){
+let modelPreviewRequest237=null,successTimer237;
+function modelPreview237(parent,label,prepare){
   const canvas=document.createElement('canvas');
   canvas.width=240;canvas.height=210;
-  canvas.setAttribute('aria-label','職業模型預覽');
+  canvas.setAttribute('role','img');
+  canvas.setAttribute('aria-label',label);
   canvas.style.cssText='display:block;position:static;inset:auto;touch-action:pan-y;width:min(100%,240px);height:auto;margin:8px auto;border-radius:12px';
   parent.append(canvas);
   let angle=.3;
-  const redraw=()=>{previewJob237={canvas,job,branch,stage,angle}};
-  action221(parent,'旋轉造型',false,()=>{angle+=Math.PI/2;redraw()});
+  const redraw=()=>{modelPreviewRequest237={canvas,prepare,angle}};
+  action221(parent,'旋轉造型',false,()=>{angle=(angle+Math.PI/2)%(Math.PI*2);redraw()});
   redraw();
+  return redraw;
 }
-function renderCareer237(){
-  const request=previewJob237;
+function careerPreview237(parent,job,branch,stage){
+  modelPreview237(parent,'職業模型預覽',(model,refs)=>{
+    refs.body.material.color.setHex(jobs[job].color);
+    refs.staff.visible=job===1||job===3;
+    refs.bow.visible=job===2;
+    refs.sword.visible=job===0;
+    refs.shield.visible=job===0;
+    refs.aura.visible=refs.crown.visible=refs.fashion215.visible=refs.helm210.visible=false;
+    refs.helmTrim210.visible=refs.helmGem210.visible=false;
+    dress236(refs,findModel236(model),visualProfile237(job,branch,stage));
+  });
+}
+function renderModelPreview237(){
+  const request=modelPreviewRequest237;
   if(!request)return;
-  previewJob237=null;
-  const {canvas,job,branch,stage,angle}=request;
-  if(!canvas.isConnected)return;
-  const model=clone225(rider215),refs=modelRefs236(nodes225(model));
+  modelPreviewRequest237=null;
+  const {canvas,prepare,angle}=request;
+  if(!canvas.isConnected||!canvas.getClientRects().length)return;
+  const model=clone225(rider215),nodes=nodes225(model),refs=modelRefs236(nodes);
   model.position.set(0,0,0);model.rotation.set(0,angle,0);
   resetPose225(model,refs.leftArm225,refs.arm,refs.held225);
-  const previewNodes=nodes225(model);
-  poseLegs236(poseIndices225.map(i=>previewNodes[i]),false);
-  refs.body.material.color.setHex(jobs[job].color);
-  refs.staff.visible=job===1||job===3;
-  refs.bow.visible=job===2;
-  refs.sword.visible=job===0;
-  refs.shield.visible=job===0;
-  refs.aura.visible=refs.crown.visible=refs.fashion215.visible=refs.helm210.visible=false;
-  refs.helmTrim210.visible=refs.helmGem210.visible=false;
-  dress236(refs,findModel236(model),visualProfile237(job,branch,stage));
-  const previewScene=new T.Scene(),camera=new T.PerspectiveCamera(36,renderer.domElement.width/renderer.domElement.height,.1,20);
+  poseLegs236(poseIndices225.map(i=>nodes[i]),false);
+  prepare(model,refs,nodes);
+  const previewScene=new T.Scene(),source=renderer.domElement;
+  const w=Math.min(source.width,source.height*canvas.width/canvas.height);
+  const h=w*canvas.height/canvas.width;
+  // Fit the model inside the sampled frame when the game viewport is in portrait.
+  const halfFov=Math.atan(Math.tan(T.MathUtils.degToRad(18))*source.height/h);
+  const camera=new T.PerspectiveCamera(T.MathUtils.radToDeg(2*halfFov),source.width/source.height,.1,20);
   previewScene.background=new T.Color(0xd9e4d3);
   const key=new T.DirectionalLight(0xfff4df,2);
   key.position.set(-2,5,3);
@@ -819,9 +859,6 @@ function renderCareer237(){
   try{
     renderer.shadowMap.enabled=false;
     renderer.render(previewScene,camera);
-    const source=renderer.domElement;
-    const w=Math.min(source.width,source.height*canvas.width/canvas.height);
-    const h=w*canvas.height/canvas.width;
     canvas.getContext('2d').drawImage(source,(source.width-w)/2,(source.height-h)/2,w,h,0,0,canvas.width,canvas.height);
   }finally{
     renderer.shadowMap.enabled=shadows;
@@ -859,7 +896,7 @@ function clearCamera(){const id=cameraPointer;cameraPointer=null;if(id!==null&&v
 view.onpointerdown=e=>{if(modal||menuOpen()||e.pointerId===joyId)return;if(e.pointerType==='touch'&&joyId===null&&e.clientX<innerWidth*.48&&e.clientY>innerHeight*.42){const w=joystick.offsetWidth||128;joystick.style.left=Math.max(0,Math.min(innerWidth-w,e.clientX-w/2))+'px';joystick.style.top=Math.max(0,Math.min(innerHeight-w,e.clientY-w/2))+'px';joystick.style.bottom='auto';joyId=e.pointerId;view.setPointerCapture(e.pointerId);moveStick(e);return}if(cameraPointer!==null)return;if(e.cancelable)e.preventDefault();cameraPointer=e.pointerId;cameraX=e.clientX;cameraY=e.clientY;view.setPointerCapture(e.pointerId)};
 view.onpointermove=e=>{if(e.pointerId===joyId){if(!modal&&!menuOpen())moveStick(e);return}if(e.pointerId!==cameraPointer||modal||menuOpen())return;yaw-=(e.clientX-cameraX)*.0065;pitch210=T.MathUtils.clamp(pitch210+(e.clientY-cameraY)*.012,-1.8,2.8);cameraX=e.clientX;cameraY=e.clientY};
 view.onpointerup=view.onpointercancel=view.onlostpointercapture=e=>{if(e.pointerId===joyId)resetStick();if(e.pointerId===cameraPointer)clearCamera()};
-view.addEventListener('wheel',e=>{e.preventDefault();zoom=T.MathUtils.clamp(zoom+e.deltaY*.001,.7,1.65)},{passive:false});
+view.addEventListener('wheel',e=>{if(modal)return;e.preventDefault();zoom=T.MathUtils.clamp(zoom+e.deltaY*.001,.7,1.65)},{passive:false});
 $('zoomIn').onclick=()=>{zoom=T.MathUtils.clamp(zoom-.15,.7,1.65)};$('zoomOut').onclick=()=>{zoom=T.MathUtils.clamp(zoom+.15,.7,1.65)};
 addEventListener('blur',clearCamera);document.addEventListener('visibilitychange',clearCamera);
 $('cameraReset').onclick=()=>{yaw=0;zoom=1;pitch210=0;setMenu(false)};for(const id of ['action','jumpBtn','skillBtn','collect','caveBtn','npcBtn','potion229']){const b=$(id);let finger=null,lastTouch=-Infinity; b.addEventListener('click',e=>{if(e.isTrusted&&performance.now()-lastTouch<500){e.stopImmediatePropagation();e.preventDefault()}},true); b.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||b.disabled||finger!==null)return;e.preventDefault();finger=e.pointerId;b.setPointerCapture(finger)});b.addEventListener('pointerup',e=>{if(e.pointerId!==finger)return;finger=null;lastTouch=performance.now();e.preventDefault();if(!b.disabled&&!b.hidden)b.click()});for(const ev of ['pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{if(e.pointerId===finger)finger=null});}
@@ -903,11 +940,139 @@ function trialPanel(){if(modal)return;const stage=state.stage;if(stage>=3||state
 // V2.2.32: independent learning progress, avatar and themed region entrances.
 const regions=[{id:'all',name:'晨霧城鎮',sky:0xa6c9bc,ground:0xffffff,desc:'混合數學・安全村莊'},{id:'factor',name:'因倍數森林',sky:0xb4d4b8,ground:0xb6d6a1,desc:'公因數、公倍數'},{id:'fraction',name:'分數沙漠',sky:0xe9cda0,ground:0xe9ba78,desc:'異分母加減、分數乘法'},{id:'circle',name:'圓形遺跡',sky:0xb9c9e0,ground:0xb6b6ce,desc:'圓周長、圓面積、扇形'},{id:'speed',name:'速率港灣',sky:0xa8d5e3,ground:0xa3d0ce,desc:'速率、時間、距離與換算'},{id:'ratio',name:'比例山谷',sky:0xc7bcd9,ground:0xc3b9a8,desc:'等值比'},{id:'review',name:'錯題秘境',sky:0xc6b6dd,ground:0xc5a9db,desc:'重練個人錯題'}];
 state.avatar=state.avatar||{name:'冒險者',hair:0,style:0};state.learning=state.learning||{};state.errors=Array.isArray(state.errors)?state.errors:[];state.region=regions.some(r=>r.id===state.region)?state.region:'all';
-const hairColors=[0x594335,0x292b30,0xb47c44,0x805b86];const scarfColors=[0xd0a15c,0x608eb8,0x649b79,0xa66c8d];
-const avatarHair=[];for(let i=0;i<3;i++){const g=new T.Group();rider215.add(g);if(i===1){for(let a of [-1,1]){const m=sphere(.19,0x594335,a*.31,1.61,-.16,g);m.scale.set(.7,1.7,.85)}}if(i===2){const m=sphere(.19,0x594335,0,2.065,-.19,g);m.scale.set(1,.9,1)}avatarHair.push(g)}
-const originalHairParts=rider215.children.filter(o=>o.isMesh&&o.material.color.getHex()===0x594335);let avatarTag=null;function applyAvatar(){const c=hairColors[state.avatar.hair]||hairColors[0];hair.material.color.set(c);for(const child of originalHairParts)child.material.color.set(c);avatarHair.forEach((g,i)=>{g.visible=i===state.avatar.style;g.traverse(o=>{if(o.isMesh)o.material.color.set(c)})});scarf.material.color.set(scarfColors[state.avatar.scarf]||scarfColors[0]);if(avatarTag){player.remove(avatarTag);avatarTag.material.map.dispose();avatarTag.material.dispose()}avatarTag=label('');avatarTag.userData.worldLabel216=false;avatarTag.material.depthTest=false;avatarTag.renderOrder=50;player.add(avatarTag);drawName216();save()}
+const hairPalette=[
+  ['栗棕',0x594335],['墨黑',0x292b30],['金棕',0xb47c44],['紫棕',0x805b86],
+  ['赤銅',0xa75538],['霧銀',0xa2a9bb],['深藍',0x344a6b]
+];
+const scarfPalette=[
+  ['暖金',0xd0a15c],['海藍',0x608eb8],['森林綠',0x649b79],['莓紫',0xa66c8d],
+  ['磚紅',0xba614a],['湖青',0x4c9d9d]
+];
+// The existing three hairstyle groups keep their positions in the v1 look packet.
+// Older clients see the nearest legacy hairstyle for the two combinations.
+const hairStyles244=[
+  {name:'短髮',groups:1,front:1.10,back:1.91,part:.06},
+  {name:'長髮',groups:2,front:1.19,back:2.21,part:.075,drop:.13},
+  {name:'束髮',groups:4,front:1.08,back:1.99,part:.055},
+  {name:'側分瀏海',groups:3,front:1.23,back:2.03,part:.15},
+  {name:'蓬鬆捲髮',groups:5,front:1.17,back:2.07,part:.06,wave:.025}
+];
+function scalp244(style){
+  const positions=[],indices=[];
+  const around=40,rings=14;
+  for(let row=0;row<=rings;row++)for(let i=0;i<=around;i++){
+    const angle=(i%around)*Math.PI*2/around,t=row/rings;
+    const front=Math.cos(angle),blend=(1-front)*.5;
+    const hairline=style.front+(style.back-style.front)*blend+style.part*Math.sin(angle*2+.35)*Math.max(0,front)+.032*Math.cos(angle*5);
+    const polar=Math.max(.004,t*hairline);
+    const capWave=(style.wave||.009)*Math.sin(polar)*Math.cos(7*angle+polar*4);
+    const depth=Math.sin(polar)*(1+capWave*2.3)+.018*t;
+    positions.push(
+      Math.sin(angle)*(.465+capWave)*depth,
+      (.438+capWave)*Math.cos(polar)-(style.drop||0)*Math.max(0,-front)*t**4,
+      front*(.451+capWave)*depth
+    );
+    if(row<rings&&i<around){
+      const a=row*(around+1)+i,b=a+around+1;
+      indices.push(a,b,a+1,a+1,b,b+1);
+    }
+  }
+  const geometry=new T.BufferGeometry();
+  geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geometry.setIndex(indices);geometry.computeVertexNormals();
+  const normal=geometry.getAttribute('normal');
+  const seam=new T.Vector3(),other=new T.Vector3();
+  for(let row=0;row<=rings;row++){
+    const a=row*(around+1),b=a+around;
+    seam.fromBufferAttribute(normal,a).add(other.fromBufferAttribute(normal,b)).normalize();
+    normal.setXYZ(a,seam.x,seam.y,seam.z);normal.setXYZ(b,seam.x,seam.y,seam.z);
+  }
+  return geometry;
+}
+const hairGeometry244=hairStyles244.map(scalp244);
+hair.geometry.dispose();
+hair.geometry=hairGeometry244[0];hair.userData.sharedGeometry236=true;
+hair.position.copy(head236.position);hair.scale.setScalar(1);
+const avatarHair=Array.from({length:3},()=>{
+  const group=new T.Group();rider215.add(group);return group;
+});
+for(const side of [-1,1]){
+  const lock=sphere(.19,0x594335,side*.32,1.49,-.17,avatarHair[1]);
+  lock.scale.set(.62,1.28,.71);lock.rotation.z=-side*.21;
+}
+const tie=sphere(.19,0x594335,0,2.02,-.32,avatarHair[2]);
+tie.scale.set(.96,.96,.98);
+function hairAppearance244(mesh,styles){
+  const mask=styles.reduce((flags,group,i)=>flags|(group.visible?1<<i:0),0);
+  const index=hairStyles244.findIndex(style=>style.groups===mask);
+  mesh.geometry=hairGeometry244[Math.max(0,index)];
+  styles[1].children.forEach(lock=>{lock.visible=mask===2;lock.material.color.copy(mesh.material.color)});
+  const knot=styles[2].children[0];
+  knot.visible=mask===4;knot.material.color.copy(mesh.material.color);
+}
+function paintAvatarAppearance(avatar,hairMesh,styles,scarfMesh){
+  const style=hairStyles244[avatar.style]||hairStyles244[0];
+  hairMesh.material.color.set(hairPalette[avatar.hair]?.[1]??hairPalette[0][1]);
+  styles.forEach((group,index)=>{group.visible=!!(style.groups&(1<<index))});
+  hairAppearance244(hairMesh,styles);
+  scarfMesh.material.color.set(scarfPalette[avatar.scarf]?.[1]??scarfPalette[0][1]);
+}
+let avatarTag=null;
+function applyAvatar(){
+  paintAvatarAppearance(state.avatar,hair,avatarHair,scarf);
+if(avatarTag){player.remove(avatarTag);avatarTag.material.map.dispose();avatarTag.material.dispose()}avatarTag=label('');avatarTag.userData.worldLabel216=false;avatarTag.material.depthTest=false;avatarTag.renderOrder=50;player.add(avatarTag);drawName216();save()}
 function drawName216(){if(!avatarTag)return;const c=avatarTag.material.map.image;c.width=512;c.height=160;const ctx=c.getContext('2d');ctx.clearRect(0,0,512,160);ctx.textAlign='center';ctx.textBaseline='middle';const title=String(state.title221||'');const name=String(state.avatar.name||'冒險者');ctx.fillStyle='#142a24e8';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(6,title?4:52,500,title?152:104,22);else ctx.rect(6,title?4:52,500,title?152:104);ctx.fill();if(title){ctx.font='bold 34px sans-serif';ctx.fillStyle='#f6d38a';ctx.fillText('✦ '+title+' ✦',256,39,470);ctx.fillStyle='#d8ba7655';ctx.fillRect(52,65,408,2)}ctx.font='bold 43px sans-serif';ctx.fillStyle='#fff9e9';ctx.fillText(name,256,title?112:104,470);avatarTag.material.map.needsUpdate=true;avatarTag.scale.set(2.45,.77,1)}
-function avatarPanel(){if(modal)return;open('<h2>角色創建</h2><p>暱稱、髮型、髮色與圍巾可隨時免費修改。儲存後立即套用到 3D 角色。</p><label>暱稱 <input id="avatarName" maxlength="12" autocomplete="off"></label><p>髮型 <select id="avatarStyle"><option value="0">短髮</option><option value="1">長髮</option><option value="2">束髮</option></select></p><p>髮色 <select id="avatarHair"><option value="0">栗棕</option><option value="1">墨黑</option><option value="2">金棕</option><option value="3">紫棕</option></select></p><p>圍巾 <select id="avatarScarf"><option value="0">暖金</option><option value="1">海藍</option><option value="2">森林綠</option><option value="3">莓紫</option></select></p><button id="avatarSave">儲存造型</button> <button id="exit">返回</button>');$('avatarName').value=state.avatar.name;$('avatarStyle').value=state.avatar.style;$('avatarHair').value=state.avatar.hair;$('avatarScarf').value=state.avatar.scarf||0;$('avatarSave').onclick=()=>{state.avatar={name:$('avatarName').value.trim().slice(0,12)||'冒險者',style:+$('avatarStyle').value,hair:+$('avatarHair').value,scarf:+$('avatarScarf').value};applyAvatar();close();toast('角色造型已更新')};$('exit').onclick=close}
+function avatarPanel(){
+  if(modal)return;
+  const choices=names=>names.map((name,index)=>'<option value="'+index+'">'+name+'</option>').join('');
+  open(`
+    <h2>角色創建</h2>
+    <div class="avatarLayout">
+      <div class="avatarFields">
+        <label>暱稱 <input id="avatarName" maxlength="12" autocomplete="off"></label>
+        <label>髮型 <select id="avatarStyle">${choices(hairStyles244.map(style=>style.name))}</select></label>
+        <label>髮色 <select id="avatarHair">${choices(hairPalette.map(([name])=>name))}</select></label>
+        <label>圍巾 <select id="avatarScarf">${choices(scarfPalette.map(([name])=>name))}</select></label>
+      </div>
+      <figure class="avatarPreview">
+        <figcaption id="avatarPreviewName"></figcaption>
+        <div id="avatarPreviewView"></div>
+        <button id="avatarPreviewHat" type="button" aria-pressed="false">隱藏頭飾</button>
+      </figure>
+    </div>
+    <button id="avatarSave" type="button">儲存造型</button> <button id="exit" type="button">返回</button>
+  `);
+  const name=$('avatarName'),style=$('avatarStyle'),hairChoice=$('avatarHair'),scarfChoice=$('avatarScarf');
+  name.value=state.avatar.name;
+  style.value=state.avatar.style;
+  hairChoice.value=state.avatar.hair;
+  scarfChoice.value=state.avatar.scarf??0;
+  const draft=()=>({name:name.value.trim().slice(0,12)||'冒險者',style:Number(style.value),hair:Number(hairChoice.value),scarf:Number(scarfChoice.value)});
+  const caption=$('avatarPreviewName'),hatButton=$('avatarPreviewHat');
+  let hideHat=false;
+  const redraw=modelPreview237($('avatarPreviewView'),'角色造型即時預覽',(model,refs,nodes)=>{
+    paintAvatarAppearance(draft(),nodes[hairIndex244],hairStyleIndices244.map(i=>nodes[i]),refs.scarf);
+    refs.aura.visible=refs.crown.visible=false;
+    if(hideHat){
+      refs.fashion215.visible=refs.helm210.visible=refs.helmTrim210.visible=refs.helmGem210.visible=false;
+      findModel236(model).profession.forEach(hat=>{hat.visible=false});
+    }
+  });
+  function updateCaption(){caption.textContent=draft().name}
+  updateCaption();
+  name.addEventListener('input',updateCaption);
+  for(const field of [style,hairChoice,scarfChoice])field.addEventListener('change',redraw);
+  hatButton.onclick=()=>{
+    hideHat=!hideHat;
+    hatButton.setAttribute('aria-pressed',String(hideHat));
+    redraw();
+  };
+  $('avatarSave').onclick=()=>{
+    state.avatar=draft();
+    applyAvatar();close();toast('角色造型已更新');
+  };
+  $('exit').onclick=close;
+}
 
 function regionSpec(type,zone=state.region){const sets={factor:[['苔蘚精靈',65,0x76a85b,20,35],['橡果守衛',95,0xa57a49,30,50],['古木巨人',160,0x706b43,55,85],['遠古樹精',420,0x587c46,250,300]],fraction:[['沙漠精靈',65,0xd8ad64,20,35],['赤砂菇',95,0xc67a46,30,50],['砂岩巨人',160,0xb99a67,55,85],['黃金巨人',420,0xc49a42,250,300]],circle:[['月光精靈',65,0x99addb,20,35],['星光菇',95,0x9292c8,30,50],['石柱守衛',160,0x8894ab,55,85],['圓月守護者',420,0x687bb0,250,300]],speed:[['潮汐精靈',65,0x64c4c4,20,35],['珊瑚菇',95,0xe18b85,30,50],['礁岩巨人',160,0x688a9d,55,85],['疾風海龍守衛',420,0x397f99,250,300]],ratio:[['山谷精靈',65,0x9bbd77,20,35],['高山菇',95,0xa795bf,30,50],['山岩巨人',160,0x85807d,55,85],['山岳巨獸',420,0x77678f,250,300]],review:[['記憶精靈',65,0xb69bd4,20,35],['幻影菇',95,0x9c73ba,30,50],['水晶守衛',160,0x8974ad,55,85],['心魔幻影',420,0x674e91,250,300]]};return sets[zone]?.[type]}
 const zoneDecor=new T.Group();scene.add(zoneDecor);let activeZone=null;
@@ -1529,10 +1694,7 @@ function valley240(kit){
     const y=.55+i*.62,z=-15.9-i*2.6;
     p('box',0x9ba4a2,-11.5,y/2,z,9,y,2.65);
     p('box',0x8eba62,-11.5,y+.09,z,8.8,.19,2.54);
-    for(let j=0;j<(i+1)*6;j++){
-      const x=-15.2+(j%9)*.88,dz=Math.floor(j/9)*.9;
-      p('cone',[0xe4c768,0x78a351,0xaf92be][i],x,y+.29,z-.52+dz,.14,.38,.17);
-    }
+    for(const offset of [-.68,0,.68])p('box',0x846446,-11.5,y+.20,z+offset,8.05,.065,.38);
   }
   for(const [x,z] of [[-10,4],[-15,8],[12,5]]){cabin238(kit,x,z,4,3.6,0xc88050);lamp238(kit,x-2,z+2.4)}
   cabin238(kit,10,-12,4,3.4,0xc88050);
@@ -1639,6 +1801,10 @@ const missions241={
 const shipNames241=['小型木船','冒險帆船','疾風快船'];
 const crops241=['小麥','蔬菜','薰衣草'];
 const recipients241=['村長','園丁','商人'];
+const circleScale243=.17;
+function circleMeasure243(p){
+  return {radius:p.radius*circleScale243,length:2*p.radius*p.piHundredths*circleScale243/100};
+}
 function taipeiDate241(now=new Date()){
   const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
   const value=Object.fromEntries(parts.map(part=>[part.type,part.value]));
@@ -1655,6 +1821,23 @@ function divisors241(total){
 function splitFruit241(total,baskets){
   if(!Number.isInteger(baskets)||baskets<1||baskets>total)return null;
   return {per:Math.floor(total/baskets),rest:total%baskets};
+}
+function forestLayout243(total,count){
+  const {per,rest}=splitFruit241(total,count);
+  const cols=Math.min(10,Math.ceil(Math.sqrt(count*1.65)));
+  const rows=Math.ceil(count/cols);
+  const spacing=Math.min(1.75,6.1/cols,3.5/rows);
+  const fruit=[];
+  const baskets=Array.from({length:count},(_,i)=>{
+    const x=(i%cols-(cols-1)/2)*spacing;
+    const z=(Math.floor(i/cols)-(rows-1)/2)*spacing-.35;
+    const grid=Math.ceil(Math.sqrt(per));
+    const step=spacing*.51/grid;
+    for(let j=0;j<per;j++)fruit.push([x+(j%grid-(grid-1)/2)*step,z+(Math.floor(j/grid)-(Math.ceil(per/grid)-1)/2)*step,Math.min(.095,step*.43)]);
+    return [x,z,spacing];
+  });
+  for(let i=0;i<rest;i++)fruit.push([(i%16-7.5)*.23,1.83+Math.floor(i/16)*.17,.069]);
+  return {baskets,fruit};
 }
 function exactNumber241(raw){
   if(typeof raw!=='string'||!/^\d{1,4}(?:\.\d{1,2})?$/.test(raw))return null;
@@ -1701,14 +1884,41 @@ function generatedMission241(region,difficulty=0,day=''){
   return {...template,region,difficulty,day,questInstanceId,questionSeed,generatedParameters:params,schemaVersion:missionSchema241};
 }
 function newMathRun241(mission,completedAt=null){
-  const sceneInteractionState={baskets:1,found:[],amounts:[0,0,0],measure:0,answer:'',ship:0};
-  return {...mission,sceneInteractionState,hintsUsed:0,attempts:0,completedAt,rewardClaimed:false};
+  const sceneInteractionState={baskets:1,found:[],measure:0,answer:'',ship:0};
+  const {total,area}=mission.generatedParameters;
+  if(mission.region==='fraction')sceneInteractionState.amounts=[0,0,0];
+  if(mission.region==='ratio')sceneInteractionState.plots=Array.from({length:total},(_,i)=>({
+    plotId:i+1,cropType:null,area,occupied:false
+  }));
+  return {...mission,sceneInteractionState,hintsUsed:0,attempts:0,completedAt};
+}
+function terraceTotals243(plots){
+  return plots.reduce((totals,plot)=>{
+    if(plot.occupied)totals[plot.cropType]+=plot.area;
+    return totals;
+  },[0,0,0]);
+}
+function setTerracePlot243(run,plotId,cropType){
+  const plot=run.sceneInteractionState.plots?.[plotId-1];
+  if(!plot||plot.plotId!==plotId||(cropType!==null&&(!Number.isInteger(cropType)||cropType<0||cropType>=3)))return false;
+  plot.cropType=cropType;plot.occupied=cropType!==null;
+  return true;
 }
 function allocate241(run,index,change){
+  if(!Number.isInteger(index)||index<0||index>=3||(change!==1&&change!==-1))return false;
+  if(run.region==='ratio'){
+    const plots=run.sceneInteractionState.plots;
+    const plot=change===1?plots.find(p=>!p.occupied):[...plots].reverse().find(p=>p.cropType===index);
+    return !!plot&&setTerracePlot243(run,plot.plotId,change===1?index:null);
+  }
   const amounts=run.sceneInteractionState.amounts;
-  if((run.region!=='fraction'&&run.region!=='ratio')||!Number.isInteger(index)||index<0||index>=amounts.length||(change!==1&&change!==-1))return false;
+  if(!amounts||run.region!=='fraction')return false;
   if(amounts[index]+change<0||amounts.reduce((sum,n)=>sum+n,0)+change>run.generatedParameters.total)return false;
   amounts[index]+=change;return true;
+}
+const voyageMsPerHour243=900;
+function voyageDistance243(distance,speed,hours){
+  return Math.min(distance,Math.max(0,hours)*speed);
 }
 function voyageResult241(params,index,hours){
   const ship=params.ships[index];
@@ -1719,28 +1929,178 @@ function voyageResult241(params,index,hours){
 }
 function verifyMath241(run){
   const p=run.generatedParameters,s=run.sceneInteractionState;
-  if(run.region==='factor')return new Set(s.found).size===p.divisors.length&&s.found.every(n=>p.divisors.includes(n));
+  if(run.region==='factor')return new Set(s.found).size===(p.divisorCount??p.divisors.length)&&s.found.every(n=>Number.isInteger(n)&&n>0&&p.total%n===0);
   if(run.region==='circle')return exactNumber241(s.answer)===2*p.radius*p.piHundredths;
   if(run.region==='speed')return voyageResult241(p,s.ship,s.answer)==='complete';
+  if(run.region==='ratio')return terraceTotals243(s.plots).every((n,i)=>n===p.targets[i]*p.area);
   return s.amounts.length===p.targets.length&&s.amounts.every((n,i)=>n===p.targets[i]);
 }
 // End contextual math templates.
+
+const mathDragThreshold242=8;
+function mathFrame242(canvas,toolbar,panel,side){
+  const left=12,right=Math.max(13,canvas.width-12);
+  const top=Math.max(10,toolbar.bottom-canvas.top+8);
+  const bottom=Math.max(top+24,canvas.height-12);
+  const sceneRight=side&&panel?Math.max(left+24,Math.min(right,panel.left-canvas.left-12)):right;
+  const sceneBottom=!side&&panel?Math.max(top+24,Math.min(bottom,panel.top-canvas.top-12)):bottom;
+  return {width:sceneRight-left,height:sceneBottom-top,x:(left+sceneRight)/2,y:(top+sceneBottom)/2};
+}
+function mathDistance242(radius,frameHeight,available,fov){
+  const viewTangent=Math.tan(fov*Math.PI/360)*Math.min(available.width,available.height)/frameHeight;
+  return radius/Math.sin(Math.atan(viewTangent));
+}
+function mathCamera242(camera,root,focusObjects=null,viewpoint={}){
+  const canvas=renderer.domElement,panel=$('panel');
+  const side=matchMedia('(orientation:landscape) and (min-width:760px)');
+  const focus=new T.Vector3(),sphere=new T.Sphere();
+  const bounds=new T.Box3();
+  root.updateWorldMatrix(true,true);
+  if(focusObjects)for(const object of focusObjects)bounds.expandByObject(object);
+  else bounds.setFromObject(root);
+  bounds.getBoundingSphere(sphere);
+  focus.copy(sphere.center);
+  const radius=Math.max(sphere.radius,.5);
+  const {yaw:defaultYaw=.55,pitch:defaultPitch=.56}=viewpoint;
+  let yaw=defaultYaw,pitch=defaultPitch,zoom=1,topDown=false,dirty=true;
+  const tools=document.createElement('div');
+  tools.id='mathCamera242';tools.setAttribute('role','group');tools.setAttribute('aria-label','情境任務攝影機');
+  document.body.append(tools);
+  const button=(name,label,invoke)=>{
+    const b=document.createElement('button');
+    b.type='button';b.textContent=name;b.setAttribute('aria-label',label);
+    b.onclick=invoke;tools.append(b);return b;
+  };
+  function zoomBy(factor){zoom=T.MathUtils.clamp(zoom*factor,.62,1.65);dirty=true}
+  const closer=button('＋','放大視角',()=>zoomBy(.85));
+  const farther=button('−','縮小視角',()=>zoomBy(1/.85));
+  const overhead=()=>{topDown=true;dirty=true;mode()};
+  const above=button('俯視','從正上方俯視',overhead);
+  const angled=button('斜視','切換斜上方視角',()=>{topDown=false;pitch=defaultPitch;dirty=true;mode()});
+  button('重設','重設任務視角',()=>{yaw=defaultYaw;pitch=defaultPitch;zoom=1;topDown=false;dirty=true;mode()});
+  let collapsed=false;
+  const toggle=button('收合面板','收合操作面板',()=>{
+    collapsed=!collapsed;
+    document.body.classList.toggle('mathPanelCollapsed242',collapsed);
+    toggle.textContent=collapsed?'展開面板':'收合面板';
+    toggle.setAttribute('aria-label',collapsed?'展開操作面板':'收合操作面板');
+    toggle.setAttribute('aria-expanded',String(!collapsed));
+    clearPointer();
+    dirty=true;
+  });
+  toggle.setAttribute('aria-expanded','true');
+  toggle.setAttribute('aria-controls','panel');
+  function mode(){above.setAttribute('aria-pressed',String(topDown));angled.setAttribute('aria-pressed',String(!topDown))}
+  mode();
+  function update(){
+    if(!dirty)return;
+    dirty=false;
+    const viewport=canvas.getBoundingClientRect();
+    if(!viewport.width||!viewport.height)return;
+    const frame=mathFrame242(viewport,tools.getBoundingClientRect(),collapsed?null:panel.getBoundingClientRect(),side.matches);
+    const distance=mathDistance242(radius,viewport.height,frame,camera.fov)*zoom*1.08;
+    // Lens shift puts the optical axis in the usable part of the canvas.
+    camera.setViewOffset(viewport.width,viewport.height,viewport.width/2-frame.x,viewport.height/2-frame.y,viewport.width,viewport.height);
+    camera.far=Math.max(165,distance+95);
+    camera.updateProjectionMatrix();
+    const theta=topDown?Math.PI*.499:pitch;
+    const horizontal=distance*Math.cos(theta);
+    camera.position.set(focus.x+horizontal*Math.sin(yaw),focus.y+distance*Math.sin(theta),focus.z+horizontal*Math.cos(yaw));
+    camera.lookAt(focus);
+    camera.updateMatrixWorld();
+    closer.disabled=zoom<=.62;farther.disabled=zoom>=1.65;
+  }
+  let input=null;
+  const events=new AbortController();
+  function clearPointer(e){
+    if(!input||(e?.pointerId!==undefined&&e.pointerId!==input.id))return;
+    const id=input.id;
+    input=null;
+    if(canvas.hasPointerCapture(id))canvas.releasePointerCapture(id);
+  }
+  function refresh(){dirty=true;clearPointer()}
+  function distanceMoved(e){return Math.hypot(e.clientX-input.x,e.clientY-input.y)}
+  function orbit(dx,dy){
+    yaw-=dx*.009;
+    if(!topDown)pitch=T.MathUtils.clamp(pitch+dy*.008,.20,1.38);
+    dirty=true;
+  }
+  function listen(target,event,fn,options={}){target.addEventListener(event,fn,{...options,signal:events.signal})}
+  listen(canvas,'pointerdown',e=>{
+    if(input||!e.isPrimary||e.button!==0)return;
+    input={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,drag:false};
+    canvas.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  listen(canvas,'pointermove',e=>{
+    if(e.pointerId!==input?.id)return;
+    if(!input.drag&&distanceMoved(e)<mathDragThreshold242)return;
+    input.drag=true;
+    orbit(e.clientX-input.lastX,e.clientY-input.lastY);
+    input.lastX=e.clientX;input.lastY=e.clientY;
+  });
+  listen(canvas,'pointerup',e=>{
+    if(e.pointerId!==input?.id)return;
+    const tap=!input.drag&&distanceMoved(e)<mathDragThreshold242;
+    clearPointer(e);
+    if(tap&&document.elementFromPoint(e.clientX,e.clientY)===canvas){
+      update();
+      const picked=mathScene241?.hit(e.clientX,e.clientY);
+      if(picked!==null&&picked!==undefined)mathScene241.onPick(picked);
+    }
+  });
+  listen(canvas,'pointercancel',clearPointer);
+  listen(canvas,'lostpointercapture',clearPointer);
+  listen(canvas,'wheel',e=>{e.preventDefault();zoomBy(Math.exp(T.MathUtils.clamp(e.deltaY,-180,180)*.002))},{passive:false});
+  for(const event of ['blur','resize','orientationchange'])listen(window,event,refresh);
+  listen(document,'visibilitychange',refresh);
+  if(window.visualViewport)listen(window.visualViewport,'resize',refresh);
+  const layout=new ResizeObserver(()=>{dirty=true});
+  for(const element of [canvas,panel,tools])layout.observe(element);
+  update();
+  return {update,orbit,overhead,dispose(){
+    clearPointer();events.abort();layout.disconnect();tools.remove();
+    document.body.classList.remove('mathPanelCollapsed242');
+  }};
+}
+function renderMath242(view){
+  // Apply visibility only to this render. Multiplayer, character state and the main camera are unaffected.
+  view.controls.update();
+  const saved=view.hiddenActors;
+  function hide(object){
+    if(object?.visible){saved.push(object);object.visible=false}
+  }
+  hide(player);hide(petGroup221);hide(warning?.ring);
+  for(const actor of monsters)hide(actor.group);
+  for(const peer of peers224.values())hide(peer.g);
+  for(const chest of chests)hide(chest.g);
+  try{renderer.render(scene,view.camera)}
+  finally{for(const object of saved)object.visible=true;saved.length=0}
+}
 
 function createMathScene241(run){
   const {region,x,z,generatedParameters:p,sceneInteractionState:s}=run;
   const root=new T.Group();
   const camera=new T.PerspectiveCamera(42,cam.aspect,.1,165);
   const temp=new T.Object3D();
-  const small=matchMedia('(max-width: 799px)').matches;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const colors=[0xe6bb69,0x69aa59,0xb28dd0];
   const tableY=ground240(region,x,z);
   const origin=new T.Vector3(x,tableY,z-1.2);
   const targets=[];
   const ray=new T.Raycaster(),point=new T.Vector2();
-  let fruit,baskets,jars=[],reservoir,pour,plots=[],crops=[],lines=[],route=[],ship,pulse;
+  let fruit,baskets,jars=[],reservoir,pour,plots=[],crops=[],lines=[],pulse;
+  const fleet=[];
+  let sailing=null,observedTime=0,shownTick=-1,compareVoyage=false;
+  let renderTimeline=()=>{};
   const celebration=[];
-  let effectAt=0,fillAt=0,pourIndex=-1,routeAt=0;
+  let circleArc,unrollAt=0,unrollProgress=0;
+  let effectAt=0,waterTransfer=null;
+  const waterDuration=1100;
+  let waterStage=null;
+  const pourStart=new T.Vector3(),pourEnd=new T.Vector3();
+  let controls,wovenRims,forestLabels,forestCount=0,fruitFrom,fruitTo,fruitStart=0;
+  const forestPoint=new T.Vector3(),forestScale=new T.Vector3(),forestRotation=new T.Quaternion();
+  const forestMatrix=new T.Matrix4();
   function piece(geometry,color,x,y,z,parent=root){
     const material=new T.MeshStandardMaterial({color,roughness:.82});
     const object=new T.Mesh(geometry,material);
@@ -1759,15 +2119,42 @@ function createMathScene241(run){
     object.count=count;object.instanceMatrix.needsUpdate=true;
   }
   function plank(w,h,d,c,x,y,z,parent=root){return piece(new T.BoxGeometry(w,h,d),c,x,y,z,parent)}
-  function vessel(x,z,r,index=-1){
-    const clay=piece(new T.CylinderGeometry(r,r*.76,.58,14,1,true),0xbd8053,x,.29,z);
-    clay.material.side=T.DoubleSide;
-    if(index>=0){clay.userData.mathPick=index;targets.push(clay)}
-    const rim=piece(new T.TorusGeometry(r,.025,6,16),0xf2c483,x,.58,z);
-    rim.rotation.x=Math.PI/2;
-    piece(new T.CylinderGeometry(r*.76,r*.76,.07,14),0xb47c50,x,.04,z);
-    for(let i=1;i<=Math.min(8,p.total);i++)plank(.10,.018,.035,0xf8dfab,x,.10+i*.46/p.total,z+r*.85);
-    return piece(new T.CylinderGeometry(r*.91,r*.72,1,14),0x71bfd3,x,.12,z);
+  function labelSurface243(width,height,pixels=512){
+    const canvas=document.createElement('canvas');
+    canvas.width=pixels;canvas.height=Math.round(pixels*height/width);
+    const ctx=canvas.getContext('2d');
+    const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
+    const material=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false,side:T.DoubleSide});
+    const mesh=new T.Mesh(new T.PlaneGeometry(width,height),material);
+    root.add(mesh);
+    return {mesh,ctx,map,canvas};
+  }
+  function groundLabel243(text,x,z,width=1.25,y=.08){
+    const label=labelSurface243(width,.34,256);
+    label.mesh.rotation.x=-Math.PI/2;
+    label.mesh.position.set(x,y,z);
+    label.ctx.fillStyle='#234a37';label.ctx.fillRect(0,0,label.canvas.width,label.canvas.height);
+    label.ctx.fillStyle='#fff5d9';label.ctx.font='bold '+Math.round(label.canvas.height*.56)+'px sans-serif';
+    label.ctx.textAlign='center';label.ctx.textBaseline='middle';
+    label.ctx.fillText(text,label.canvas.width/2,label.canvas.height/2,label.canvas.width-12);
+    label.map.needsUpdate=true;
+    return label.mesh;
+  }
+  function vessel(x,z,index=-1){
+    const radius=.43,base=.10,height=.56;
+    const clay=piece(new T.CylinderGeometry(.50,.39,base,16),0xbd8053,x,base/2,z);
+    const wall=piece(new T.CylinderGeometry(radius,radius,height,20,1,true),0xc7f2f4,x,base+height/2,z);
+    wall.material.transparent=true;wall.material.opacity=.28;wall.material.depthWrite=false;wall.material.side=T.DoubleSide;
+    if(index>=0){wall.userData.mathPick=clay.userData.mathPick=index;targets.push(wall,clay)}
+    for(let i=0;i<=p.total;i++){
+      const mark=piece(new T.TorusGeometry(radius,.009,4,20),i===p.total?0xe9bd72:0xc79865,x,base+height*i/p.total,z);
+      mark.rotation.x=-Math.PI/2;
+    }
+    const text=index<0?'公共水桶':recipients241[index]+' '+p.targets[index]+'/'+p.total+' 桶';
+    groundLabel243(text,x,z+.75,1.48);
+    const liquid=piece(new T.CylinderGeometry(radius-.018,radius-.018,1,20),0x48b9d4,x,base,z);
+    if(index>=0){liquid.userData.mathPick=index;targets.push(liquid)}
+    return liquid;
   }
   function ring(radius,color,y){
     const mesh=piece(new T.TorusGeometry(radius,.038,6,48),color,0,y,0);
@@ -1783,21 +2170,31 @@ function createMathScene241(run){
     }
   }
   if(region==='factor'){
-    origin.set(x-3.15,0,z+.6);
-    plank(6.9,.15,4.65,0xb58b57,0,-.075,0);
-    baskets=batch(new T.CylinderGeometry(.29,.22,.16,10),0xa36d45,p.total);
+    origin.set(x-6.15,.075,z+1.4);
+    plank(6.9,.15,4.95,0xb58b57,0,-.075,0);
+    for(let i=1;i<7;i++)plank(.019,.012,4.93,0x93683f,i-3.5,.003,0);
+    plank(4.05,.045,.68,0xdfbe86,0,.024,2.05);
+    baskets=batch(new T.CylinderGeometry(.36,.27,.10,14),0xa27143,p.total);
     baskets.boundingSphere=new T.Sphere(new T.Vector3(),4.25);
+    wovenRims=batch(new T.TorusGeometry(.36,.033,7,18).rotateX(-Math.PI/2),0xdca768,p.total);
     targets.push(baskets);
-    fruit=batch(new T.IcosahedronGeometry(.071,1),0xd8684e,p.total);
-    for(let i=0;i<p.total;i++)fruit.setColorAt(i,new T.Color(i%3?0xe3754e:0xf0b954));
+    fruit=batch(new T.SphereGeometry(1,8,6),0xffffff,p.total);
+    forestLabels=labelSurface243(6.8,4.9,1024);
+    forestLabels.mesh.rotation.x=-Math.PI/2;
+    forestLabels.mesh.position.y=.055;
+    for(let i=0;i<p.total;i++)fruit.setColorAt(i,new T.Color(i%3?0xe06646:0xf5ba59));
     pulse=ring(.54,0x73dfda,.12);pulse.position.set(0,.12,-1.8);
     residents();
   }else if(region==='fraction'){
-    origin.z=z+.85;
-    plank(5.8,.12,2.8,0xe0c5a0,0,-.06,0);
-    reservoir=vessel(0,-.66,.55);
-    jars=[-1.5,0,1.5].map((v,i)=>vessel(v,.65,.40,i));
-    pour=piece(new T.CylinderGeometry(.057,.036,1,8),0x86d9e7,0,.82,0);
+    // Keep the reservoir and jars clear of the oasis awning when viewed from above.
+    origin.x=x+.65;
+    origin.z=z+2.3;
+    plank(5.8,.12,3.1,0xe0c5a0,0,-.06,.12);
+    reservoir=vessel(0,-.9);
+    jars=[-1.65,0,1.65].map((v,i)=>vessel(v,.65,i));
+    pour=batch(new T.SphereGeometry(.085,10,8),0x39b6dc,7);
+    finish(pour,7);
+    waterStage=[...root.children].filter(object=>object!==pour);
     pour.visible=false;
     pulse=ring(.53,0x65c9e3,.025);pulse.position.z=-.66;
     residents();
@@ -1810,119 +2207,245 @@ function createMathScene241(run){
     }
   }else if(region==='circle'){
     origin.set(0,.74,-13);
-    piece(new T.SphereGeometry(.105,12,8),0xffd477,0,.075,0);
+    const {radius,length}=circleMeasure243(p);
+    const diameter=2*radius;
+    piece(new T.SphereGeometry(.105,12,8),0xffd477,0,.14,0);
+    for(const x of [-radius,radius])piece(new T.SphereGeometry(.105,12,8),0x4daac2,x,.14,0);
+    const radiusText=groundLabel243('半徑 '+p.radius+' 公尺',radius*.5,.63,1.65,.117);
+    const diameterText=groundLabel243('直徑 '+2*p.radius+' 公尺',0,.63,1.65,.117);
     lines=[
-      plank(4.8,.025,.085,0xf1c469,2.4,.066,0),
-      plank(9.6,.025,.085,0xf1c469,0,.067,0)
+      [plank(radius,.025,.085,0xf1c469,radius*.5,.13,0),radiusText],
+      [plank(diameter,.025,.085,0xf1c469,0,.13,0),diameterText]
     ];
-    for(let i=0;i<32;i++){
-      const a=i*Math.PI/16;
-      const mark=plank(.89,.038,.12,0x65c5d1,4.8*Math.sin(a),.066,4.8*Math.cos(a));
-      mark.rotation.y=a;route.push(mark);
+    const marks=batch(new T.BoxGeometry(length/40*.84,.041,.105),0xffffff,40);
+    for(let i=0;i<40;i++)marks.setColorAt(i,new T.Color(i%4===0?0x64cedd:0x82d6e0));
+    finish(marks,40);
+    const compare=[];
+    for(let i=0;i<=3;i++){
+      const lengthPart=i===3?length-3*diameter:diameter;
+      const x=-length/2+i*diameter+lengthPart/2;
+      compare.push(plank(lengthPart,.035,.16,i%2?0xe0ae57:0xf5d888,x,.13,-radius+.43));
     }
-    pulse=ring(4.8,0xf2cb79,.081);
+    compare.push(groundLabel243('3 個直徑 + 一小段',0,-radius-.36,2.3,.115));
+    circleArc={marks,compare,radius,length};
+    pulse=ring(radius,0xf2cb79,.105);
     [0xf1c469,0x6cb5d1,0x6ba681].forEach((color,i)=>{
-      const stone=piece(new T.CylinderGeometry(.33,.40,.22,9),color,(i-1)*.91,.14,5.2);
+      const stone=piece(new T.CylinderGeometry(.27,.34,.18,9),color,(i-1)*.72,.14,radius+1.01);
       stone.userData.mathPick=i;targets.push(stone);
     });
   }else if(region==='ratio'){
-    origin.set(-8,ground240('ratio',x,z)+.25,-17);
-    const cols=Math.ceil(p.total/4);
-    for(let i=0;i<p.total;i++){
-      const plot=plank(.48,.14,.48,0x966848,(i%cols-(cols-1)/2)*.54,.07,(Math.floor(i/cols)-1.5)*.54);
-      plot.userData.mathPick=i;plots.push(plot);targets.push(plot);
+    origin.set(-11.5,0,-15.9);
+    const cols=Math.ceil(p.total/3),step=7.8/cols;
+    for(const plotData of s.plots){
+      const i=plotData.plotId-1,row=i%3,col=Math.floor(i/3);
+      const px=(col-(cols-1)/2)*step,py=.55+row*.62+.23,pz=-row*2.6;
+      const plot=plank(step*.88,.10,1.75,0x9c704a,px,py,pz);
+      plot.userData.mathPick=plotData.plotId;
+      plots.push(plot);targets.push(plot);
+      groundLabel243(String(plotData.plotId),px,pz+.69,Math.min(.55,step*.77),py+.057);
     }
-    crops=colors.map((color,i)=>batch(i===1?new T.IcosahedronGeometry(.17,0):new T.ConeGeometry(.13,.42,6),color,p.total));
-    pulse=ring(.45,0xe4bf69,.19);pulse.position.x=cols*.28+.6;
-    for(let i=0;i<6;i++){
-      const a=i*Math.PI/3;
-      const spoke=plank(.055,.72,.055,0xc28c5c,pulse.position.x,.19,0);
-      pulse.attach(spoke);spoke.position.set(0,0,.04);spoke.rotation.z=a;
-    }
-    pulse.rotation.set(0,0,0);
+    const spear=new T.ConeGeometry(.076,.32,6);
+    crops=[
+      [batch(new T.CylinderGeometry(.022,.03,.34,5),0x9b7e35,p.total*3),batch(spear,0xf1c35d,p.total*3)],
+      [batch(new T.SphereGeometry(.115,8,6).scale(1,.66,1),0x76b45a,p.total*4)],
+      [batch(new T.CylinderGeometry(.019,.027,.37,5),0x607954,p.total*3),batch(new T.SphereGeometry(.075,6,5).scale(1,1.75,1),0xb48cda,p.total*3)]
+    ];
+    const wheel=new T.Group();root.add(wheel);wheel.position.set(4.5,1.28,-2.6);
+    pulse=piece(new T.TorusGeometry(.57,.057,6,24),0xe4bf69,0,0,0,wheel);
+    for(let i=0;i<6;i++)plank(.038,1.03,.065,0xc28c5c,0,0,0,pulse).rotation.z=i*Math.PI/6;
   }else{
-    origin.set(40,.08,10);
-    for(let i=0;i<14;i++)route.push(plank(.32,.032,.16,0xffe5ad,-2.55+i*.46,.03,0));
-    piece(new T.CylinderGeometry(.56,.62,.18,14),0x95ab7c,-2.7,0,0);
-    piece(new T.CylinderGeometry(.56,.62,.18,14),0x95ab7c,3.45,0,0);
-    ship=new T.Group();root.add(ship);
-    piece(new T.SphereGeometry(1,14,8),0xa57347,0,.11,0,ship).scale.set(.53,.13,.24);
-    plank(.045,.64,.045,0x806040,0,.43,0,ship);
-    const sail=piece(new T.ConeGeometry(.28,.55,3),0xf8e9bd,.16,.45,0,ship);
-    sail.scale.z=.27;
-    targets.push(ship);
-    pulse=ring(.32,0x73dfda,.02);pulse.position.x=3.45;
+    origin.set(43,.08,16.4);
+    for(let row=0;row<3;row++){
+      const z=(row-1)*1.18;
+      for(let i=0;i<16;i++)plank(.40,.025,.13,i%4===0?0xffd684:0xf4ead2,-4+i*.52,.03,z);
+      const boat=ship243(row);
+      boat.position.set(-4,.08,z);
+      fleet.push(boat);targets.push(boat);
+    }
+    for(const [x,color] of [[-4,0x6eaa80],[4,0xd1ac62]]){
+      const island=piece(new T.CylinderGeometry(.79,.9,.15,12),color,x,0,-2.13);
+      island.scale.z=.74;
+      plank(1.1,.13,.22,0xa77747,x,.08,-1.66);
+    }
+    groundLabel243('起點・0 公里',-4,-2.8,2);
+    groundLabel243('終點・'+p.distance+' 公里',4,-2.8,2.2);
+    pulse=ring(.4,0x73dfda,.025);pulse.position.x=4;
+  }
+  function ship243(index){
+    const boat=new T.Group();root.add(boat);
+    const width=[.23,.32,.20][index],length=[.54,.67,.72][index];
+    const shape=new T.Shape();
+    shape.moveTo(-length,-width*.68);shape.lineTo(-length,width*.68);
+    shape.quadraticCurveTo(-.25,width,length*.52,width*.62);
+    shape.lineTo(length,0);shape.lineTo(length*.52,-width*.62);
+    shape.quadraticCurveTo(-.25,-width,-length,-width*.68);
+    const hull=piece(new T.ExtrudeGeometry(shape,{depth:.13,bevelEnabled:false,curveSegments:4}),[0xb98a58,0x8b5d3d,0x437683][index],0,.02,0,boat);
+    hull.rotation.x=-Math.PI/2;
+    if(index===0){
+      for(const x of [-.30,.04,.28])plank(.10,.075,.39,0xe7c38c,x,.19,0,boat);
+      for(const side of [-1,1]){
+        const oar=plank(.10,.035,.64,0xe7c38c,-.05,.22,side*.30,boat);
+        oar.rotation.y=side*.68;
+        plank(.22,.035,.12,0xd3a775,-.28,.215,side*.48,boat);
+      }
+    }else if(index===1){
+      plank(.067,.90,.067,0x7f5b3e,-.1,.57,0,boat);
+      const sail=new T.Shape();
+      sail.moveTo(-.06,.25);sail.lineTo(-.06,1.0);sail.quadraticCurveTo(.38,.78,.47,.28);sail.closePath();
+      piece(new T.ShapeGeometry(sail,6),0xffedbc,0,0,0,boat).material.side=T.DoubleSide;
+      const jib=new T.Shape();
+      jib.moveTo(-.2,.25);jib.lineTo(-.2,.78);jib.lineTo(-.55,.30);jib.closePath();
+      piece(new T.ShapeGeometry(jib),0x82c5c8,0,0,0,boat).material.side=T.DoubleSide;
+    }else{
+      const cabin=plank(.38,.27,.27,0xf3e6c3,-.23,.28,0,boat);
+      cabin.rotation.z=-.09;
+      plank(.43,.07,.31,0xa94e50,-.22,.43,0,boat);
+      plank(.15,.09,.15,0x294f61,.04,.30,0,boat);
+      for(const side of [-1,1])plank(.37,.055,.10,0x82bac5,.25,.13,side*.22,boat);
+    }
+    boat.traverse(node=>{if(node.isMesh)node.userData.mathPick=index});
+    return boat;
+  }
+  function placeFleet243(hours,compare,bob=0){
+    fleet.forEach((boat,i)=>{
+      boat.visible=compare||i===s.ship;
+      boat.position.x=-4+8*voyageDistance243(p.distance,p.ships[i].speed,hours)/p.distance;
+      boat.position.y=.07+bob;
+    });
+    const tick=Math.floor(hours*10+.001);
+    if(tick!==shownTick){shownTick=tick;renderTimeline(hours)}
   }
   root.position.copy(origin);
-  camera.position.set(origin.x+(region==='circle'?6:5),origin.y+(region==='circle'?9:4.7),origin.z+(region==='circle'?13:8.1));
-  const target=origin.clone();
-  if(!small)target.x+=region==='circle'?3.2:2.05;
-  else target.y-=region==='circle'?1.7:1.6;
-  camera.lookAt(target);
   scene.add(root);
   function drawCrops(scale=1){
-    let index=0;
+    const counters=[0,0,0];
     temp.scale.setScalar(scale);
-    for(let i=0;i<crops.length;i++){
-      const crop=crops[i];
-      for(let j=0;j<s.amounts[i];j++){
-        const q=plots[index++].position;
-        transform(crop,j,q.x,.14+.18*scale,q.z);
+    for(const plot of s.plots){
+      const base=plots[plot.plotId-1];
+      base.material.color.setHex(plot.occupied?0x704d32:0x9c704a);
+      if(!plot.occupied)continue;
+      const i=plot.cropType,meshes=crops[i],q=base.position;
+      const stems=i===1?4:3;
+      for(let j=0;j<stems;j++){
+        const a=j*Math.PI*2/stems,px=q.x+.14*Math.cos(a),pz=q.z+.27*Math.sin(a);
+        const index=counters[i]++;
+        transform(meshes[0],index,px,q.y+.055+(i===1?.075:.17)*scale,pz);
+        if(meshes[1])transform(meshes[1],index,px,q.y+.055+.38*scale,pz);
       }
-      finish(crop,s.amounts[i]);
     }
+    crops.forEach((parts,i)=>parts.forEach(part=>finish(part,counters[i])));
     temp.scale.setScalar(1);
   }
   let growing=false;
   function update(){
     if(fruit){
-      const {per,rest}=splitFruit241(p.total,s.baskets);
-      const cols=Math.min(s.baskets,10),rows=Math.ceil(s.baskets/cols);
-      let f=0;
-      for(let i=0;i<s.baskets;i++){
-        const bx=(i%cols-(cols-1)/2)*.62,bz=(Math.floor(i/cols)-(rows-1)/2)*.61;
-        transform(baskets,i,bx,.10,bz);
-        for(let j=0;j<per;j++){
-          const r=Math.min(.2,.065*Math.sqrt(j)),a=j*2.4;
-          transform(fruit,f++,bx+Math.cos(a)*r,.22+Math.floor(j/14)*.085,bz+Math.sin(a)*r);
-        }
-      }
-      for(let i=0;i<rest;i++)transform(fruit,f++,(i%12-5.5)*.15,.085,2.03-Math.floor(i/12)*.15);
-      finish(baskets,s.baskets);finish(fruit,f);
+      if(forestCount===s.baskets)return;
+      const previousCount=forestCount;
+      const layout=forestLayout243(p.total,s.baskets);
+      const per=splitFruit241(p.total,s.baskets).per;
+      const {ctx,map,canvas}=forestLabels;
+      const px=x=>(x/6.8+.5)*canvas.width,pz=z=>(z/4.9+.5)*canvas.height;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle='#432b16';ctx.textAlign='center';ctx.textBaseline='middle';
+      layout.baskets.forEach(([x,z,scale],i)=>{
+        temp.scale.set(scale,1,scale);
+        transform(baskets,i,x,.077,z);
+        transform(wovenRims,i,x,.137,z);
+        ctx.font='600 '+Math.max(12,Math.round(scale*24))+'px sans-serif';
+        ctx.fillText((i+1)+'・'+per,px(x),pz(z+scale*.44));
+      });
+      ctx.font='600 17px sans-serif';
+      ctx.fillText('公共區・餘 '+(p.total%s.baskets)+' 顆',px(0),pz(2.37));
+      map.needsUpdate=true;
+      temp.scale.setScalar(1);
+      finish(baskets,s.baskets);finish(wovenRims,s.baskets);
+      fruitFrom=fruitTo||layout.fruit;fruitTo=layout.fruit;
+      fruitStart=performance.now();
+      forestCount=s.baskets;
+      finish(fruit,p.total);
+      drawFruit243(reduced||!previousCount?1:0);
+      if(s.baskets>=18&&previousCount<18)controls?.overhead();
     }else if(reservoir){
-      const fraction=(n,mesh)=>{mesh.visible=n>0;mesh.scale.y=.45*n/p.total;mesh.position.y=.07+mesh.scale.y/2};
-      fraction(p.total-s.amounts.reduce((a,b)=>a+b,0),reservoir);
-      jars.forEach((jar,i)=>fraction(s.amounts[i],jar));
+      drawWater243(performance.now());
     }else if(lines.length){
-      lines.forEach((o,i)=>o.visible=s.measure===i);
-      route.forEach(o=>o.visible=s.measure===2);
+      lines.forEach((group,i)=>group.forEach(o=>o.visible=s.measure===i));
+      circleArc.marks.visible=s.measure===2;
+      if(s.measure!==2){unrollAt=0;unrollProgress=0}
+      drawUnroll243(unrollProgress);
     }else if(plots.length)drawCrops();
-    else if(ship){
-      ship.scale.setScalar(1+s.ship*.12);
-      ship.children.at(-1).material.color.set([0xf3dab1,0x84bed4,0xd79da8][s.ship]);
-      if(!routeAt)ship.position.x=-2.5;
+    else if(fleet.length)placeFleet243(observedTime,compareVoyage);
+  }
+  function drawFruit243(t){
+    for(let i=0;i<p.total;i++){
+      const [x,z,r]=fruitTo[i], [oldX,oldZ,oldR]=fruitFrom[i];
+      forestPoint.set(oldX+(x-oldX)*t,.15+Math.sin(Math.PI*t)*.24,oldZ+(z-oldZ)*t);
+      forestScale.setScalar(oldR+(r-oldR)*t);
+      forestMatrix.compose(forestPoint,forestRotation,forestScale);
+      fruit.setMatrixAt(i,forestMatrix);
     }
+    fruit.instanceMatrix.needsUpdate=true;
+  }
+  function drawUnroll243(progress){
+    const {marks,compare,radius,length}=circleArc;
+    const bend=1-progress;
+    for(let i=0;i<marks.count;i++){
+      const u=(i+.5)/marks.count-.5;
+      const angle=2*Math.PI*u*bend;
+      const arcR=bend>1e-5?radius/bend:0;
+      const x=progress===1?u*length:Math.sin(angle)*arcR*(1+progress*(length/(2*Math.PI*radius)-1));
+      const z=progress===1?-radius:-radius+(1-Math.cos(angle))*arcR;
+      temp.rotation.y=-angle;
+      transform(marks,i,x,.15,z);
+    }
+    temp.rotation.y=0;
+    marks.instanceMatrix.needsUpdate=true;
+    compare.forEach(mesh=>mesh.visible=s.measure===2&&progress===1);
+  }
+  function drawWater243(now){
+    const levels=[p.total-s.amounts.reduce((a,b)=>a+b,0),...s.amounts];
+    const vessels=[reservoir,...jars];
+    let progress=1;
+    if(waterTransfer){
+      progress=T.MathUtils.clamp((now-waterTransfer.started)/waterDuration,0,1);
+      const {from,to}=waterTransfer;
+      pourStart.set(vessels[from].position.x,.73,vessels[from].position.z);
+      pourEnd.set(vessels[to].position.x,.73,vessels[to].position.z);
+      for(let i=0;i<7;i++){
+        const t=progress*1.36-i*.06;
+        if(t<0||t>1){temp.scale.setScalar(0);transform(pour,i,0,0,0);continue}
+        temp.scale.setScalar(.65+i*.07);
+        transform(pour,i,T.MathUtils.lerp(pourStart.x,pourEnd.x,t),.73+Math.sin(Math.PI*t)*.50,T.MathUtils.lerp(pourStart.z,pourEnd.z,t));
+      }
+      temp.scale.setScalar(1);
+      pour.instanceMatrix.needsUpdate=true;
+      levels[from]+=1-progress;
+      levels[to]-=1-progress;
+      if(progress===1)waterTransfer=null;
+    }
+    pour.visible=!!waterTransfer;
+    vessels.forEach((mesh,i)=>{
+      mesh.visible=levels[i]>0;
+      mesh.scale.y=.56*levels[i]/p.total;
+      mesh.position.y=.10+mesh.scale.y/2;
+    });
   }
   function animate(now){
-    if(camera.aspect!==cam.aspect){camera.aspect=cam.aspect;camera.updateProjectionMatrix()}
-    if(pour){
-      const progress=(now-fillAt)/390;
-      pour.visible=pourIndex>=0&&progress>=0&&progress<1&&!reduced;
-      if(pour.visible){
-        const dx=jars[pourIndex].position.x;
-        pour.position.set(dx*.5,.75,0);
-        pour.rotation.z=Math.atan2(-dx,.57);
-        pour.rotation.x=1.15;pour.scale.y=Math.hypot(dx,1.25);
-      }
+    if(fruit&&fruitStart&&!reduced){
+      const t=Math.min(1,(now-fruitStart)/420);
+      drawFruit243(t);
+      if(t===1)fruitStart=0;
     }
-    if(ship&&routeAt){
-      const t=reduced?1:Math.min((now-routeAt)/2600,1);
-      ship.position.x=-2.5+5.75*t;
-      ship.position.y=Math.sin(t*28)*.075;
+    if(waterTransfer)drawWater243(now);
+    if(sailing){
+      const {start,limit,compare}=sailing;
+      observedTime=Math.min(limit,(now-start)/voyageMsPerHour243);
+      placeFleet243(observedTime,compare,reduced?0:Math.sin(now/130)*.025);
+      if(observedTime>=limit)sailing=null;
     }
-    if(region==='circle'&&s.measure===2&&!reduced){
-      const step=Math.floor(now/65)%route.length;
-      route.forEach((o,i)=>o.material.color.setHex(i===step?0xffce6b:0x65c5d1));
+    if(unrollAt){
+      unrollProgress=reduced?1:T.MathUtils.clamp((now-unrollAt)/1500,0,1);
+      drawUnroll243(unrollProgress);
+      if(unrollProgress===1)unrollAt=0;
     }
     if(pulse){
       const t=now-effectAt;
@@ -1943,27 +2466,162 @@ function createMathScene241(run){
     }
   }
   update();
+  controls=mathCamera242(camera,root,waterStage,reservoir?{yaw:.16,pitch:.83}:undefined);
+  if(fruit&&s.baskets>=18)controls.overhead();
   function hit(clientX,clientY){
     const rect=renderer.domElement.getBoundingClientRect();
     point.set((clientX-rect.left)*2/rect.width-1,1-(clientY-rect.top)*2/rect.height);
     ray.setFromCamera(point,camera);
-    const mesh=ray.intersectObjects(targets,true)[0];
+    const mesh=ray.intersectObjects(targets,true).find(({object})=>object.visible&&(!fleet.length||fleet[object.userData.mathPick]?.visible));
     return mesh?mesh.object.userData.mathPick??0:null;
   }
-  return {camera,update,animate,
+  return {camera,update,animate,controls,hiddenActors:[],
     hit,
-    pour(i){pourIndex=i;fillAt=performance.now()},
-    startVoyage(){routeAt=performance.now()},
+    pour(i,direction){
+      if(reduced)return;
+      const jar=i+1;
+      waterTransfer={from:direction>0?0:jar,to:direction>0?jar:0,started:performance.now()};
+    },
+    startVoyage(compare){
+      const limit=compare?Math.max(...p.ships.map(boat=>p.distance/boat.speed)):p.distance/p.ships[s.ship].speed;
+      sailing={start:performance.now(),limit,compare};compareVoyage=compare;
+      observedTime=0;shownTick=-1;placeFleet243(0,compare);
+      return limit*voyageMsPerHour243;
+    },
+    seekVoyage(hours){
+      observedTime=hours;sailing=null;compareVoyage=true;shownTick=-1;placeFleet243(hours,true);
+    },
+    onTimeline(callback){renderTimeline=callback;callback(observedTime)},
+    unfoldCircle(){
+      unrollAt=performance.now();
+      drawUnroll243(0);
+      if(reduced){unrollAt=0;unrollProgress=1;drawUnroll243(1)}
+    },
     complete(){effectAt=performance.now();growing=plots.length>0&&!reduced},
-    reset(){effectAt=routeAt=fillAt=0;pourIndex=-1;growing=false;update()},
-    dispose(){root.removeFromParent();disposeGroup(root);for(const mesh of [fruit,baskets,...crops])mesh?.dispose()}
+    reset(){effectAt=unrollAt=unrollProgress=0;waterTransfer=null;observedTime=0;sailing=null;compareVoyage=false;shownTick=-1;growing=false;update()},
+    dispose(){controls.dispose();root.removeFromParent();disposeGroup(root);for(const mesh of [fruit,baskets,wovenRims,pour,circleArc?.marks,...crops.flat()])mesh?.dispose()}
   };
 }
 
 let mathScene241=null;
 const mathRuns241=new Map();
 const dailyPreview241=new URLSearchParams(location.search).get('mathPreview')==='1';
-const dailyKey241='wisdom-context-daily-preview-v2';
+const serverDaily246=cloud.active&&(cloud.daily246==='live'||cloud.daily246==='test'&&dailyPreview241);
+const serverDailyName246=cloud.daily246==='test'?'伺服器每日委託（測試班級）':'伺服器每日委託';
+
+// Phase C preview rewards. These values apply only to the local test ledger.
+const mathReward245=Object.freeze({
+  story:Object.freeze({gold:100,xp:200,hearts:5}),
+  daily:Object.freeze([
+    Object.freeze({gold:30,xp:60,hearts:1}),
+    Object.freeze({gold:50,xp:100,hearts:2}),
+    Object.freeze({gold:80,xp:150,hearts:3})
+  ]),
+  dailyLimit:3
+});
+function rewardScope245({active,api,id}){
+  return active?JSON.stringify([new URL(api).origin+new URL(api).pathname,id]):'guest';
+}
+function rewardKey245(mission){
+  return mission.day?mission.questInstanceId:'story:'+mission.region;
+}
+function rewardStatus245(ledger,mission,day){
+  const record=ledger[rewardKey245(mission)];
+  if(record?.receipt)return 'claimed';
+  if(!record)return 'incomplete';
+  if(!mission.day)return 'available';
+  if(mission.day!==day)return 'expired';
+  const today=Object.values(ledger).filter(entry=>entry.day===day&&entry.receipt);
+  if(today.some(entry=>entry.region===mission.region))return 'region-limit';
+  return today.length>=mathReward245.dailyLimit?'day-limit':'available';
+}
+function finishRewardPractice245(ledger,run,completedAt){
+  const key=rewardKey245(run);
+  const previous=ledger[key];
+  ledger[key]={
+    ...previous,region:run.region,day:run.day,
+    completedAt:previous?.completedAt||completedAt,
+    lastPracticedAt:completedAt,practiceCount:(previous?.practiceCount||0)+1,
+    lastAttempts:run.attempts,lastHintsUsed:run.hintsUsed
+  };
+}
+function claimReward245(ledger,mission,now){
+  const status=rewardStatus245(ledger,mission,taipeiDate241(now));
+  if(status!=='available')return status;
+  const reward=mission.day?mathReward245.daily[mission.difficulty]:mathReward245.story;
+  ledger[rewardKey245(mission)].receipt={...reward,mark:mission.day?null:mission.region,claimedAt:now.toISOString()};
+  return 'granted';
+}
+function rewardWallet245(ledger){
+  const wallet={gold:0,xp:0,hearts:0,marks:[]};
+  for(const {receipt} of Object.values(ledger)){
+    if(!receipt)continue;
+    wallet.gold+=receipt.gold;wallet.xp+=receipt.xp;wallet.hearts+=receipt.hearts;
+    if(receipt.mark)wallet.marks.push(receipt.mark);
+  }
+  return wallet;
+}
+// End Phase C reward rules.
+
+let rewardDatabase245,rewardRecords245={};
+const rewardLabels245={
+  claimed:'已領取，仍可再次練習',
+  incomplete:'完成驗算後可領取',
+  available:'可領取測試獎勵',
+  expired:'這份每日委託已換日，可重新選擇任務',
+  'region-limit':'本區今日已領取，可繼續練習',
+  'day-limit':'今日已領取三區，可繼續練習'
+};
+function openRewardDatabase245(){
+  if(rewardDatabase245)return rewardDatabase245;
+  rewardDatabase245=new Promise((resolve,reject)=>{
+    const request=indexedDB.open('wisdom-context-rewards-preview-v1',1);
+    request.onupgradeneeded=()=>request.result.createObjectStore('accounts');
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>resolve(request.result);
+  }).catch(error=>{
+    rewardDatabase245=null;
+    throw error;
+  });
+  return rewardDatabase245;
+}
+async function rewardLedger245(scope,mutate){
+  const database=await openRewardDatabase245();
+  return new Promise((resolve,reject)=>{
+    // A readwrite transaction serializes eligibility and receipt creation across tabs.
+    const transaction=database.transaction('accounts',mutate?'readwrite':'readonly');
+    const store=transaction.objectStore('accounts');
+    const request=store.get(scope);
+    let ledger,result;
+    request.onsuccess=()=>{
+      ledger=request.result||{};
+      if(!mutate)return;
+      result=mutate(ledger);
+      store.put(ledger,scope);
+    };
+    transaction.oncomplete=()=>resolve({ledger,result});
+    transaction.onabort=()=>reject(transaction.error||new Error('Preview rewards transaction aborted'));
+    transaction.onerror=()=>reject(transaction.error);
+  });
+}
+async function loadRewards245(){
+  const {ledger}=await rewardLedger245(rewardScope245(cloud));
+  rewardRecords245=ledger;
+}
+async function updateRewards245(mutate){
+  const {ledger,result}=await rewardLedger245(rewardScope245(cloud),mutate);
+  rewardRecords245=ledger;
+  return result;
+}
+function rewardText245(value){
+  return value.gold+' 測試金幣・'+value.xp+' 測試 XP・'+value.hearts+' 智慧之心';
+}
+function renderWallet245(element){
+  const wallet=rewardWallet245(rewardRecords245);
+  const marks=wallet.marks.map(id=>regions.find(region=>region.id===id).name+'印記');
+  element.textContent='測試獎勵總計 '+rewardText245(wallet)+'。智慧印記 '+marks.length+'／5'+(marks.length?'（'+marks.join('、')+'）':'')+'。';
+}
+
 const mathEntry241=document.createElement('button');
 const mathJournal241=document.createElement('button');
 const board241=document.createElement('button');
@@ -1974,30 +2632,16 @@ for(const [button,id,label] of [[mathEntry241,'mathEntry240',''],[mathJournal241
   if(button!==board241)document.body.append(button);
 }
 function stopMath241(){if(mathScene241){mathScene241.dispose();mathScene241=null}}
-renderer.domElement.addEventListener('click',event=>{
-  if(!mathScene241||!modal)return;
-  const picked=mathScene241.hit(event.clientX,event.clientY);
-  if(picked!==null)mathScene241.onPick(picked);
-});
-function previewRecords241(){
-  try{
-    const raw=JSON.parse(localStorage.getItem(dailyKey241)||'{}');
-    if(raw&&typeof raw==='object'&&!Array.isArray(raw))return raw;
-  }catch{}
-  return {};
-}
 function completion241(mission){
-  return mathRuns241.get(mission.questInstanceId)?.completedAt||(mission.day?previewRecords241()[mission.questInstanceId]?.completedAt:null)||null;
+  if(mission.serverDaily)return mission.completedAt||null;
+  return (dailyPreview241?rewardRecords245[rewardKey245(mission)]?.completedAt:null)
+    ||mathRuns241.get(mission.questInstanceId)?.completedAt||null;
 }
-function rememberCompletion241(run){
-  if(run.completedAt)return;
-  run.completedAt=new Date().toISOString();
-  if(!run.day||!dailyPreview241)return;
-  const records=previewRecords241();
-  if(!records[run.questInstanceId])records[run.questInstanceId]={completedAt:run.completedAt};
-  const recent=Object.entries(records).filter(([key,item])=>key.startsWith('2:')&&typeof item?.completedAt==='string')
-    .sort((a,b)=>b[1].completedAt.localeCompare(a[1].completedAt)).slice(0,450);
-  try{localStorage.setItem(dailyKey241,JSON.stringify(Object.fromEntries(recent)))}catch{}
+async function rememberCompletion241(run){
+  if(!run.completedAt)run.completedAt=new Date().toISOString();
+  if(!dailyPreview241||run.previewRecorded)return;
+  await updateRewards245(ledger=>finishRewardPractice245(ledger,run,new Date().toISOString()));
+  run.previewRecorded=true;
 }
 function refreshMissions241(){
   const current=missions241[state.region];
@@ -2006,11 +2650,11 @@ function refreshMissions241(){
   mathJournal241.hidden=!show;
   mathEntry241.hidden=!show||!near||state.region==='speed';
   board241.hidden=!show||!near||state.region!=='speed';
-  dailyBoard241.hidden=!show||!dailyPreview241||state.region!=='all'||Math.hypot(player.position.x-3.1,player.position.z-4)>3.5;
+  dailyBoard241.hidden=!show||!(dailyPreview241||serverDaily246)||state.region!=='all'||Math.hypot(player.position.x-3.1,player.position.z-4)>3.5;
   if(current&&mathEntry241.textContent!==current.name)mathEntry241.textContent=current.name;
 }
 function goToMath241(mission,replay=false){
-  if(!mission||room217||inCave||(mission.day&&(!dailyPreview241||mission.day!==taipeiDate241())))return;
+  if(!mission||room217||inCave||(mission.day&&!mission.serverDaily&&(!dailyPreview241||mission.day!==taipeiDate241())))return;
   close();
   if(state.region!==mission.region){state.region=mission.region;regionLook()}
   player.position.set(mission.x,0,mission.z);
@@ -2022,13 +2666,13 @@ function missionPrompt241(run){
   const p=run.generatedParameters;
   if(run.region==='factor')return '把 '+p.total+' 顆果實平均放進籃子。找出所有能分完的籃數並逐一記錄。';
   if(run.region==='fraction')return recipients241.map((name,i)=>name+'要 '+p.targets[i]+'/'+p.total+' 桶').join('、')+'。每次加減 1/'+p.total+' 桶。';
-  if(run.region==='circle')return '題目半徑為 '+p.radius+' 公尺，π 取 3.14。請用 3D 量測示意求圓周長。場景採示意比例。';
+  if(run.region==='circle')return '題目半徑為 '+p.radius+' 公尺，π 取 3.14。請用 3D 量測示意求圓周長。示意比例為 1 公尺對應 0.17 遊戲單位。';
   if(run.region==='ratio')return '將 '+(p.total*p.area)+' 平方公尺分給'+crops241.join('、')+'，面積比為 '+p.ratio.join('：')+'。每格 '+p.area+' 平方公尺。';
   return '兩島相距 '+p.distance+' 公里，必須在 '+p.deadline+' 小時內送達。算出航行時間並選擇最低運費。';
 }
 function missionFeedback241(run){
   const p=run.generatedParameters,s=run.sceneInteractionState;
-  if(run.region==='factor')return '已找到 '+p.divisors.length+' 種均分法，智慧符文亮起。';
+  if(run.region==='factor')return '已找到 '+(p.divisorCount??p.divisors.length)+' 種均分法，智慧符文亮起。';
   if(run.region==='fraction')return p.targets.map(n=>n+'/'+p.total).join('＋')+'＝1 桶。綠洲獲得補給。';
   if(run.region==='circle')return '2 × 3.14 × '+p.radius+'＝'+(2*314*p.radius/100)+' 公尺。';
   if(run.region==='ratio')return '配置完成，面積依序為 '+p.targets.map(n=>n*p.area).join('、')+' 平方公尺。';
@@ -2045,6 +2689,132 @@ const hints241={
 function actionMath241(parent,label,invoke){
   const button=document.createElement('button');button.type='button';button.textContent=label;button.onclick=invoke;parent.append(button);return button;
 }
+function serverAnswer246(run){
+  const s=run.sceneInteractionState;
+  if(run.region==='factor')return s.found;
+  if(run.region==='fraction')return s.amounts;
+  if(run.region==='ratio')return terraceTotals243(s.plots).map(area=>area/run.generatedParameters.area);
+  if(run.region==='circle')return s.answer;
+  return {ship:s.ship,hours:s.answer};
+}
+function serverReward246(mission,run,result){
+  const card=document.createElement('section');
+  card.className='rewardCard245';
+  const note=document.createElement('p');
+  const details=document.createElement('p');
+  note.setAttribute('role','status');
+  card.append(note,details);result.after(card);
+  let pending=false,status=mission.status;
+  const claim=actionMath241(card,'領取伺服器獎勵',claimFromServer);
+  function paint(text=''){
+    note.textContent=text||(status==='available'?'伺服器驗證通過，可領取獎勵':rewardLabels245[status]);
+    claim.hidden=status!=='available';
+    claim.disabled=pending;
+    details.textContent=cloud.daily246==='test'?'此獎勵計入測試班級角色。':'此獎勵由班級伺服器核發。';
+  }
+  async function verify(){
+    if(pending)return;
+    pending=true;paint('伺服器正在驗算…');
+    try{
+      if(!cloud.rev&&!await sync21())throw Error('請先完成角色存檔，再重新驗算。');
+      const response=await rpc('dailyCheck246',{questInstanceId:mission.questInstanceId,answer:serverAnswer246(run)});
+      mission.completedAt=response.completedAt;status=mission.status=response.status;
+      paint();
+    }catch(error){paint(error.message)}
+    finally{pending=false;claim.disabled=false}
+  }
+  async function claimFromServer(){
+    if(pending||status!=='available')return;
+    pending=true;paint('伺服器正在確認領獎資格…');
+    try{
+      if(!await sync21())throw Error(cloud.conflict?'另一裝置已有較新存檔。請重新載入並登入後再領獎。':'角色正在同步，請稍後再領取。');
+      const baseRev=cloud.rev,before=JSON.stringify(state);
+      cloud.busy=true;
+      try{
+        const response=await rpc('dailyClaim246',{questInstanceId:mission.questInstanceId,rev:baseRev});
+        status=mission.status=response.status==='granted'?'claimed':response.status;
+        let message=status==='claimed'?'伺服器已記錄領獎。':rewardLabels245[status];
+        if(response.receipt){
+          if(response.rev===baseRev+1&&response.receipt.rev===response.rev&&JSON.stringify(state)===before){
+            Object.assign(state,response.progress);
+            cloud.rev=response.rev;update();cloud.dirty=false;cloudLabel('雲端已儲存');
+          }else if(response.rev!==baseRev){
+            cloud.conflict=true;cloudLabel('請重新登入以讀取較新存檔');
+            message+=' 請重新登入讀取更新後的角色。';
+          }
+          message+=' '+response.receipt.gold+' G、'+response.receipt.xp+' XP、'+response.receipt.hearts+' 智慧之心。';
+        }
+        paint(message);
+      }finally{cloud.busy=false}
+    }catch(error){
+      if(error.kind==='conflict'){cloud.conflict=true;cloudLabel('存檔較舊，請重新登入')}
+      paint(error.message);
+    }finally{pending=false;claim.disabled=false}
+  }
+  paint();
+  return {record:verify,busy:()=>pending};
+}
+function mountReward245(mission,run,result){
+  const rewardCard=document.createElement('section');
+  const rewardNote=document.createElement('p');
+  const rewardDetails=document.createElement('p');
+  rewardNote.setAttribute('role','status');
+  rewardCard.className='rewardCard245';
+  rewardCard.hidden=true;
+  rewardCard.append(rewardNote,rewardDetails);
+  result.after(rewardCard);
+  let rewardBusy=false;
+  const claimButton=actionMath241(rewardCard,'領取測試獎勵',claim);
+  function drawReward(override=''){
+    if(rewardCard.hidden)return;
+    const record=rewardRecords245[rewardKey245(mission)];
+    const status=rewardStatus245(rewardRecords245,mission,taipeiDate241());
+    rewardNote.textContent=override||rewardLabels245[status];
+    const offer=record?.receipt||(mission.day?mathReward245.daily[mission.difficulty]:{...mathReward245.story,mark:mission.region});
+    const hasOffer=status==='available'||status==='claimed';
+    const practice=record?'已完成 '+record.practiceCount+' 次。':'';
+    rewardDetails.textContent=hasOffer
+      ?rewardText245(offer)+(offer.mark?'・'+regions.find(r=>r.id===offer.mark).name+'印記':'')
+        +'。測試資產僅保存在目前瀏覽器的帳號專區。 '+practice
+      :practice;
+    claimButton.hidden=!hasOffer;
+    claimButton.disabled=rewardBusy||status!=='available';
+    claimButton.textContent=status==='claimed'?'已領取':'領取測試獎勵';
+  }
+  async function claim(){
+    if(rewardBusy||!dailyPreview241)return;
+    rewardBusy=true;
+    claimButton.disabled=true;
+    let message;
+    try{
+      const status=await updateRewards245(ledger=>claimReward245(ledger,mission,new Date()));
+      message=status==='granted'?'首次完成，測試獎勵已領取。':rewardLabels245[status];
+    }catch{message='測試獎勵暫時無法儲存，請再試一次。'}
+    finally{rewardBusy=false;drawReward(message)}
+  }
+  async function recordPreview(){
+    if(!dailyPreview241)return;
+    rewardCard.hidden=false;
+    if(rewardBusy)return;
+    rewardBusy=true;
+    drawReward('正在記錄本次練習…');
+    try{
+      await rememberCompletion241(run);
+      rewardBusy=false;
+      drawReward();
+    }catch{
+      rewardBusy=false;
+      drawReward('本次練習尚未寫入瀏覽器。');
+      const retry=actionMath241(rewardCard,'重試記錄',()=>{retry.remove();recordPreview()});
+    }
+  }
+  loadRewards245().then(()=>{
+    if(!result.isConnected||!result.getClientRects().length)return;
+    if(rewardRecords245[rewardKey245(mission)]){rewardCard.hidden=false;drawReward()}
+  }).catch(()=>{});
+
+  return {record:recordPreview,busy:()=>rewardBusy};
+}
 function openMath241(mission,replay=false){
   const {region,generatedParameters:p,questInstanceId}=mission;
   if(modal||room217||inCave||state.region!==region)return;
@@ -2056,9 +2826,10 @@ function openMath241(mission,replay=false){
   $('mathTitle241').textContent=mission.name;
   $('scenario241').textContent=missionPrompt241(run);
   const area=$('mathWork240'),result=$('mathResult241');
+  const reward=mission.serverDaily?serverReward246(mission,run,result):dailyPreview241?mountReward245(mission,run,result):null;
   const view=createMathScene241(run);
   mathScene241=view;
-  let pendingVoyage=0,cropChoice=0;
+  let pendingVoyage=0,cropChoice=0,waterDirection=1,plotChoice=1;
   const disposeScene=view.dispose;
   view.dispose=()=>{clearTimeout(pendingVoyage);disposeScene()};
   function draw(){
@@ -2073,43 +2844,110 @@ function openMath241(mission,replay=false){
       area.append(' '+s.baskets+' 個籃子 ');
       add('增加籃子','basket-plus',()=>{s.baskets++;draw()},s.baskets===p.total);
       const {per,rest}=splitFruit241(p.total,s.baskets);
-      status.textContent='每籃 '+per+' 顆，公共區剩 '+rest+' 顆。已記錄 '+s.found.length+'／'+p.divisors.length+' 種。';
+      status.textContent='每籃 '+per+' 顆，公共區剩 '+rest+' 顆。已記錄 '+s.found.length+'／'+(p.divisorCount??p.divisors.length)+' 種。';
+      const equation=document.createElement('p');
+      equation.textContent=p.total+'＝'+s.baskets+' × '+per+' ＋ '+rest+'（總數＝籃數 × 每籃數＋餘數）';
+      area.append(equation);
+      if(rest===0&&s.baskets!==per)add('試試交換籃數與每籃數','factor-pair',()=>{s.baskets=per;draw()});
       if(s.found.length)status.append(' 籃數：'+[...s.found].sort((a,b)=>a-b).join('、')+'。');
       $('mathCheck240').textContent='記下這種分法';
     }else if(region==='fraction'||region==='ratio'){
       const water=region==='fraction';
-      const used=s.amounts.reduce((sum,n)=>sum+n,0);
+      const amounts=water?s.amounts:terraceTotals243(s.plots).map(n=>n/p.area);
+      const used=amounts.reduce((sum,n)=>sum+n,0);
+      if(water){
+        for(const [direction,title] of [[1,'點陶罐倒入'],[-1,'點陶罐倒回']]){
+          const button=add(title,'water-mode-'+direction,()=>{waterDirection=direction;draw()});
+          button.setAttribute('aria-pressed',String(waterDirection===direction));
+        }
+      }
+      function waterBar(label,filled){
+        const bar=document.createElement('div');bar.className='mathWaterBar243';
+        bar.setAttribute('role','img');bar.setAttribute('aria-label',label+' '+filled+'/'+p.total+' 桶');
+        for(let i=0;i<p.total;i++){
+          const cell=document.createElement('span');cell.classList.toggle('filled',i<filled);bar.append(cell);
+        }
+        area.append(bar);
+      }
       (water?recipients241:crops241).forEach((name,i)=>{
         const label=document.createElement('p');
-        label.textContent=name+'｜'+(water?s.amounts[i]+'/'+p.total+' 桶':s.amounts[i]*p.area+' 平方公尺');
+        label.textContent=name+'｜'+(water?s.amounts[i]+'/'+p.total+' 桶，需求 '+p.targets[i]+'/'+p.total:amounts[i]*p.area+' 平方公尺');
         label.className='mathAllocation241';
         area.append(label);
-        const less=add('減少','minus-'+i,()=>{if(allocate241(run,i,-1)){if(water)view.pour(i);draw()}},s.amounts[i]===0);
-        const more=add('增加','plus-'+i,()=>{if(allocate241(run,i,1)){if(water)view.pour(i);draw()}},used===p.total);
+        const less=add('減少','minus-'+i,()=>{if(allocate241(run,i,-1)){if(water)view.pour(i,-1);draw()}},amounts[i]===0);
+        const more=add('增加','plus-'+i,()=>{if(allocate241(run,i,1)){if(water)view.pour(i,1);draw()}},used===p.total);
         less.setAttribute('aria-label','減少'+name);more.setAttribute('aria-label','增加'+name);
+        if(water)waterBar(name,s.amounts[i]);
       });
       if(!water){
-        const label=document.createElement('label');label.textContent='點空田格時種植';
+        const label=document.createElement('label');label.textContent='點田格時配置';
         const selector=document.createElement('select');
-        crops241.forEach((name,i)=>{const option=document.createElement('option');option.value=i;option.textContent=name;selector.append(option)});
+        [...crops241,'清除作物'].forEach((name,i)=>{const option=document.createElement('option');option.value=i;option.textContent=name;selector.append(option)});
         selector.value=cropChoice;selector.onchange=()=>cropChoice=Number(selector.value);
         label.append(selector);area.append(label);
+        const plotLabel=document.createElement('label');plotLabel.textContent='指定田格';
+        const plotSelect=document.createElement('select');
+        for(const plot of s.plots){
+          const option=document.createElement('option');option.value=plot.plotId;
+          option.textContent=plot.plotId+' 號｜'+(plot.occupied?crops241[plot.cropType]:'空地');
+          plotSelect.append(option);
+        }
+        plotSelect.value=plotChoice;plotSelect.onchange=()=>plotChoice=Number(plotSelect.value);
+        plotLabel.append(plotSelect);area.append(plotLabel);
+        add('套用至指定田格','apply-plot',()=>{setTerracePlot243(run,plotChoice,cropChoice===3?null:cropChoice);draw()});
+        add('俯視梯田','overhead-plots',()=>view.controls.overhead());
       }
-      status.textContent=water?'公共桶剩 '+(p.total-used)+'/'+p.total+' 桶。':'尚有 '+((p.total-used)*p.area)+' 平方公尺可分配。';
+      if(water)waterBar('公共水桶',p.total-used);
+      status.textContent=water?'公共桶剩 '+(p.total-used)+'/'+p.total+' 桶。':'尚有 '+((p.total-used)*p.area)+' 平方公尺可分配。已配置的面積比：'+amounts.map(n=>n*p.area).join('：')+'。';
     }else{
       if(region==='circle'){
         for(const [i,title] of ['半徑','直徑','圓周路線'].entries()){
           const button=add(title,'measure-'+i,()=>{s.measure=i;draw()});
           button.setAttribute('aria-pressed',String(s.measure===i));
         }
-        status.textContent=['半徑 '+p.radius+' 公尺','直徑 '+2*p.radius+' 公尺','循亮起的標記走一圈'][s.measure]+'。也可點金、藍、綠石柱切換。';
+        if(s.measure===2)add('把圓周展成直線','unroll',()=>{view.controls.overhead();view.unfoldCircle()});
+        status.textContent=['半徑 '+p.radius+' 公尺','直徑 '+2*p.radius+' 公尺','展開後，將整段圓周與三段直徑並排比較'][s.measure]+'。也可點金、藍、綠石柱切換。';
       }else{
         const label=document.createElement('label');label.textContent='選擇船隻';
         const select=document.createElement('select');select.disabled=!!pendingVoyage;
         p.ships.forEach((boat,i)=>{const option=document.createElement('option');option.value=i;option.textContent=boat.name+'｜'+boat.speed+' 公里／小時｜'+boat.cost+' G';select.append(option)});
-        select.value=s.ship;select.onchange=()=>{s.ship=Number(select.value);view.update()};
+        select.value=s.ship;select.onchange=()=>{s.ship=Number(select.value);draw()};
         label.append(select);area.append(label);
-        status.textContent='運費用於比較，練習時不扣款。';
+        const table=document.createElement('table');
+        table.className='mathFleet243';table.setAttribute('aria-label','船隻資料比較');
+        const captions=['船隻','公里／小時','運費','已航行'];
+        const header=table.createTHead().insertRow();
+        for(const title of captions){
+          const cell=document.createElement('th');cell.scope='col';cell.textContent=title;header.append(cell);
+        }
+        const body=table.createTBody(),distances=[];
+        p.ships.forEach((boat,i)=>{
+          const row=body.insertRow();
+          if(i===s.ship)row.setAttribute('aria-selected','true');
+          for(const value of [boat.name,boat.speed,boat.cost+' G','0 公里']){
+            const cell=row.insertCell();cell.textContent=value;
+          }
+          distances.push(row.cells[3]);
+        });
+        area.append(table);
+        const current=document.createElement('p');
+        current.textContent='題目時間：0 小時';
+        const slider=document.createElement('input');
+        slider.type='range';slider.min='0';slider.max=Math.max(...p.ships.map(boat=>p.distance/boat.speed));slider.step='.1';slider.value='0';slider.disabled=!!pendingVoyage;
+        const timeline=document.createElement('label');
+        timeline.textContent='航行時間軸（小時）';timeline.append(slider);
+        area.append(current,timeline);
+        slider.oninput=()=>view.seekVoyage(Number(slider.value));
+        const showTime=hours=>{
+          const time=Math.floor(hours*10+.001)/10;
+          current.textContent='題目時間：'+time+' 小時';
+          slider.value=time;
+          distances.forEach((cell,i)=>cell.textContent=(Math.round(10*voyageDistance243(p.distance,p.ships[i].speed,time))/10)+' 公里');
+        };
+        view.onTimeline(showTime);
+        add('試航選定船隻','voyage-one',()=>view.startVoyage(false),!!pendingVoyage);
+        add('三船同時試航','voyage-all',()=>view.startVoyage(true),!!pendingVoyage);
+        status.textContent='動畫播放 0.9 秒代表題目中的 1 小時。運費只用於比較。';
       }
       const field=document.createElement('label');
       field.textContent=region==='circle'?'圓周長（公尺）':'航行時間（小時）';
@@ -2121,16 +2959,25 @@ function openMath241(mission,replay=false){
     if(key)area.querySelector('[data-math-control="'+key+'"]')?.focus({preventScroll:true});
     view.update();
   }
-  function hint(){result.textContent=hints241[region][Math.min(run.hintsUsed++,2)]}
+  function hint(){
+    const step=Math.min(run.hintsUsed++,2);
+    if(region==='circle'&&step<2){
+      result.textContent=[
+        ['沿著半徑線找圓心與端點。','兩條半徑首尾相接就是直徑。'],
+        ['數一數直徑穿過幾條半徑。','先把半徑乘以 2，得到直徑。'],
+        ['試著把圓周展成直線。','圓周約比三段直徑再長一小段。']
+      ][s.measure][step];
+    }else result.textContent=hints241[region][step];
+  }
   $('mathCheck240').onclick=()=>{
-    if(pendingVoyage)return;
+    if(pendingVoyage||reward?.busy())return;
     run.attempts++;
     if(region==='factor'){
       const info=splitFruit241(p.total,s.baskets);
       if(info.rest){hint();return}
       if(s.found.includes(s.baskets)){result.textContent='這種籃數已記錄。';return}
       s.found.push(s.baskets);draw();
-      if(!verifyMath241(run)){result.textContent='已記錄，繼續找其他因數。';return}
+      if(!verifyMath241(run)){result.textContent='已記錄 '+s.baskets+' × '+info.per+'。'+(s.baskets===info.per?'兩個因數相同。':'試著交換兩個因數，再驗證一次。');return}
     }else if(!verifyMath241(run)){
       if(region==='speed'){
         const code=voyageResult241(p,s.ship,s.answer);
@@ -2139,72 +2986,111 @@ function openMath241(mission,replay=false){
       }else hint();
       return;
     }
-    rememberCompletion241(run);
+    if(reward)reward.record();
+    else run.completedAt||=new Date().toISOString();
     result.textContent=missionFeedback241(run);
     view.complete();
     if(region==='speed'){
-      view.startVoyage();
+      const duration=view.startVoyage(false);
       pendingVoyage=setTimeout(()=>{
         pendingVoyage=0;
         if(mathScene241===view){result.textContent='成功抵達。'+missionFeedback241(run);draw()}
-      },2600);
+      },duration);
       draw();
     }
   };
   $('mathHint240').onclick=hint;
   view.onPick=index=>{
     if(region==='factor')$('mathCheck240').click();
-    else if(region==='fraction'){if(allocate241(run,index,1)){view.pour(index);draw()}}
+    else if(region==='fraction'){if(allocate241(run,index,waterDirection)){view.pour(index,waterDirection);draw()}}
     else if(region==='circle'){s.measure=index;draw()}
     else if(region==='ratio'){
-      let cursor=0;
-      const planted=s.amounts.findIndex(count=>{cursor+=count;return index<cursor});
-      if(planted>=0)allocate241(run,planted,-1);
-      else allocate241(run,cropChoice,1);
+      plotChoice=index;
+      setTerracePlot243(run,index,cropChoice===3?null:cropChoice);
       draw();
-    }else if(!pendingVoyage){s.ship=(s.ship+1)%p.ships.length;draw()}
+    }else if(!pendingVoyage){s.ship=index;view.seekVoyage(0);draw()}
   };
   $('mathReset240').onclick=()=>{
+    if(reward?.busy())return;
     if(pendingVoyage){clearTimeout(pendingVoyage);pendingVoyage=0}
+    run.previewRecorded=false;run.attempts=0;run.hintsUsed=0;
+    waterDirection=1;cropChoice=0;plotChoice=1;
     Object.assign(s,newMathRun241(mission).sceneInteractionState);
     view.reset();result.textContent='';draw();
   };
-  $('exit').onclick=()=>{clearTimeout(pendingVoyage);close()};
+  $('exit').onclick=()=>{if(reward?.busy())return;clearTimeout(pendingVoyage);close()};
   draw();
 }
 function journal241(initial='practice'){
   if(modal||room217||inCave)return;
   open('<h2>情境任務日誌</h2><div id="mathMode241"></div><div id="mathJournalRows240"></div><button id="exit">返回</button>');
-  let mode=dailyPreview241?initial:'practice',difficulty=0;
+  let mode=initial==='daily'?(serverDaily246?'server':dailyPreview241?'daily':'practice'):'practice',difficulty=0,request=0;
   const controls=$('mathMode241');
-  const daily=actionMath241(controls,'每日情境委託（測試）',()=>{mode='daily';draw()});
+  const server=actionMath241(controls,serverDailyName246,()=>{mode='server';draw()});
+  const daily=actionMath241(controls,serverDaily246?'每日情境委託（本機測試）':'每日情境委託（測試）',()=>{mode='daily';draw()});
   const practice=actionMath241(controls,'常設任務',()=>{mode='practice';draw()});
   const label=document.createElement('label');label.textContent='難度';
   const select=document.createElement('select');
   difficulty241.forEach((name,i)=>{const option=document.createElement('option');option.value=i;option.textContent=name;select.append(option)});
   label.append(select);controls.append(label);
   select.onchange=()=>{difficulty=Number(select.value);draw()};
-  daily.hidden=practice.hidden=label.hidden=!dailyPreview241;
+  server.hidden=!serverDaily246;daily.hidden=!dailyPreview241;practice.hidden=!(dailyPreview241||serverDaily246);
   const note=document.createElement('p');controls.append(note);
-  function draw(){
-    const day=mode==='daily'?taipeiDate241():'';
-    daily.setAttribute('aria-pressed',String(!!day));practice.setAttribute('aria-pressed',String(!day));
-    label.hidden=!day;
-    note.textContent=day?day+'（台灣時間）。練習完成記在這個瀏覽器。':'選擇任務前往地標並開啟操作面板。';
-    const rows=$('mathJournalRows240');rows.replaceChildren();
-    for(const region of Object.keys(missions241)){
-      const mission=generatedMission241(region,day?difficulty:0,day);
+  const wallet=document.createElement('p');wallet.className='rewardCard245';wallet.hidden=!dailyPreview241;controls.append(wallet);
+  const rows=$('mathJournalRows240');
+  function showCards(missions){
+    rows.replaceChildren();
+    for(const mission of missions){
       const card=document.createElement('section');card.className='mathJournalCard240';
       const title=document.createElement('strong');title.textContent=mission.name;
       const detail=document.createElement('p'),complete=completion241(mission);
-      detail.textContent=regions.find(r=>r.id===region).name+'｜'+mission.landmark+(complete?'｜已完成':'');
+      const status=mission.serverDaily?mission.status:dailyPreview241?rewardStatus245(rewardRecords245,mission,taipeiDate241()):'incomplete';
+      detail.textContent=regions.find(r=>r.id===mission.region).name+'｜'+mission.landmark+(complete?'｜已完成':'')
+        +(status==='claimed'?'｜已領獎':status==='available'?'｜可領獎':'');
       card.append(title,detail);
       const start=actionMath241(card,complete?'再次練習':'前往並開始',()=>goToMath241(mission,!!complete));
       start.setAttribute('aria-label',start.textContent+'：'+mission.name);
       rows.append(card);
     }
   }
-  draw();$('exit').onclick=close;
+  async function draw(){
+    const selected=++request;
+    server.setAttribute('aria-pressed',String(mode==='server'));
+    daily.setAttribute('aria-pressed',String(mode==='daily'));
+    practice.setAttribute('aria-pressed',String(mode==='practice'));
+    label.hidden=mode==='practice';
+    wallet.hidden=mode==='server'?!serverDaily246:!dailyPreview241;
+    if(mode==='server'){
+      rows.replaceChildren();
+      wallet.textContent='';
+      note.textContent='正在向班級伺服器取得今日委託…';
+      try{
+        const data=await rpc('dailyList246',{difficulty});
+        if(selected!==request||!controls.isConnected||!controls.getClientRects().length)return;
+        note.textContent=data.day+'（伺服器台灣時間）。每區一次，最多三區。';
+        wallet.textContent=(cloud.daily246==='test'?'測試班級':'伺服器')+'智慧之心 '+data.hearts+'。';
+        showCards(data.missions.map(mission=>{
+          const base=missions241[mission.region];
+          if(mission.region==='speed')mission.generatedParameters.ships.forEach((boat,i)=>{boat.name=shipNames241[i]});
+          return {...base,...mission,serverDaily:true};
+        }));
+      }catch(error){
+        if(selected!==request||!controls.isConnected||!controls.getClientRects().length)return;
+        note.textContent=error.message;
+        actionMath241(rows,'重試載入',draw);
+      }
+      return;
+    }
+    const day=mode==='daily'?taipeiDate241():'';
+    note.textContent=day?day+'（裝置台灣時間）。每日最多三區，每區限領一次。':'選擇任務前往地標並開啟操作面板。';
+    if(dailyPreview241)renderWallet245(wallet);
+    showCards(Object.keys(missions241).map(region=>generatedMission241(region,day?difficulty:0,day)));
+  }
+  draw();
+  if(dailyPreview241)loadRewards245().then(()=>{
+    if(mode!=='server'&&controls.isConnected&&controls.getClientRects().length)draw();
+  }).catch(()=>{if(mode!=='server'&&wallet.isConnected)wallet.textContent='這個瀏覽器目前無法讀取本機測試獎勵紀錄。'});
+  $('exit').onclick=close;
 }
 mathEntry241.onclick=()=>{if(!mathEntry241.hidden)openMath241(generatedMission241(state.region))};
 board241.onclick=()=>{if(!board241.hidden)openMath241(generatedMission241('speed'))};
@@ -2422,6 +3308,7 @@ function nodes225(root){
   return nodes;
 }const rigNodes225=nodes225(rider215),leftIndex225=rigNodes225.indexOf(leftArm225),rightIndex225=rigNodes225.indexOf(arm),heldIndex225=rigNodes225.indexOf(held225),poseNodes225=[...legs,...baseShoes216,...bootMeshes210,...bootTrim210],poseIndices225=poseNodes225.map(o=>rigNodes225.indexOf(o));
 
+const hairIndex244=rigNodes225.indexOf(hair),hairStyleIndices244=avatarHair.map(group=>rigNodes225.indexOf(group));
 const modelIndices236=Object.fromEntries(Object.entries({
   body,cape,scarf,staff,bow,sword,swordGuard236,shield,fashion215,helm210,helmTrim210,helmGem210,held225,eyeL:eyes236[0],eyeR:eyes236[1],
   boot:bootMeshes210[0],bootRight:bootMeshes210[1],bootTrim:bootTrim210[0],charm:charm210,charmRing:charmRing210,
@@ -2640,7 +3527,7 @@ function fallbackPeer237(p){
   p.tag=label(p.name);p.tag.userData.peerTag237=true;p.title='';p.tag.position.y=3.12;p.g.add(p.tag);
   dress236(r,p.visual,visualProfile237(-1,0,0));
 }
-function applyLook225(p,look){const a=look?.v===1&&typeof look.data==='string'?look.data.split('.'):[];if(a.length!==p.nodes.length||a.some((token,i)=>!(p.nodes[i].isMesh?/^[01][0-9a-f]{14}$/:/^[01]$/).test(token))){fallbackPeer237(p);return}const key=JSON.stringify(look);if(key===p.lookKey)return;p.lookKey=key;for(let i=0;i<a.length;i++){const o=p.nodes[i],v=a[i];o.visible=v[0]==='1';if(o.isMesh&&v.length===15){o.material.color.setHex(parseInt(v.slice(1,7),16));o.material.emissive?.setHex(parseInt(v.slice(7,13),16));o.material.emissiveIntensity=parseInt(v.slice(13),16)/10}}p.held.visible=!p.a||!['clap','cute','heart'].includes(p.a.kind);p.mounts.forEach((m,i)=>m.visible=i===look.mount);posePeer225(p,look.mount);const stage=Math.max(0,Math.min(3,look.stage||0));p.nodes[rigNodes225.indexOf(sword)].scale.y=1+stage*.16;p.nodes[rigNodes225.indexOf(jobGear)].scale.setScalar(1+stage*.12);const profile=look.wardrobe;dress236(p.modelRefs,p.visual,visualProfile237(profile?.job??jobs.findIndex(j=>j.color===p.modelRefs.body.material.color.getHex()),profile?.branch,stage,profile?.slots));while(p.glow.children.length){const o=p.glow.children[0];p.glow.remove(o);disposeGroup(o)}for(const [i,e] of (look.glow||[]).entries()){const ring=new T.Mesh(new T.TorusGeometry(.57+i*.075,.025,6,32),new T.MeshBasicMaterial({color:e.c,transparent:true,opacity:.85}));ring.rotation.x=-Math.PI/2;ring.position.y=.06+i*.035;p.glow.add(ring)}p.tag.position.y=look.mount>=0?4.45:3.45;if(p.title!==look.title){p.title=look.title;p.tag.parent.remove(p.tag);p.tag.material.map?.dispose();p.tag.material.dispose();p.tag=label((look.title?look.title+'・':'')+p.name);p.tag.userData.peerTag237=true;p.tag.position.y=look.mount>=0?4.45:3.45;p.g.add(p.tag)}}
+function applyLook225(p,look){const a=look?.v===1&&typeof look.data==='string'?look.data.split('.'):[];if(a.length!==p.nodes.length||a.some((token,i)=>!(p.nodes[i].isMesh?/^[01][0-9a-f]{14}$/:/^[01]$/).test(token))){fallbackPeer237(p);return}const key=JSON.stringify(look);if(key===p.lookKey)return;p.lookKey=key;for(let i=0;i<a.length;i++){const o=p.nodes[i],v=a[i];o.visible=v[0]==='1';if(o.isMesh&&v.length===15){o.material.color.setHex(parseInt(v.slice(1,7),16));o.material.emissive?.setHex(parseInt(v.slice(7,13),16));o.material.emissiveIntensity=parseInt(v.slice(13),16)/10}}hairAppearance244(p.nodes[hairIndex244],hairStyleIndices244.map(i=>p.nodes[i]));p.held.visible=!p.a||!['clap','cute','heart'].includes(p.a.kind);p.mounts.forEach((m,i)=>m.visible=i===look.mount);posePeer225(p,look.mount);const stage=Math.max(0,Math.min(3,look.stage||0));p.nodes[rigNodes225.indexOf(sword)].scale.y=1+stage*.16;p.nodes[rigNodes225.indexOf(jobGear)].scale.setScalar(1+stage*.12);const profile=look.wardrobe;dress236(p.modelRefs,p.visual,visualProfile237(profile?.job??jobs.findIndex(j=>j.color===p.modelRefs.body.material.color.getHex()),profile?.branch,stage,profile?.slots));while(p.glow.children.length){const o=p.glow.children[0];p.glow.remove(o);disposeGroup(o)}for(const [i,e] of (look.glow||[]).entries()){const ring=new T.Mesh(new T.TorusGeometry(.57+i*.075,.025,6,32),new T.MeshBasicMaterial({color:e.c,transparent:true,opacity:.85}));ring.rotation.x=-Math.PI/2;ring.position.y=.06+i*.035;p.glow.add(ring)}p.tag.position.y=look.mount>=0?4.45:3.45;if(p.title!==look.title){p.title=look.title;p.tag.parent.remove(p.tag);p.tag.material.map?.dispose();p.tag.material.dispose();p.tag=label((look.title?look.title+'・':'')+p.name);p.tag.userData.peerTag237=true;p.tag.position.y=look.mount>=0?4.45:3.45;p.g.add(p.tag)}}
 function heartFx225(g){const group=new T.Group();g.add(group);const canvas=document.createElement('canvas');canvas.width=canvas.height=128;const c=canvas.getContext('2d');const grad=c.createLinearGradient(0,0,100,128);grad.addColorStop(0,'#fff0f7');grad.addColorStop(.35,'#ff91bf');grad.addColorStop(1,'#eb467d');c.fillStyle=grad;c.strokeStyle='#fff4ed';c.lineWidth=5;c.beginPath();c.moveTo(64,110);c.bezierCurveTo(4,70,4,34,28,22);c.bezierCurveTo(48,10,60,25,64,38);c.bezierCurveTo(75,10,110,11,116,39);c.bezierCurveTo(126,68,92,93,64,110);c.fill();c.stroke();c.fillStyle='#fff9';c.beginPath();c.ellipse(38,34,11,6,-.6,0,Math.PI*2);c.fill();const tex=new T.CanvasTexture(canvas);tex.colorSpace=T.SRGBColorSpace;for(let i=0;i<Math.min(7,art235.particles);i++){const sp=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false}));sp.renderOrder=70;group.add(sp)}return group}
 function bubble224(g,kind){const tag=label(emotes224[kind][0]+' '+emotes224[kind][1]);tag.position.set(0,2.65,0);tag.userData.worldLabel216=true;g.add(tag);return tag}
 function newAction225(g,kind){return {kind,start:performance.now(),tag:bubble224(g,kind),fx:kind==='heart'?heartFx225(g):null}}
@@ -2939,11 +3826,11 @@ if(vel||jump){
 }
 if(!room217&&!inCave)recover240(state.region,player.position,state.mount215>=0?bodyRadius241.mount:bodyRadius241.foot);
 player.position.y=(room217||inCave?0:ground240(state.region,player.position.x,player.position.z))+jump;
-attackAnim=Math.max(0,attackAnim-dt);damageClock-=dt;for(let m of monsters){if(m.dead){m.dead-=dt;if(m.dead<=0){m.dead=0;m.hp=m.spec[1];m.bar.scale.x=1;m.group.position.copy(m.home);m.aggro217=false;m.group.visible=true}continue}let dist=m.group.position.distanceTo(player.position);const oldX239=m.group.position.x,oldZ239=m.group.position.z;if(safe||dist>12||m.group.position.distanceTo(m.home)>15)m.aggro217=false;else if(dist<(m.type===3?7:m.elite?6:4.5))m.aggro217=true;if(!safe&&m.aggro217&&dist>1.9){let dir=player.position.clone().sub(m.group.position);dir.y=0;const chase=m.type===3?3.8:m.elite?6.5:m.variant?5.4:[3.2,3.8,2.8,3.8][m.type];m.group.position.addScaledVector(dir.normalize(),Math.min(dist-1.8,dt*chase))}else if(!m.aggro217){let dir=m.home.clone().sub(m.group.position);if(dir.length()>.1)m.group.position.addScaledVector(dir.normalize(),dt)}if(!room217&&!inCave&&!m.cave){const nextX=m.group.position.x,nextZ=m.group.position.z;m.group.position.x=oldX239;m.group.position.z=oldZ239;const radius=m.type===3?bodyRadius241.boss:bodyRadius241.monster;moveGround240(state.region,m.group.position,nextX,nextZ,radius);keepMonsterOutside239(m,oldX239,oldZ239);alignGround240(state.region,m.group.position,radius)}m.model.position.y=Math.sin(time*4+m.type)*.11+.11;m.hit=Math.max(0,m.hit-dt);m.model.scale.setScalar((m.type===3?1.65:m.elite?1.24:1)*(m.hit?1.12:1));m.model.traverse(o=>{if(o.isMesh)o.material.emissive.set(m.hit?0x772a12:0x000000)});if(!safeZone()&&dist<2.1&&damageClock<=0&&jump<.7){damageClock=1.8;const hit=damagePlayer227(incoming227(m));toast(hit.defeated?'返回村莊・經驗 −'+hit.xpLost+' XP・裝備保留':m.spec[0]+'攻擊！−'+hit.actual+' HP')}}}let distance=7.5*zoom*(innerWidth<600&&innerHeight>innerWidth?1.10:1);let desired=new T.Vector3(player.position.x+Math.sin(yaw)*distance,player.position.y+(4.9+pitch210+(state.mount215>=0?.8:0))*zoom,player.position.z+Math.cos(yaw)*distance);const visibleCamera239=cameraOcclusion239(dt,desired,performance.now());cam.position.lerp(visibleCamera239,1-Math.exp(-dt*14));cam.lookAt(player.position.x-Math.sin(yaw)*2,player.position.y+1.25+(state.mount215>=0?.8:0),player.position.z-Math.cos(yaw)*2);safeRing.visible=!room217&&!inCave;safeRing.scale.set(state.region==='all'?2.5:1,state.region==='all'?12/11:1,1);safeRing.position.z=state.region==='all'?8:7.5;const nearby=nearestNPC();$('npcBtn').hidden=!nearby||modal;$('npcBtn').textContent=nearby?'與'+nearby.name+'對話':'';portalBtn.hidden=modal||inCave||player.position.distanceTo(portal.position)>=3;portalCore.material.opacity=.42+.12*Math.sin(time*2);tick221(dt);refreshMissions241();drawMap();feedback225();tags216(dt);tick217();
+attackAnim=Math.max(0,attackAnim-dt);damageClock-=dt;for(let m of monsters){if(m.dead){m.dead-=dt;if(m.dead<=0){m.dead=0;m.hp=m.spec[1];m.bar.scale.x=1;m.group.position.copy(m.home);m.aggro217=false;m.group.visible=true}continue}let dist=m.group.position.distanceTo(player.position);const oldX239=m.group.position.x,oldZ239=m.group.position.z;if(safe||dist>12||m.group.position.distanceTo(m.home)>15)m.aggro217=false;else if(dist<(m.type===3?7:m.elite?6:4.5))m.aggro217=true;if(!safe&&m.aggro217&&dist>1.9){let dir=player.position.clone().sub(m.group.position);dir.y=0;const chase=m.type===3?3.8:m.elite?6.5:m.variant?5.4:[3.2,3.8,2.8,3.8][m.type];m.group.position.addScaledVector(dir.normalize(),Math.min(dist-1.8,dt*chase))}else if(!m.aggro217){let dir=m.home.clone().sub(m.group.position);if(dir.length()>.1)m.group.position.addScaledVector(dir.normalize(),dt)}if(!room217&&!inCave&&!m.cave){const nextX=m.group.position.x,nextZ=m.group.position.z;m.group.position.x=oldX239;m.group.position.z=oldZ239;const radius=m.type===3?bodyRadius241.boss:bodyRadius241.monster;moveGround240(state.region,m.group.position,nextX,nextZ,radius);keepMonsterOutside239(m,oldX239,oldZ239);alignGround240(state.region,m.group.position,radius)}m.model.position.y=Math.sin(time*4+m.type)*.11+.11;m.hit=Math.max(0,m.hit-dt);m.model.scale.setScalar((m.type===3?1.65:m.elite?1.24:1)*(m.hit?1.12:1));m.model.traverse(o=>{if(o.isMesh)o.material.emissive.set(m.hit?0x772a12:0x000000)});if(!safeZone()&&dist<2.1&&damageClock<=0&&jump<.7){damageClock=1.8;const hit=damagePlayer227(incoming227(m));toast(hit.defeated?'返回村莊・經驗 −'+hit.xpLost+' XP・裝備保留':m.spec[0]+'攻擊！−'+hit.actual+' HP')}}}if(!mathScene241){let distance=7.5*zoom*(innerWidth<600&&innerHeight>innerWidth?1.10:1);let desired=new T.Vector3(player.position.x+Math.sin(yaw)*distance,player.position.y+(4.9+pitch210+(state.mount215>=0?.8:0))*zoom,player.position.z+Math.cos(yaw)*distance);const visibleCamera239=cameraOcclusion239(dt,desired,performance.now());cam.position.lerp(visibleCamera239,1-Math.exp(-dt*14));cam.lookAt(player.position.x-Math.sin(yaw)*2,player.position.y+1.25+(state.mount215>=0?.8:0),player.position.z-Math.cos(yaw)*2)}safeRing.visible=!room217&&!inCave;safeRing.scale.set(state.region==='all'?2.5:1,state.region==='all'?12/11:1,1);safeRing.position.z=state.region==='all'?8:7.5;const nearby=nearestNPC();$('npcBtn').hidden=!nearby||modal;$('npcBtn').textContent=nearby?'與'+nearby.name+'對話':'';portalBtn.hidden=modal||inCave||player.position.distanceTo(portal.position)>=3;portalCore.material.opacity=.42+.12*Math.sin(time*2);tick221(dt);refreshMissions241();drawMap();feedback225();tags216(dt);tick217();
 const poseNow236=performance.now();
 const poseFall236=Math.max(0,1-(poseNow236-downAt236)/620);
 const poseImpact236=poseFall236?0:Math.max(0,1-(poseNow236-hurtAt236)/280);
 characterMotion236(rider215,localRefs236,localLegs236,mountModels215[state.mount215],poseNow236/1000,gait236,jump>0?1:0,attackAnim,poseImpact236,poseFall236,Math.max(0,1-(poseNow236-landAt236)/220),local224&&!attackAnim&&!poseImpact236&&!poseFall236?local224:null,true);
-tickSocial224(dt);art235.beforeFrame(player.position,!room217&&!inCave);if(!room217&&!inCave)scene.fog.density=sceneProfiles238[state.region]?.fog??.013;worldKit238?.tick(time);renderCareer237();mathScene241?.animate(performance.now());renderer.render(scene,mathScene241?.camera||cam);art235.sample(performance.now());if(!window.gameReady){window.gameReady=true;$("error").hidden=true;$("error").style.display="none"}requestAnimationFrame(loop)}loop();
+tickSocial224(dt);art235.beforeFrame(player.position,!room217&&!inCave);if(!room217&&!inCave)scene.fog.density=sceneProfiles238[state.region]?.fog??.013;worldKit238?.tick(time);renderModelPreview237();if(mathScene241){mathScene241.animate(performance.now());renderMath242(mathScene241)}else renderer.render(scene,cam);art235.sample(performance.now());if(!window.gameReady){window.gameReady=true;$("error").hidden=true;$("error").style.display="none"}requestAnimationFrame(loop)}loop();
 }catch(e){window.gameFail(e)}})();
 </script><script>window.addEventListener('error',e=>{if(e.target.tagName==='SCRIPT'||String(e.message).includes('module'))document.getElementById('error').style.display='grid'},true)</script></html>
