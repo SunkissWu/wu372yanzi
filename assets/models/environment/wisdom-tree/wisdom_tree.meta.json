@@ -1,0 +1,74 @@
+{
+  "assetId": "wisdom-tree",
+  "version": 1,
+  "pivot": "trunk base",
+  "scale": 1,
+  "LOD": [
+    {
+      "file": "wisdom_tree_lod0.glb",
+      "triangles": 5324,
+      "bytes": 121060,
+      "drawCalls": 10
+    },
+    {
+      "file": "wisdom_tree_lod1.glb",
+      "triangles": 2832,
+      "bytes": 69732,
+      "drawCalls": 10
+    },
+    {
+      "file": "wisdom_tree_lod2.glb",
+      "triangles": 1380,
+      "bytes": 38812,
+      "drawCalls": 10
+    }
+  ],
+  "bounds": [
+    {
+      "min": [
+        -3.8195313638721835,
+        -0.2797811758765223,
+        -3.3285677496194244
+      ],
+      "max": [
+        4.364101490245243,
+        6.78,
+        3.3079377874429428
+      ]
+    },
+    {
+      "min": [
+        -3.5439973278580315,
+        -0.28315497350913976,
+        -2.7412566008465196
+      ],
+      "max": [
+        4.271363787542862,
+        6.78,
+        3.0953074812205505
+      ]
+    },
+    {
+      "min": [
+        -3.068778609675868,
+        -0.24514516892273006,
+        -2.6150088624223526
+      ],
+      "max": [
+        4.231696832737105,
+        6.78,
+        3.2450430724955712
+      ]
+    }
+  ],
+  "materialCount": 6,
+  "textureCount": 0,
+  "collisionProfile": "factor, independent of asset and quality",
+  "interactionAnchor": [
+    2.2,
+    0.44,
+    -16.6
+  ],
+  "source": "tools/build-wisdom-tree.cjs",
+  "license": "Original asset authored for this project. No third-party assets used."
+}
