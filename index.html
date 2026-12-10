@@ -127,6 +127,10 @@ body.menu-open #menuToggle{visibility:hidden}body.menu-open #hud,body.menu-open 
 #mathEntry240,#mathJournal240{position:fixed;z-index:9;left:50%;transform:translateX(-50%);max-width:46vw;min-height:44px;touch-action:manipulation}
 #mathEntry240{bottom:calc(108px + env(safe-area-inset-bottom))}#mathJournal240{top:calc(12px + env(safe-area-inset-top))}
 #mathEntry240[hidden],#mathJournal240[hidden]{display:none}
+#mathJournalRows240{display:grid;gap:8px;margin-bottom:12px}
+.mathJournalCard240{padding:9px 10px;border:1px solid #d3c9ab;border-radius:12px}
+.mathJournalCard240 p{margin:0 0 6px}
+.mathJournalCard240 button{min-height:44px}
 #mathWork240{background:#faf7ef;color:#234a37;border-radius:14px;padding:10px;margin:10px 0}
 #mathWork240 button,#mathCheck240,#mathHint240,#mathReset240{min-height:44px;margin:2px}
 .mathBars240{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:6px 0}
@@ -1616,6 +1620,20 @@ const mathEntry240=document.createElement('button');
 mathEntry240.type='button';mathEntry240.id='mathEntry240';mathEntry240.hidden=true;document.body.append(mathEntry240);
 const mathJournal240=document.createElement('button');
 mathJournal240.type='button';mathJournal240.id='mathJournal240';mathJournal240.textContent='情境任務日誌';mathJournal240.hidden=true;document.body.append(mathJournal240);
+const mathLocations240={
+  factor:'智慧古樹石階',fraction:'智慧綠洲補給站',circle:'同心圓廣場的步道',
+  ratio:'比例梯田觀景點',speed:'港口商人公告欄'
+};
+function goToMath240(id,mission){
+  if(!previewMissions239||room217||inCave)return;
+  close();
+  if(state.region!==id){state.region=id;regionLook()}
+  player.position.set(mission.x,0,mission.z);
+  alignGround240(id,player.position);
+  jump=vel=0;
+  if(id==='speed')board239.click();
+  else openMath240(id);
+}
 function refreshMissions240(){
   const active=previewMissions239&&!modal&&!room217&&!inCave;
   const current=missions240[state.region];
@@ -1718,13 +1736,20 @@ function openMath240(id){
 }
 mathEntry240.onclick=()=>{if(!mathEntry240.hidden)openMath240(state.region)};
 mathJournal240.onclick=()=>{
-  open('<h2>情境任務日誌</h2><div id="mathJournalRows240"></div><button id="exit">返回</button>');
+  if(!previewMissions239||modal||room217||inCave)return;
+  open('<h2>情境任務日誌</h2><p>選擇任務即可前往地標，並開啟操作面板。</p><div id="mathJournalRows240"></div><button id="exit">返回</button>');
   for(const [id,mission] of Object.entries({...missions240,speed:{...voyage239,id:voyage239.missionId,name:'商人的航海委託',topic:voyage239.mathTopic}})){
     const region=regions.find(r=>r.id===id);
-    const row=document.createElement('p');row.textContent=region.name+'｜'+mission.name+'｜'+mission.topic+'｜'+(id==='speed'?voyageComplete240?'已完成':'可探索':mathRuns240.get(id)?.complete?'已完成':'可探索');
-    const direction=document.createElement('small');
-    direction.textContent='地標位置 '+mission.x+'，'+mission.z+'。靠近後可開始。';
-    row.append(document.createElement('br'),direction);$('mathJournalRows240').append(row);
+    const card=document.createElement('section');card.className='mathJournalCard240';
+    const title=document.createElement('strong');title.textContent=mission.name;
+    const detail=document.createElement('p');
+    const complete=id==='speed'?voyageComplete240:mathRuns240.get(id)?.complete;
+    detail.textContent=region.name+'｜'+mathLocations240[id]+(complete?'｜已完成':'');
+    const start=document.createElement('button');
+    start.type='button';start.textContent=complete?'再次練習':'前往並開始';
+    start.setAttribute('aria-label',start.textContent+'：'+mission.name);
+    start.onclick=()=>goToMath240(id,mission);
+    card.append(title,detail,start);$('mathJournalRows240').append(card);
   }
   $('exit').onclick=close;
 };
