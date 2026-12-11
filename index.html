@@ -222,7 +222,7 @@ body.mathModal240 :is(#panel,#mathCamera242) :focus-visible{outline:2px solid #4
   body.mathModal240 #panel{max-height:min(59dvh,calc(var(--vv-h,100dvh) - 106px))}
   body.mathModal240:has(#mathWork240 input:not([type=range]):focus) #panel{max-height:calc(var(--vv-h,100dvh) - 16px)}
 }
-#raidHud[hidden],#raidNotice[hidden]{display:none}
+#raidHud[hidden],#raidNotice[hidden],#raidExhibitPanel[hidden]{display:none}
 body.raidArena :is(#hud,#top,#mapbox,#hint,#action,#skillBtn,#jumpBtn,#potion229,#joystick,#interaction225,#social224,#toast,#guide217,#menuToggle,#mathJournal240,#mathEntry240,#voyageBoard241,#roomTools220,#roomExit217,#npcBtn,#collect,#caveBtn,#portalRC,#gather221){visibility:hidden!important;pointer-events:none!important}
 #raidHud{position:fixed;inset:0;z-index:18;pointer-events:none;color:#fff8e7;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
 #raidHud :is(button,section,#raidMove){pointer-events:auto}
@@ -236,6 +236,14 @@ body.raidArena :is(#hud,#top,#mapbox,#hint,#action,#skillBtn,#jumpBtn,#potion229
 #raidMove button:nth-child(2){grid-column:1}
 .raidTools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:210px}
 .raidNotice{position:absolute;bottom:calc(124px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 46px));max-height:43vh;overflow:auto;box-sizing:border-box;font-size:15px}
+#raidExhibitPanel{bottom:calc(112px + env(safe-area-inset-bottom));width:min(470px,calc(100vw - 30px));padding:12px}
+#raidExhibitPanel label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}
+#raidExhibitPanel select{flex:1;min-height:44px;max-width:70%;border-radius:8px;padding:4px 7px;color:#20382e;background:#faf2dc}
+#raidExhibitPanel footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;padding-top:4px}
+body.raidExhibit #raidMove{visibility:hidden}
+@media (orientation:landscape) and (min-width:860px){
+  #raidExhibitPanel{left:auto;right:calc(12px + env(safe-area-inset-right));width:min(340px,28vw);transform:none}
+}
 .raidNotice p{margin:5px 0 8px}
 #raidHud button.raidPressed{filter:brightness(.82)}
 #raidQuiz[hidden]{display:none}
@@ -244,31 +252,49 @@ body.raidArena :is(#hud,#top,#mapbox,#hint,#action,#skillBtn,#jumpBtn,#potion229
 #raidQuiz h2{font-size:1.25rem}
 #raidQuizActions,#raidQuizOptions{display:flex;flex-wrap:wrap;gap:8px}
 #raidQuizOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0}
-#raidQuizOptions button{min-width:0}
+#raidQuizOptions button{min-width:0;min-height:56px;font-size:1.12rem;font-weight:750}
+#raidViews{position:absolute;top:calc(67px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));display:flex;gap:6px;pointer-events:none;max-width:calc(100% - 24px)}
+#raidViews button{min-height:46px;font-size:.9rem}
+#raidViews button[aria-pressed="true"]{background:#234a37;color:#fff4ce;border:2px solid #f4d491}
+#raidQuizOptions button:disabled{opacity:.68}
+@media (pointer:coarse){#raidMove{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px)}}
+@media (orientation:landscape) and (max-height:520px){#raidQuiz{width:min(365px,52vw);max-height:67dvh;padding:8px}#raidQuizOptions button{min-height:48px}}
+@media (orientation:portrait){#raidViews{top:calc(71px + env(safe-area-inset-top))}}
 #raidBossHud{margin:0 0 8px}
 #raidBossHud[hidden]{display:none}
 #raidBossHud strong{font-size:1rem}
 #raidBossHud progress{display:block;width:100%;height:15px;accent-color:#a04d55}
-#raidQuiz :is(#raidBossReadout,#raidHitReadout){color:#31534b;font-weight:700;font-variant-numeric:tabular-nums}
+#raidQuiz :is(#raidBossReadout,#raidHitReadout,#raidBossForm){color:#31534b;font-weight:700;font-variant-numeric:tabular-nums}
 #raidStrike{position:absolute;transform:translate(-50%,-50%);pointer-events:none;color:#fff0aa;text-shadow:1px 2px 3px #4d2c19,-1px -1px 2px #4d2c19;font-size:clamp(24px,5vw,48px);font-weight:900}
 @media (orientation:landscape) and (min-width:800px){#raidQuiz{width:min(405px,42vw)}}
 #raidQuizClock{color:#274636;font-weight:750;font-variant-numeric:tabular-nums}
 #raidQuizFeedback:not(:empty){background:#e8eadb;border-radius:8px;padding:7px}
 body.raidQuizzing :is(#raidMove,.raidTools){visibility:hidden}
 @media (orientation:portrait){#raidQuiz{right:50%;transform:translateX(50%);width:min(540px,calc(100vw - 24px))}}
-</style><div id="heal229" aria-hidden="true"></div><div id="hurt227" aria-hidden="true"></div><div id="hud"><div id="hudHead225"><h1>齊思傳說：智慧之境</h1><button id="hudToggle225" type="button" aria-label="展開角色詳細資訊" aria-expanded="false">＋</button></div><small>V2.2.41.5 歡樂交流進階版・雲端冒險</small><div id="stats"></div><div id="health" aria-label="生命值"><span></span></div><progress id="xp" value="0" max="100"></progress><div id="jobline"></div><div id="safeStatus"></div><div id="regionLine"></div><div id="version">V2.2.41.5</div><div id="cloudStatus21"></div><div id="hudDetail225" hidden><div id="gear"></div><div id="questTrack"></div><div id="petHud226"></div></div></div><button id="menuToggle" aria-expanded="false">☰ 選單</button><div id="top" role="dialog" aria-label="冒險者選單" aria-modal="true"><header id="menuHead224"><button id="menuBack224" type="button" hidden>‹ 返回</button><strong id="menuTitle224">冒險者選單</strong><button id="menuClose224" type="button" aria-label="關閉選單">✕</button></header><div id="menuScroll224"><div id="menuGrid224"><button type="button" class="cat224" data-group="explore"><span aria-hidden="true">🧭</span><span><b>冒險探索</b><small>地圖・任務・圖鑑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="role"><span aria-hidden="true">⚔</span><span><b>角色養成</b><small>裝備・轉職・技能樹・坐騎・時裝</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="shop"><span aria-hidden="true">⚒</span><span><b>商店與工坊</b><small>裝備・寵物・鍛造・附魔・兌換</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="study"><span aria-hidden="true">📖</span><span><b>智慧學習</b><small>單元・星星・錯題・安心練習</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="honor"><span aria-hidden="true">🏆</span><span><b>英雄榮耀</b><small>英雄榜・稱號・里程碑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="settings"><span aria-hidden="true">⚙</span><span><b>系統設定</b><small>存檔・畫質・鏡頭</small></span><span aria-hidden="true">›</span></button></div><section class="group224" id="group-explore" hidden><button id="worldBtn">智慧群島地圖</button><button id="raidEntrance" type="button" hidden>智慧王者競技場</button><button id="questBtn">任務日誌</button><button id="atlas228">怪物探索圖鑑</button><button id="goals228">冒險里程碑</button></section><section class="group224" id="group-role" hidden><button id="avatarBtn">角色創建</button><button id="bag">背包</button><button id="jobBtn">轉職公會</button></section><section class="group224" id="group-shop" hidden><button id="shop">裝備商店</button><button id="forge21">鐵匠強化／補給</button><button id="pets221">寵物夥伴</button><button id="craft221">森林工匠・鍛造</button><button id="relic211">群島戰利品・裝備兌換</button></section><section class="group224" id="group-study" hidden><label for="unit">練習數學單元</label><select id="unit"><option value="all">混合數學</option><option value="circle">圓面積與圓周</option><option value="speed">速率</option><option value="factor">因數倍數</option><option value="fraction">分數運算</option><option value="ratio">比例</option></select><button id="learnBtn">學習星星／錯題</button></section><section class="group224" id="group-honor" hidden><button id="heroes211">英雄榜</button><button id="titles221">成就／稱號</button></section><section class="group224" id="group-settings" hidden><button id="cloud21">帳號／雲端存檔</button><button id="help">操作說明</button><button id="quality">畫質：標準畫質</button><button id="artMetrics235" type="button" aria-pressed="false">效能資訊：關</button><button id="zoomIn">鏡頭拉近 ＋</button><button id="zoomOut">鏡頭拉遠 −</button><button id="cameraReset">重設視角</button></section><section id="shop226" hidden></section></div><footer id="menuFoot224">遊戲已暫停・可上下滑動</footer></div><div id="mapbox"><div>探索地圖 <button id="mapToggle" aria-label="切換地圖">−</button></div><canvas id="minimap" width="180" height="180"></canvas><small>● 玩家　◆ 寶箱　▲ 洞穴</small></div><button id="caveBtn" hidden>進入洞穴 G</button><button id="npcBtn" hidden>對話</button><div id="toast"></div><div id="hint">WASD／方向鍵移動・Shift 奔跑・空白鍵跳躍<br>靠近怪物按 E 攻擊・靠近寶箱按 F 開啟</div><button id="skillBtn">職業技能</button><button id="potion229" type="button" aria-label="使用生命藥水">藥水 ×0</button><button id="action">⚔<br>答題攻擊</button><button id="jumpBtn" style="position:absolute;z-index:2;right:104px;bottom:24px;padding:9px">跳躍</button><button id="collect" disabled>探索寶箱 F</button><div id="pad"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div id="joystick" aria-label="虛擬搖桿"><div id="stick"></div></div><section id="raidHud" aria-label="智慧王者競技場操作" hidden>
+</style><div id="heal229" aria-hidden="true"></div><div id="hurt227" aria-hidden="true"></div><div id="hud"><div id="hudHead225"><h1>齊思傳說：智慧之境</h1><button id="hudToggle225" type="button" aria-label="展開角色詳細資訊" aria-expanded="false">＋</button></div><small>V2.2.41.6 歡樂交流進階版・雲端冒險</small><div id="stats"></div><div id="health" aria-label="生命值"><span></span></div><progress id="xp" value="0" max="100"></progress><div id="jobline"></div><div id="safeStatus"></div><div id="regionLine"></div><div id="version">V2.2.41.6</div><div id="cloudStatus21"></div><div id="hudDetail225" hidden><div id="gear"></div><div id="questTrack"></div><div id="petHud226"></div></div></div><button id="menuToggle" aria-expanded="false">☰ 選單</button><div id="top" role="dialog" aria-label="冒險者選單" aria-modal="true"><header id="menuHead224"><button id="menuBack224" type="button" hidden>‹ 返回</button><strong id="menuTitle224">冒險者選單</strong><button id="menuClose224" type="button" aria-label="關閉選單">✕</button></header><div id="menuScroll224"><div id="menuGrid224"><button type="button" class="cat224" data-group="explore"><span aria-hidden="true">🧭</span><span><b>冒險探索</b><small>地圖・任務・圖鑑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="role"><span aria-hidden="true">⚔</span><span><b>角色養成</b><small>裝備・轉職・技能樹・坐騎・時裝</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="shop"><span aria-hidden="true">⚒</span><span><b>商店與工坊</b><small>裝備・寵物・鍛造・附魔・兌換</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="study"><span aria-hidden="true">📖</span><span><b>智慧學習</b><small>單元・星星・錯題・安心練習</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="honor"><span aria-hidden="true">🏆</span><span><b>英雄榮耀</b><small>英雄榜・稱號・里程碑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="settings"><span aria-hidden="true">⚙</span><span><b>系統設定</b><small>存檔・畫質・鏡頭</small></span><span aria-hidden="true">›</span></button></div><section class="group224" id="group-explore" hidden><button id="worldBtn">智慧群島地圖</button><button id="raidEntrance" type="button" hidden>智慧王者競技場</button><button id="questBtn">任務日誌</button><button id="atlas228">怪物探索圖鑑</button><button id="goals228">冒險里程碑</button></section><section class="group224" id="group-role" hidden><button id="avatarBtn">角色創建</button><button id="bag">背包</button><button id="jobBtn">轉職公會</button></section><section class="group224" id="group-shop" hidden><button id="shop">裝備商店</button><button id="forge21">鐵匠強化／補給</button><button id="pets221">寵物夥伴</button><button id="craft221">森林工匠・鍛造</button><button id="relic211">群島戰利品・裝備兌換</button></section><section class="group224" id="group-study" hidden><label for="unit">練習數學單元</label><select id="unit"><option value="all">混合數學</option><option value="circle">圓面積與圓周</option><option value="speed">速率</option><option value="factor">因數倍數</option><option value="fraction">分數運算</option><option value="ratio">比例</option></select><button id="learnBtn">學習星星／錯題</button></section><section class="group224" id="group-honor" hidden><button id="heroes211">英雄榜</button><button id="titles221">成就／稱號</button></section><section class="group224" id="group-settings" hidden><button id="cloud21">帳號／雲端存檔</button><button id="help">操作說明</button><button id="quality">畫質：標準畫質</button><button id="artMetrics235" type="button" aria-pressed="false">效能資訊：關</button><button id="zoomIn">鏡頭拉近 ＋</button><button id="zoomOut">鏡頭拉遠 −</button><button id="cameraReset">重設視角</button></section><section id="shop226" hidden></section></div><footer id="menuFoot224">遊戲已暫停・可上下滑動</footer></div><div id="mapbox"><div>探索地圖 <button id="mapToggle" aria-label="切換地圖">−</button></div><canvas id="minimap" width="180" height="180"></canvas><small>● 玩家　◆ 寶箱　▲ 洞穴</small></div><button id="caveBtn" hidden>進入洞穴 G</button><button id="npcBtn" hidden>對話</button><div id="toast"></div><div id="hint">WASD／方向鍵移動・Shift 奔跑・空白鍵跳躍<br>靠近怪物按 E 攻擊・靠近寶箱按 F 開啟</div><button id="skillBtn">職業技能</button><button id="potion229" type="button" aria-label="使用生命藥水">藥水 ×0</button><button id="action">⚔<br>答題攻擊</button><button id="jumpBtn" style="position:absolute;z-index:2;right:104px;bottom:24px;padding:9px">跳躍</button><button id="collect" disabled>探索寶箱 F</button><div id="pad"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div id="joystick" aria-label="虛擬搖桿"><div id="stick"></div></div><section id="raidHud" aria-label="智慧王者競技場操作" hidden>
   <div class="raidHeader"><div class="raidTitle"><strong>智慧王者競技場</strong><small id="raidArenaMode">自由探索</small></div><button id="raidExit" type="button">返回原地圖</button></div>
+  <div id="raidViews" role="group" aria-label="競技場鏡頭">
+    <button type="button" data-raid-view="explore" aria-pressed="true">探索</button>
+    <button type="button" data-raid-view="duel" aria-pressed="false">近戰</button>
+    <button type="button" data-raid-view="wide" aria-pressed="false">全景</button>
+  </div>
   <section id="raidNotice" class="raidNotice" aria-labelledby="raidGuideTitle" hidden>
     <strong id="raidGuideTitle">齊先生・智慧大導師</strong>
     <p>歡迎來到競技場！你可以先熟悉路線，繞到中央召喚台，或走上外圈石板參觀。個人限時魔王戰已開放，班級王者賽尚未開放。</p>
     <button id="raidGuideClose" type="button">繼續探索</button>
+  </section>
+  <section id="raidExhibitPanel" class="raidNotice" aria-label="魔王造型預覽" hidden>
+    <label>角色 <select id="raidBossPick"></select></label>
+    <label id="raidStageLabel">變身階段 <select id="raidStagePick"></select></label>
+    <label>動作 <select id="raidPosePick"></select></label>
+    <footer><button type="button" id="raidPosePlay">播放動作</button><button type="button" id="raidExhibitClose">返回探索</button></footer>
   </section>
   <div id="raidStrike" aria-hidden="true" hidden></div>
   <section id="raidQuiz" aria-labelledby="raidQuizTitle" hidden>
   <h2 id="raidQuizTitle" tabindex="-1">齊先生的個人魔王戰</h2>
   <p id="raidQuizIntro">齊先生：你們提議的限時答題，老師有記得！選 3 分鐘或 5 分鐘，答對就會自動攻擊。</p>
   <div id="raidBossHud" hidden>
-    <strong>齊先生・智慧大導師</strong>
+    <strong>齊先生・智慧大導師</strong>　<small id="raidBossForm"></small>
     <progress id="raidBossBar" aria-label="魔王血量" value="0" max="1"></progress>
     <small id="raidBossReadout"></small>　<small id="raidHitReadout"></small>
   </div>
@@ -282,7 +308,7 @@ body.raidQuizzing :is(#raidMove,.raidTools){visibility:hidden}
     <div id="raidMove" aria-label="移動方向">
       <button type="button" data-raid-direction="up" aria-label="向前">↑</button><button type="button" data-raid-direction="left" aria-label="向左">←</button><button type="button" data-raid-direction="down" aria-label="向後">↓</button><button type="button" data-raid-direction="right" aria-label="向右">→</button>
     </div>
-    <div class="raidTools"><button type="button" id="raidQuizOpen">限時魔王戰</button><button type="button" id="raidGuide">齊先生導覽</button><button type="button" id="raidZoomIn" aria-label="拉近鏡頭">＋</button><button type="button" id="raidZoomOut" aria-label="拉遠鏡頭">−</button></div>
+    <div class="raidTools"><button type="button" id="raidExhibitOpen">魔王圖鑑</button><button type="button" id="raidQuizOpen">限時魔王戰</button><button type="button" id="raidGuide">齊先生導覽</button><button type="button" id="raidZoomIn" aria-label="拉近鏡頭">＋</button><button type="button" id="raidZoomOut" aria-label="拉遠鏡頭">−</button></div>
   </div>
 </section>
 <div id="modal"><div id="panel"></div></div><div id="error"><strong id="loadTitle">尚未啟動 3D 遊戲</strong><p id="loadDetail">若此文字一直不變，代表啟動程式尚未執行。請將檔案部署至 HTTPS 網站，再用 Safari 或 Chrome 開啟正式網址。</p><button onclick="location.reload()">重新載入</button></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
@@ -304,7 +330,7 @@ setTimeout(()=>{if(!window.gameReady)gameFail('啟動逾時：請確認網路、
 const cloud={api:'',id:'',code:'',rev:0,remote:null,importGuest:false,active:false,dirty:false,busy:false,conflict:false};
 async function rpc(op,extra={}){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),25000);try{const r=await fetch(cloud.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({op,id:cloud.id,code:cloud.code,...extra}),signal:controller.signal,credentials:'omit'});const j=await r.json();if(!j.ok){const e=new Error(j.message||'雲端操作失敗');e.kind=j.kind;throw e}return j}finally{clearTimeout(timer)}}
 const CLASS211='606', SEATS211=60, API211=''; // 教師可填入部署網址、班級及最大座號
-await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.5 ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.daily246=j.daily246;cloud.revival247=j.revival247;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}}});
+await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.6 ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.daily246=j.daily246;cloud.revival247=j.revival247;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}}});
 
 const test=document.createElement('canvas');const gl=test.getContext('webgl2')||test.getContext('webgl');if(!gl)throw new Error('此環境無法使用 WebGL');gl.getExtension('WEBGL_lose_context')?.loseContext();
 let T;
@@ -4128,7 +4154,7 @@ function growthRoutes241(){
   }
 }
 actionMath241($('group-honor'),'六條成長路線',growthRoutes241);
-const raidArenaLive=true; // The release patch enables the exploration area only.
+const raidArenaLive=true;
 const raidArenaEnabled=raidArenaLive||new URLSearchParams(location.search).get('raidPreview')==='1';
 const raidRadius=17.8;
 const raidGuidePosition={x:-4.8,z:-2.4,r:1.35};
@@ -4136,17 +4162,361 @@ const raidPillars=Array.from({length:8},(_,i)=>{
   const a=(i+.5)*Math.PI/4;
   return {x:Math.cos(a)*14.6,z:Math.sin(a)*14.6,r:1.02};
 });
-const raidObstacles=[raidGuidePosition,...raidPillars];
 const raidDirections={w:'up',arrowup:'up',a:'left',arrowleft:'left',s:'down',arrowdown:'down',d:'right',arrowright:'right'};
 let raidRun=null;
 
-function raidCanStand(x,z){
-  return Math.hypot(x,z)<=raidRadius&&raidObstacles.every(o=>Math.hypot(x-o.x,z-o.z)>o.r);
+function raidCanStand(x,z,solids=raidRun?.solids||[],radius=raidRun?.bodyRadius||.52){
+  if(Math.hypot(x,z)>raidRadius-radius||Math.hypot(x-raidGuidePosition.x,z-raidGuidePosition.z)<raidGuidePosition.r+radius)return false;
+  return solids.every(box=>{
+    const dx=x-box.x,dz=z-box.z;
+    if(box.r)return Math.hypot(dx,dz)>=box.r+radius;
+    const right=dx*box.cos-dz*box.sin,forward=dx*box.sin+dz*box.cos;
+    return Math.hypot(Math.max(0,Math.abs(right)-box.w),Math.max(0,Math.abs(forward)-box.d))>=radius;
+  });
+}
+function raidGroundAt(x,z,surfaces){
+  let height=0;
+  for(const {cx,cz,kind,w,d,top} of surfaces){
+    const dx=x-cx,dz=z-cz;
+    const above=kind==='round'?Math.hypot(dx/w,dz/d)<=1:Math.abs(dx)<=w&&Math.abs(dz)<=d;
+    if(above)height=Math.max(height,top);
+  }
+  return height;
+}
+function moveRaidAvatar(pos,dx,dz,run){
+  const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.12));
+  for(let i=0;i<steps;i++){
+    const x=pos.x+dx/steps,z=pos.z+dz/steps;
+    if(raidCanStand(x,z,run.solids,run.bodyRadius)){pos.x=x;pos.z=z;continue}
+    if(raidCanStand(x,pos.z,run.solids,run.bodyRadius))pos.x=x;
+    if(raidCanStand(pos.x,z,run.solids,run.bodyRadius))pos.z=z;
+  }
+}
+const raidBossNames=['齊先生・智慧大導師','古樹因數王','黃金沙漠法王','圓月星辰之王','山谷秩序之王','海洋時空之王'];
+const raidMentorStages=['探險導師','智慧大導師','星辰守護者','終極智慧王'];
+const raidPoseNames={idle:'待機',cast:'施法',attack:'攻擊',hurt:'受擊',shield:'護盾',change:'變身',finish:'戰鬥結束',think:'思考',cheer:'鼓勵',clap:'鼓掌',wave:'揮手',bow:'鞠躬'};
+
+function makeRaidExhibit(world,assets){
+  const scene=new T.Group();
+  scene.position.y=.18;scene.visible=false;world.add(scene);
+  const geo={
+    box:new T.BoxGeometry(1,1,1),orb:new T.SphereGeometry(1,16,10),
+    gem:new T.OctahedronGeometry(1),cone:new T.ConeGeometry(1,1,12),
+    ring:new T.TorusGeometry(1,.055,8,32),tube:new T.CylinderGeometry(1,1,1,12),
+    coat:new T.CapsuleGeometry(.34,.47,5,14)
+  };
+  Object.values(geo).forEach(g=>assets.add(g));
+  const mats=new Map();
+  function piece(parent,kind,color,x,y,z,w,h,d,roll=0){
+    if(!mats.has(color)){
+      const mat=new T.MeshStandardMaterial({color,roughness:.72});
+      mats.set(color,mat);assets.add(mat);
+    }
+    const m=new T.Mesh(geo[kind],mats.get(color));
+    parent.add(m);m.position.set(x,y,z);m.scale.set(w,h,d);m.rotation.z=roll;
+    return m;
+  }
+  function bone(parent,x=0,y=0,z=0){
+    const group=new T.Group();parent.add(group);group.position.set(x,y,z);return group;
+  }
+  function rig(y=2){
+    const root=bone(scene), body=bone(root), head=bone(body,0,y);
+    const left=bone(body,-.68,y-.58),right=bone(body,.68,y-.58);
+    const shield=piece(root,'ring',0x93e0ed,0,1.6,.82,1.14,1.42,1);
+    root.visible=false;
+    return {root,body,head,left,right,shield};
+  }
+  function eyes(head,spacing,depth,eyeColor=0x322321){
+    for(const sign of [-1,1]){
+      piece(head,'orb',eyeColor,sign*spacing,.025,depth,.078,.112,.06);
+      piece(head,'orb',0xfff6de,sign*spacing+.022,.06,depth+.049,.019,.027,.015);
+    }
+  }
+  const capePoints=[
+    [-.35,.49,-.04],[-.23,.52,-.08],[0,.50,-.13],[.23,.52,-.08],[.35,.49,-.04],
+    [-.53,-.13,.00],[-.29,-.15,-.09],[0,-.13,-.17],[.29,-.15,-.09],[.53,-.13,.00],
+    [-.68,-.71,.15],[-.31,-.77,.01],[0,-.81,-.09],[.31,-.77,.01],[.68,-.71,.15]
+  ];
+  const capeTriangles=[];
+  for(let row=0;row<2;row++)for(let col=0;col<4;col++){
+    const a=row*5+col;capeTriangles.push(a,a+5,a+1,a+1,a+5,a+6);
+  }
+  function capeMesh(parent,color){
+    const cloth=new T.BufferGeometry();
+    cloth.setAttribute('position',new T.Float32BufferAttribute(capePoints.flat(),3));
+    cloth.setIndex(capeTriangles);cloth.computeVertexNormals();
+    const clothMat=new T.MeshStandardMaterial({color,side:T.DoubleSide,roughness:.89});
+    assets.add(cloth);assets.add(clothMat);
+    parent.add(new T.Mesh(cloth,clothMat));
+    const gold=0xe9ba5c;
+    for(let i=10;i<14;i++){
+      const a=capePoints[i],b=capePoints[i+1],span=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);
+      const hem=piece(parent,'tube',gold,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,.025,span,.025);
+      hem.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize());
+    }
+    piece(parent,'gem',gold,0,-.19,-.165,.19,.25,.025);
+    piece(parent,'gem',0x3d7255,0,-.19,-.194,.12,.17,.026);
+  }
+  let joinedMaterial;
+  function batchMentorParts(r){
+    const bases=new Set(Object.values(geo));
+    const separate=new Set([r.shield,r.map,r.aura]);
+    const parents=[];
+    r.root.traverse(node=>{if(node.isGroup)parents.push(node)});
+    for(const parent of parents){
+      const pieces=parent.children.filter(node=>node.isMesh&&bases.has(node.geometry)&&!separate.has(node));
+      if(pieces.length<2)continue;
+      if(!joinedMaterial){
+        joinedMaterial=new T.MeshStandardMaterial({vertexColors:true,roughness:.72});
+        assets.add(joinedMaterial);
+      }
+      const positions=[],normals=[],colors=[];
+      const point=new T.Vector3(),direction=new T.Vector3(),normalMatrix=new T.Matrix3();
+      for(const mesh of pieces){
+        mesh.updateMatrix();
+        normalMatrix.getNormalMatrix(mesh.matrix);
+        const {position,normal}=mesh.geometry.attributes;
+        const index=mesh.geometry.index;
+        const color=mesh.material.color;
+        for(let i=0,n=index?.count||position.count;i<n;i++){
+          const vertex=index?index.getX(i):i;
+          point.fromBufferAttribute(position,vertex).applyMatrix4(mesh.matrix);
+          direction.fromBufferAttribute(normal,vertex).applyNormalMatrix(normalMatrix);
+          positions.push(point.x,point.y,point.z);
+          normals.push(direction.x,direction.y,direction.z);
+          colors.push(color.r,color.g,color.b);
+        }
+        parent.remove(mesh);
+      }
+      const joined=new T.BufferGeometry();
+      joined.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+      joined.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
+      joined.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+      assets.add(joined);
+      parent.add(new T.Mesh(joined,joinedMaterial));
+    }
+  }
+  function mentor(){
+    const r=rig(2.04),{body,head,left,right}=r;
+    piece(head,'orb',0xf0b77f,0,0,0,.56,.57,.49);
+    for(const sign of [-1,1]){
+      piece(head,'orb',0xe8a66d,sign*.50,-.055,0,.12,.16,.14);
+      piece(head,'orb',0x693f26,sign*.215,.17,.405,.126,.038,.081,sign*.09);
+      piece(head,'orb',0xe87d62,sign*.33,-.14,.405,.092,.057,.027);
+    }
+    eyes(head,.203,.452);
+    piece(head,'orb',0x80492b,0,-.19,.453,.125,.044,.026);
+    piece(head,'orb',0x563622,0,.29,-.045,.59,.38,.50);
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4;
+      piece(head,'orb',i%2?0x68472e:0x795337,Math.cos(a)*.38,.39+Math.sin(a+.8)*.11,Math.sin(a)*.32,.25,.18,.245,-Math.cos(a)*.62);
+    }
+    piece(head,'orb',0x81583c,-.19,.35,.364,.36,.13,.18,-.35);
+    piece(body,'coat',0x292c2d,0,1.17,0,1.49,.99,1.02);
+    piece(body,'orb',0x414946,0,1.48,.14,.39,.16,.27);
+    for(const sign of [-1,1]){
+      piece(body,'orb',0x856137,sign*.30,1.29,.266,.055,.29,.041,sign*.14);
+      piece(body,'orb',0x353c3a,sign*.26,1.02,.28,.15,.15,.091);
+      piece(body,'orb',0xa7834c,sign*.25,1.09,.335,.116,.025,.031);
+    }
+    piece(body,'gem',0xefc266,0,1.48,.367,.128,.166,.037);
+    piece(body,'gem',0x83c6c9,0,1.48,.41,.071,.095,.027);
+    piece(body,'orb',0xd18a5e,0,1.71,0,.22,.15,.21);
+    piece(body,'box',0x8d5b36,0,.95,.329,1,.13,.088);
+    piece(body,'box',0xe6ba65,0,.95,.386,.23,.15,.085);
+    const bag=bone(body,0,1.1,-.43);
+    piece(bag,'orb',0xa96e38,0,0,0,.38,.43,.24);
+    piece(bag,'orb',0xcd9553,0,.23,-.12,.34,.18,.16);
+    piece(bag,'orb',0x79512d,0,-.10,-.19,.22,.19,.081);
+    for(const sign of [-1,1])piece(bag,'orb',0xe9b460,sign*.20,.03,-.21,.044,.24,.039);
+    piece(bag,'gem',0xe8c67e,0,.06,-.279,.071,.074,.024);
+    for(const sign of [-1,1]){
+      const leg=bone(body,sign*.25,.63);
+      piece(leg,'orb',0x373838,0,-.16,0,.198,.33,.21);
+      piece(leg,'orb',0x4c5351,sign*.10,-.18,.12,.10,.15,.088);
+      piece(leg,'orb',0x57392a,0,-.48,.105,.216,.159,.31);
+      piece(leg,'orb',0x997047,0,-.418,.153,.193,.105,.251);
+      piece(leg,'orb',0x2f2828,0,-.552,.12,.213,.059,.30);
+    }
+    for(const hand of [left,right]){
+      piece(hand,'orb',0x292e2d,0,-.15,0,.184,.29,.18);
+      piece(hand,'orb',0xe2a951,0,-.34,.025,.168,.065,.156);
+      piece(hand,'orb',0x52382b,0,-.47,.04,.165,.166,.149);
+      piece(hand,'orb',0x72513b,.099,-.41,.077,.087,.091,.092);
+    }
+    r.map=piece(left,'tube',0xf3d99d,0,-.44,.21,.12,.43,.12,-.61);
+    r.cape=bone(body,0,1.07,-.66);
+    capeMesh(r.cape,0x2d654b);
+    r.mantle=bone(body,0,1.53,0);
+    piece(r.mantle,'orb',0x376747,0,0,0,.58,.13,.383);
+    piece(r.mantle,'gem',0xe3bc64,0,.005,.40,.118,.135,.04);
+    r.staff=bone(right,.03,.08,.23);
+    piece(r.staff,'tube',0x9f6928,0,0,0,.055,1.56,.055);
+    piece(r.staff,'ring',0xf1bc54,0,.79,0,.23,.23,.23);
+    piece(r.staff,'gem',0x79cddc,0,.79,0,.14,.22,.14);
+    piece(r.staff,'ring',0xf6d875,0,.79,.10,.16,.16,.19);
+    piece(r.staff,'orb',0xd9a955,0,-.66,0,.075,.16,.075);
+    r.aura=piece(body,'ring',0x9dcddf,0,2.11,-.49,.90,.90,1);
+    r.crown=bone(head,0,.54);
+    for(let i=-1;i<=1;i++)piece(r.crown,'gem',0xf2c85b,i*.24,.04,0,.105,.20,.10);
+    r.book=bone(body,-.82,1.72,.53);
+    piece(r.book,'box',0x704d77,-.12,0,0,.24,.33,.08,-.19);
+    piece(r.book,'box',0x704d77,.12,0,0,.24,.33,.08,.19);
+    piece(r.book,'gem',0xacd9ed,0,.25,.05,.11,.16,.095);
+    const owl=bone(body,-.51,1.72,-.12);
+    r.owl=owl;
+    piece(owl,'orb',0x835830,0,0,0,.23,.25,.19);
+    piece(owl,'orb',0xf0d1a2,0,.08,.125,.18,.16,.10);
+    piece(owl,'gem',0xf0b04d,0,.039,.235,.061,.054,.051);
+    for(const sign of [-1,1]){
+      piece(owl,'orb',0x9a683e,sign*.15,-.038,.059,.11,.18,.118,sign*.22);
+      piece(owl,'cone',0x8b5b32,sign*.137,.23,-.036,.098,.14,.088,sign*-.28);
+    }
+    for(const sign of [-1,1])piece(owl,'orb',0x443025,sign*.08,.12,.197,.04,.049,.029);
+    batchMentorParts(r);
+    return r;
+  }
+  function domain(id){
+    const r=rig(2.05),{body,head,left,right}=r;
+    const gold=0xf1c15e,cream=0xffe7b7;
+    if(id===1){
+      piece(body,'tube',0x795439,0,1.08,0,.51,1.68,.54);
+      piece(head,'orb',0x816041,0,0,0,.54,.57,.42);
+      for(let i=-2;i<=2;i++)piece(head,'orb',i%2?0x74a651:0x43855a,i*.26,.34+(.35-Math.abs(i)*.12),-.17,.37,.42,.36,i*.35);
+      for(const arm of [left,right])piece(arm,'tube',0x795439,0,-.19,0,.23,1,.24,.24);
+      for(const sign of [-1,1])piece(body,'cone',0x86af62,sign*.39,.32,.13,.48,.56,.44,sign*.84);
+      piece(body,'gem',0xb3d976,0,1.28,.51,.23,.32,.17);
+      eyes(head,.19,.40);
+    }else if(id===2){
+      piece(body,'cone',0xc79754,0,.79,0,1.07,1.52,.83);
+      piece(head,'gem',0xe9bf81,0,0,0,.59,.50,.48);
+      piece(head,'cone',0xe8a936,0,.63,0,.68,.94,.56);
+      piece(body,'ring',0x4f9caa,0,1.14,.47,.37,.37,1);
+      for(const arm of [left,right]){
+        piece(arm,'orb',0xd9a343,0,-.24,.07,.23,.38,.20);
+        piece(arm,'gem',0x74c5c0,0,-.55,.15,.15,.22,.16);
+      }
+      eyes(head,.16,.35,0x503555);
+    }else if(id===3){
+      piece(body,'gem',0x8292bf,0,1.03,0,.62,.78,.47);
+      piece(head,'orb',0xbfc9e9,0,.12,0,.66,.67,.61);
+      piece(head,'orb',0x54679e,.27,.35,.42,.47,.47,.22);
+      piece(body,'ring',0xc6abeb,0,1.64,-.30,.99,.99,1);
+      piece(body,'ring',0xffdc86,0,1.64,-.28,.88,.88,1);
+      for(const arm of [left,right])piece(arm,'gem',0x96b6ee,0,-.17,.12,.18,.31,.21);
+      eyes(head,.21,.54,0x282b59);
+    }else if(id===4){
+      piece(body,'box',0x718472,0,.83,0,1.46,1.38,.86);
+      piece(body,'box',0x9cbe72,0,1.03,.437,1.36,.17,.13);
+      piece(head,'box',0xa79e78,0,0,0,1.05,.73,.84);
+      for(const sign of [-1,1]){
+        piece(head,'cone',0x6e935f,sign*.40,.47,-.12,.34,.96,.32);
+        piece(body,'box',0x888b75,sign*.44,.25,.08,.46,.47,.53);
+      }
+      for(const arm of [left,right])piece(arm,'box',0x9e9c73,0,-.32,0,.38,.91,.45);
+      piece(body,'gem',gold,0,1.06,.54,.24,.29,.16);
+      eyes(head,.23,.44);
+    }else{
+      piece(body,'orb',0x458a9e,0,.89,0,.56,.70,.59);
+      piece(head,'orb',0x72c5c0,0,.04,0,.60,.5,.54);
+      piece(head,'cone',0x427f99,0,.56,-.15,.33,.72,.42);
+      piece(body,'orb',0x81b8c8,0,.53,-.51,.33,.33,.83,-.12);
+      piece(body,'gem',0x83d7d6,0,.62,-1.10,.42,.58,.44);
+      piece(body,'ring',gold,0,1.58,.39,.34,.34,1);
+      for(const arm of [left,right])piece(arm,'cone',0x76b9cc,0,-.31,0,.31,.88,.38,.47);
+      eyes(head,.21,.49,0x2c3d62);
+      piece(head,'orb',cream,0,-.20,.41,.22,.08,.15);
+    }
+    return r;
+  }
+  const models=[];
+  let current=null,id=0,phase=0,mode='idle',elapsed=0;
+  function select(index,stage){
+    if(current)current.root.visible=false;
+    id=index;phase=stage;
+    current=models[id]||=(id===0?mentor():domain(id));
+    current.root.visible=true;
+    if(id===0)setMentorStage(current,phase);
+    pose('idle');
+  }
+  function setMentorStage(r,stage){
+    r.map.visible=stage===0;
+    r.mantle.visible=r.cape.visible=r.staff.visible=r.owl.visible=stage>=1;
+    r.aura.visible=stage>=2;
+    r.crown.visible=r.book.visible=stage>=3;
+  }
+  function pose(action){mode=action;elapsed=0}
+  function tick(dt){
+    if(!current||!scene.visible)return;
+    elapsed+=dt;
+    if(mode!=='idle'&&elapsed>1.65)pose('idle');
+    animateRaidFigure(current,mode,elapsed);
+  }
+  function animateRaidFigure(r,mode,elapsed){
+    const {body,head,left,right,shield}=r;
+    const wave=Math.sin(elapsed*11),beat=Math.sin(Math.PI*Math.min(1,elapsed/1.65));
+    body.position.set(0,Math.sin(elapsed*2.8)*.035,0);
+    body.rotation.set(0,0,0);head.rotation.set(0,0,0);
+    left.rotation.set(0,0,-.20);right.rotation.set(0,0,.20);
+    shield.visible=mode==='shield';
+    if(mode==='cast'){left.rotation.x=-1.75*beat;right.rotation.x=-1.75*beat;head.rotation.x=-.19*beat}
+    if(mode==='attack'){right.rotation.x=-2.3*beat;body.position.z=beat*.60;body.rotation.x=.28*beat}
+    if(mode==='hurt'){body.rotation.z=wave*beat*.24;body.position.z=-.35*beat;head.rotation.x=.25*beat}
+    if(mode==='shield'){shield.rotation.y=wave*.10;left.rotation.z=-.95*beat;right.rotation.z=.95*beat}
+    if(mode==='change'){
+      const t=Math.min(1,elapsed/1.1),ease=t*t*(3-2*t);
+      body.rotation.y=Math.PI*2*ease;body.position.y=.13*Math.sin(t*Math.PI);
+    }
+    if(mode==='finish'){body.rotation.x=.54*beat;body.position.y=-.31*beat}
+    if(mode==='think'){left.rotation.x=-.95*beat;left.rotation.z=.44*beat;head.rotation.z=-.22*beat}
+    if(mode==='cheer'){right.rotation.z=2.55*beat;body.position.y=.20*Math.abs(wave)*beat}
+    if(mode==='clap'){left.rotation.z=-.20+(.58+.26*wave)*beat;right.rotation.z=.20-(.58+.26*wave)*beat;left.rotation.x=right.rotation.x=-1.2*beat}
+    if(mode==='wave'){right.rotation.z=.20+(1.95+wave*.35)*beat;head.rotation.y=.23*beat}
+    if(mode==='bow'){head.rotation.x=.22*beat;body.rotation.x=.90*beat}
+    if(r.cape){
+      // Keep a tall staff out of the hand animation's sweep during close gestures.
+      const handsFree=['clap','bow','cheer','think'].includes(mode);
+      const staffParent=handsFree?body:right;
+      if(r.staff.parent!==staffParent){
+        staffParent.add(r.staff);
+        r.staff.position.set(handsFree?1.06:.03,handsFree?1.38:.08,handsFree?-.13:.23);
+      }
+      r.cape.rotation.x=.045*Math.sin(elapsed*3.7)+(mode==='change'?.23*beat:0);
+      r.aura.rotation.z=elapsed*.35;r.book.position.y=.07*Math.sin(elapsed*3)+1.72;
+      r.owl.rotation.x=.08*Math.sin(elapsed*2.5);
+    }
+  }
+  const guide=mentor();
+  setMentorStage(guide,1);
+  guide.shield.visible=false;
+  guide.root.position.set(raidGuidePosition.x,0,raidGuidePosition.z);
+  guide.root.visible=true;
+  world.add(guide.root);
+  let fighter;
+  function battleFigure(){
+    if(!fighter){fighter=mentor();world.add(fighter.root)}
+    return fighter;
+  }
+  return {scene,select,pose,tick,guide:guide.root,battleFigure,setMentorStage,animateRaidFigure};
 }
 
+function arenaPlayerRig(avatar){
+  const originals=[],copies=[];
+  player.traverse(node=>originals.push(node));
+  avatar.traverse(node=>copies.push(node));
+  const cloneOf=new Map(originals.map((node,index)=>[node,copies[index]]));
+  const mounted=mountModels215[state.mount215];
+  return {
+    rider:cloneOf.get(rider215),
+    refs:Object.fromEntries(Object.entries(localRefs236).map(([key,node])=>[key,cloneOf.get(node)])),
+    legs:localLegs236.map(node=>cloneOf.get(node)),
+    mount:mounted?{g:cloneOf.get(mounted.g),feet:mounted.feet.map(node=>cloneOf.get(node)),tail:cloneOf.get(mounted.tail)}:null
+  };
+}
 function createRaidArena(){
   const world=new T.Scene();
-  world.background=new T.Color(0x97c9da);
+  world.background=new T.Color(0x9bd5e7);
+  world.fog=new T.Fog(0xb9e1e9,52,118);
   world.add(new T.HemisphereLight(0xfffbec,0x8c9a86,2.05));
   const sun=new T.DirectionalLight(0xffe3ac,1.75);
   sun.position.set(-9,14,7);
@@ -4154,9 +4524,25 @@ function createRaidArena(){
   const assets=new Set(),materials=new Map();
   const unitBox=new T.BoxGeometry(1,1,1);
   const unitCylinder=new T.CylinderGeometry(1,1,1,48);
-  const unitOrb=new T.SphereGeometry(1,12,8);
   const crystal=new T.OctahedronGeometry(1);
   const sample=new T.Object3D();
+  const solids=[],surfaces=[];
+  function solidBoxes(color,items){
+    for(const [x,y,z,w,h,d,angle=0] of items){
+      if(y-h/2>=2.04)continue;
+      solids.push({x,z,w:w/2,d:d/2,cos:Math.cos(angle),sin:Math.sin(angle)});
+    }
+    shapes(unitBox,color,items);
+  }
+  function solidDisk(color,items){
+    for(const [x,,z,r] of items)solids.push({x,z,r});
+    shapes(unitCylinder,color,items);
+  }
+  function deck(kind,color,items,parent=world){
+    const round=kind==='round',scale=round?1:.5;
+    for(const [cx,y,cz,w,h,d] of items)surfaces.push({cx,cz,kind,w:w*scale,d:d*scale,top:y+h/2});
+    shapes(round?unitCylinder:unitBox,color,items,parent);
+  }
   function material(color){
     if(!materials.has(color)){
       const entry=new T.MeshStandardMaterial({color,roughness:.84});
@@ -4173,11 +4559,30 @@ function createRaidArena(){
     });
     parent.add(batch);assets.add(batch);return batch;
   }
+  const rock=new T.CylinderGeometry(1,.39,1,14,2);
+  const peak=new T.ConeGeometry(1,1,6);
+  const puff=new T.IcosahedronGeometry(1,1);
+  shapes(rock,0x5f7778,[[0,-6.4,0,23.7,11.3,23.7,.17]]);
+  shapes(unitCylinder,0x547d68,[[0,-.74,0,23.4,1.18,23.4]]);
+  shapes(rock,0x8b9a87,[[0,-1.48,0,23.1,1.78,23.1,-.22]]);
+  shapes(unitCylinder,0x9aba82,[[0,-.30,0,22.7,.43,22.7]]);
+  const farPeaks=[],farSnow=[],clouds=[],rockSpurs=[];
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6,r=48+(i%3)*4.5,x=Math.cos(a)*r,z=Math.sin(a)*r,h=8+i%4*2.1;
+    farPeaks.push([x,-3.5,z,6+i%3,h,6+i%3,a]);
+    farSnow.push([x,-3.5+h*.35,z,(6+i%3)*.34,h*.35,(6+i%3)*.34,a]);
+    rockSpurs.push([Math.cos(a)*19.6,-4.9,Math.sin(a)*19.6,3.6,6+i%4,3.9,a,.21]);
+    for(let j=0;j<3;j++)clouds.push([x+(j-1)*6,-8+(j%2)*.9,z+(j%2)*2.2,7.4-j,1.7+j%2*.6,4.5+j*.6,a]);
+  }
+  shapes(peak,0x71a3af,farPeaks);
+  shapes(peak,0xdceae8,farSnow);
+  shapes(puff,0xe6f3ef,clouds);
+  shapes(rock,0x6f8882,rockSpurs);
   shapes(unitCylinder,0x9daea0,[[0,-1.08,0,21,1.4,21]]);
   shapes(unitCylinder,0xe7ddc4,[[0,-.22,0,18.8,.44,18.8]]);
-  shapes(unitCylinder,0xd1c5a9,[[0,.003,0,14.1,.014,14.1]]);
-  shapes(unitCylinder,0xd8e1ca,[[0,.021,0,8.6,.02,8.6]]);
-  shapes(unitCylinder,0xf0e4c6,[[0,.014,0,4.35,.035,4.35]]);
+  deck('round',0xd1c5a9,[[0,.003,0,14.1,.014,14.1]]);
+  deck('round',0xd8e1ca,[[0,.021,0,8.6,.02,8.6]]);
+  deck('round',0xf0e4c6,[[0,.014,0,4.35,.035,4.35]]);
   const boundaries=[],trim=[],tiles=[],runes=[];
   for(let i=0;i<40;i++){
     const a=i*Math.PI/20,x=Math.cos(a),z=Math.sin(a);
@@ -4188,6 +4593,20 @@ function createRaidArena(){
     tiles.push([x*15.8,.025,z*15.8,1.35,.045,2.30,-a]);
     if(i%2===0)runes.push([x*6.4,.052,z*6.4,.19,.06,.82,-a+Math.PI/4]);
   }
+  const grandstand=[],steps=[],turf=[];
+  for(let i=0;i<40;i++){
+    if(i%10===0||i%10===1||i%10===9)continue;
+    const a=i*Math.PI/20,x=Math.cos(a),z=Math.sin(a);
+    for(let row=0;row<3;row++){
+      const r=19.3+row*.91,h=1.03+row*.63;
+      grandstand.push([x*r,h/2,z*r,1.02,h,3.07,-a]);
+      steps.push([x*r,h+.037,z*r,1.11,.085,3.07,-a]);
+    }
+    if(i%3===0)turf.push([x*22.1,.20,z*22.1,.58,.38,.57,a]);
+  }
+  shapes(unitBox,0x9aab9e,grandstand);
+  shapes(unitBox,0xe0d0a8,steps);
+  shapes(puff,0x678e61,turf);
   shapes(unitBox,0x758d85,boundaries);
   shapes(unitBox,0xf1dfad,trim);
   shapes(unitBox,0xfff1d2,tiles);
@@ -4199,41 +4618,91 @@ function createRaidArena(){
     gems.push([x,3.36,z,.38,.61,.38]);
     if(i%2===0)flags.push([x,2.02,z-.44,.65,.92,.10]);
   });
-  shapes(unitBox,0xe2d4ad,posts);
-  shapes(unitBox,0xc6984e,caps);
+  solidBoxes(0xe2d4ad,posts);
+  solidBoxes(0xc6984e,caps);
   shapes(unitBox,0x234a37,flags);
   shapes(crystal,0x76d0e6,gems);
+  const standards=[],cloth=[],clasps=[];
+  const flagsAround=[-2.6,-1.5,-.5,.55,1.65,2.7];
+  for(const a of flagsAround){
+    const x=Math.cos(a)*17.5,z=Math.sin(a)*17.5;
+    standards.push([x,1.7,z,.095,3.4,.095,-a],[x,3.01,z,1.05,.105,.10,-a]);
+    cloth.push([x,2.44,z,.92,1.02,.055,-a]);
+    clasps.push([x+Math.sin(a)*.043,2.49,z+Math.cos(a)*.043,.20,.25,.035,-a],[x,3.46,z,.17,.18,.17,-a]);
+  }
+  solidBoxes(0xc99b52,standards);
+  shapes(unitBox,0x254e49,cloth);
+  shapes(crystal,0xedbd62,clasps);
   const center=new T.Group();
   center.position.set(0,0,0);world.add(center);
-  shapes(unitCylinder,0x52897d,[[0,.085,0,2.56,.13,2.56]],center);
-  shapes(unitCylinder,0xa9d6ce,[[0,.159,0,2.20,.045,2.20]],center);
+  deck('round',0x52897d,[[0,.085,0,2.56,.13,2.56]],center);
+  deck('round',0xa9d6ce,[[0,.159,0,2.20,.045,2.20]],center);
   const ring=new T.RingGeometry(3.28,3.42,48);
   assets.add(ring);
   const marker=new T.Mesh(ring,material(0x43897d));
   marker.rotation.x=-Math.PI/2;marker.position.y=.07;world.add(marker);
-  shapes(unitBox,0x936e40,[[0,.22,-13.1,4.8,.44,1.56]]);
+  const tileMarks=[],runeGold=[];
+  for(let i=0;i<24;i++){
+    const a=i*Math.PI/12;
+    tileMarks.push([Math.cos(a)*3.03,.075,Math.sin(a)*3.03,.14,.048,i%3===0?.57:.32,-a]);
+    if(i%3===0)runeGold.push([Math.cos(a)*2.31,.19,Math.sin(a)*2.31,.146,.035,.146,-a+Math.PI/4]);
+  }
+  shapes(unitBox,0xd1ac63,tileMarks);
+  shapes(crystal,0xffe3a1,runeGold);
+  const stageLight=new T.MeshBasicMaterial({color:0x74c7be,transparent:true,opacity:.9,depthWrite:false});
+  assets.add(stageLight);
+  const innerRune=new T.RingGeometry(1.61,1.66,48);
+  assets.add(innerRune);
+  const innerMagic=new T.Mesh(innerRune,stageLight);
+  innerMagic.rotation.x=-Math.PI/2;innerMagic.position.y=.203;world.add(innerMagic);
+  const glyph=shapes(unitBox,0xc1f0c9,[[0,.209,0,1.83,.027,.039],[0,.209,0,.039,.027,1.83],[0,.209,0,1.83,.027,.039,Math.PI/4],[0,.209,0,1.83,.027,.039,-Math.PI/4]]);
+  const seal=shapes(crystal,0xfff1c5,[[0,.27,0,.26,.12,.26]]);
+  const stageGlow={innerMagic,stageLight,glyph,seal,stage:-1};
+  solidBoxes(0x936e40,[[0,.22,-13.1,4.8,.44,1.56]]);
   shapes(unitBox,0xe8c674,[[-2.08,1.0,-13.1,.35,1.9,.35],[2.08,1.0,-13.1,.35,1.9,.35],[0,2.05,-13.1,4.55,.24,.40]]);
   shapes(crystal,0xffd671,[[0,2.7,-13.1,.55,.64,.55]]);
-  shapes(unitBox,0x476c5a,[[8.55,.10,-6.2,3.4,.20,3.0],[8.55,.15,-7.7,3.2,.30,.25]]);
-  shapes(unitBox,0xe1b86d,[[8.55,.60,-7.12,2.5,.50,.68]]);
-  const mentor=new T.Group();
-  mentor.position.set(raidGuidePosition.x,0,raidGuidePosition.z);
-  world.add(mentor);
-  shapes(unitOrb,0xf2bb86,[[0,1.83,0,.61,.60,.53],[0,1.78,.48,.13,.13,.11]],mentor);
-  shapes(unitOrb,0x4b2f20,[[-.30,2.19,.02,.34,.28,.51,-.23,.30],[.23,2.22,.02,.37,.28,.51,.38,-.40],[0,2.29,-.22,.42,.26,.39]],mentor);
-  shapes(unitOrb,0x302018,[[-.22,1.89,.49,.074,.10,.05],[.22,1.89,.49,.074,.10,.05]],mentor);
-  shapes(unitOrb,0x904e36,[[0,1.65,.48,.13,.055,.045]],mentor);
-  shapes(unitBox,0x2f342b,[[0,1,0,.76,.85,.53],[-.24,.36,0,.28,.53,.33],[.24,.36,0,.28,.53,.33]],mentor);
-  shapes(unitBox,0x234a37,[[0,1.0,-.29,.82,.99,.21,0,.04]],mentor);
-  shapes(unitBox,0xd6a745,[[0,1.34,.299,.68,.13,.06],[0,.62,.315,.73,.12,.08],[.58,1.03,.24,.11,1.49,.11]],mentor);
-  shapes(crystal,0x80c5de,[[.58,1.91,.24,.23,.34,.23]],mentor);
-  shapes(unitBox,0xb68b51,[[-1.48,1.05,16.35,.28,2.1,.42],[1.48,1.05,16.35,.28,2.1,.42],[0,2.19,16.35,3.23,.25,.38]]);
-  shapes(crystal,0x9bdfdc,[[0,2.54,16.35,.32,.39,.32]]);
+  deck('rect',0x476c5a,[[8.55,.10,-6.2,3.4,.20,3.0]]);
+  solidBoxes(0x476c5a,[[8.55,.15,-7.7,3.2,.30,.25]]);
+  solidBoxes(0xe1b86d,[[8.55,.60,-7.12,2.5,.50,.68]]);
+  solidBoxes(0xb68b51,[[-1.48,1.58,16.35,.28,3.16,.42],[1.48,1.58,16.35,.28,3.16,.42],[0,3.23,16.35,3.23,.25,.38]]);
+  shapes(crystal,0x9bdfdc,[[0,3.59,16.35,.32,.39,.32]]);
+  solidDisk(0xb3a579,[[9.9,.26,-8.6,1.23,.52,1.23]]);
+  deck('round',0xb3a579,[[-10.9,.12,5.7,1.25,.24,1.25],[-7,.045,11.5,2.63,.09,2.63]]);
+  shapes(unitCylinder,0xe8d8b0,[[9.9,.68,-8.6,.82,.32,.82]]);
+  deck('round',0xe8d8b0,[[-7,.082,11.5,2.12,.06,2.12]]);
+  shapes(crystal,0x88d9db,[[9.9,1.85,-8.6,.52,1.06,.52]]);
+  solidBoxes(0x785c3b,[[-11.9,.79,5.64,.13,1.56,.14],[-10,.79,5.64,.13,1.56,.14],[-10.95,1.58,5.60,2.30,1.14,.18]]);
+  function plaque(text,x,y,z,width){
+    const canvas=document.createElement('canvas');canvas.width=256;canvas.height=64;
+    const ctx=canvas.getContext('2d');
+    ctx.fillStyle='#25463d';ctx.fillRect(0,0,256,64);
+    ctx.strokeStyle='#e9c785';ctx.lineWidth=3;ctx.strokeRect(3,3,250,58);
+    ctx.fillStyle='#fff1c4';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.font='700 34px sans-serif';ctx.fillText(text,128,34);
+    const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;
+    const material=new T.SpriteMaterial({map:texture,depthWrite:false});
+    assets.add(texture);assets.add(material);
+    const label=new T.Sprite(material);label.position.set(x,y,z);label.scale.set(width,width/4,1);world.add(label);
+  }
+  plaque('挑戰公告板',-10.95,2.23,5.61,2.56);
+  plaque('榮譽紀念碑',9.9,3.1,-8.6,2.44);
+  plaque('冒險者集合區',-7,1.43,11.5,2.75);
+  const proxy=new T.Group();
+  proxy.position.set(raidGuidePosition.x,0,raidGuidePosition.z);
+  proxy.visible=false;world.add(proxy);
+  const proxyOrb=new T.SphereGeometry(1,10,7);
+  shapes(proxyOrb,0x252b2a,[[0,1.16,0,.5,.54,.34],[-.24,.37,0,.20,.32,.24],[.24,.37,0,.20,.32,.24],[-.6,1.01,0,.14,.36,.14],[.6,1.01,0,.14,.36,.14]],proxy);
+  shapes(proxyOrb,0x54735a,[[0,1.04,-.34,.55,.55,.10],[0,1.5,0,.55,.14,.35]],proxy);
+  shapes(proxyOrb,0xefb77f,[[0,1.98,0,.51,.56,.47]],proxy);
+  shapes(proxyOrb,0x634128,[[0,2.26,-.033,.53,.31,.46],[-.22,2.26,.28,.28,.22,.25]],proxy);
+  shapes(proxyOrb,0xe4b363,[[0,1.46,.341,.105,.126,.057]],proxy);
+  shapes(unitBox,0xc79b53,[[.67,1.1,.22,.055,1.76,.055]],proxy);
+  shapes(crystal,0x87d8df,[[.67,2.1,.22,.14,.23,.14]],proxy);
   const avatar=player.clone(true);
   avatar.position.set(0,0,11.6);
   avatar.rotation.set(0,Math.PI,0);
   world.add(avatar);
-  return {world,avatar,camera:new T.PerspectiveCamera(53,cam.aspect,.1,100),assets,mentor};
+  return {world,avatar,camera:new T.PerspectiveCamera(53,cam.aspect,.1,100),assets,stageGlow,proxy,solids,surfaces,avatarRig:arenaPlayerRig(avatar),walkSpeed:0,bodyRadius:state.mount215>=0?bodyRadius241.mount:.52,exhibit:makeRaidExhibit(world,assets)};
 }
 
 function raidClearInput(){
@@ -4248,6 +4717,7 @@ function openRaidArena(){
   raidRun={...createRaidArena(),keys:new Set(),steering:new Map(),orbit:new Map(),yaw:0,tilt:.45,distance:14};
   $('raidHud').hidden=false;
   $('raidNotice').hidden=true;
+  setRaidView('explore');
   document.body.classList.add('raidArena');
   $('raidExit').focus({preventScroll:true});
 }
@@ -4255,6 +4725,7 @@ function openRaidArena(){
 function closeRaidArena(){
   if(!raidRun)return;
   closeRaidQuiz();
+  closeRaidExhibit();
   raidClearInput();
   raidRun.assets.forEach(asset=>asset.dispose());
   raidRun=null;keys={};
@@ -4263,28 +4734,89 @@ function closeRaidArena(){
   renderer.domElement.focus({preventScroll:true});
 }
 
+const raidViews={
+  explore:{distance:15.8,tilt:.51,yaw:0},
+  duel:{distance:11.8,tilt:.38,yaw:.32},
+  wide:{distance:47,tilt:.47,yaw:.26}
+};
+function setRaidView(mode){
+  const preset=raidViews[mode];
+  if(!raidRun||!preset)return;
+  raidRun.viewMode=mode;
+  Object.assign(raidRun,preset);
+  for(const button of $('raidViews').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.raidView===mode));
+}
+$('raidViews').onclick=e=>{
+  const button=e.target.closest('[data-raid-view]');
+  if(button)setRaidView(button.dataset.raidView);
+};
 function raidZoom(delta){
-  if(raidRun)raidRun.distance=T.MathUtils.clamp(raidRun.distance+delta,6,26);
+  if(raidRun)raidRun.distance=T.MathUtils.clamp(raidRun.distance+delta,6,raidRun.viewMode==='wide'?56:32);
+}
+function renderRaidWide(run){
+  const {camera,yaw,tilt}=run;
+  const distance=run.distance*Math.max(1,1.06/cam.aspect),rad=Math.cos(tilt)*distance;
+  camera.position.set(Math.sin(yaw)*rad,Math.sin(tilt)*distance-1,Math.cos(yaw)*rad);
+  camera.lookAt(0,-3.45,0);
+  if(camera.aspect!==cam.aspect){camera.aspect=cam.aspect;camera.updateProjectionMatrix()}
+  renderer.render(run.world,camera);
+}
+const raidLightColors=[0x79cdc1,0x8fdea2,0x7eb3f7,0xffce71];
+function styleRaidAltar(run,stage,age){
+  const glow=run.stageGlow;
+  if(glow.stage!==stage){
+    glow.stage=stage;
+    glow.stageLight.color.setHex(raidLightColors[stage]);
+  }
+  const pulse=age<1.05?Math.sin(Math.PI*age/1.05):0;
+  glow.innerMagic.scale.setScalar(1+pulse*.23);
+  glow.stageLight.opacity=.78+pulse*.20;
+  glow.glyph.rotation.y=pulse*.44;
+  glow.seal.rotation.y=pulse*.84;
 }
 
 function renderRaidArena(dt){
   updateRaidQuiz();
   const run=raidRun;
+  const exploring=!run.duel&&!run.exhibit.scene.visible;
+  run.proxy.visible=exploring&&run.viewMode==='wide';
+  run.exhibit.guide.visible=exploring&&!run.proxy.visible;
   if(run.duel){renderRaidDuel(run);return}
+  if(run.exhibit.scene.visible){
+    run.exhibit.tick(dt);
+    if(run.viewMode==='wide'){renderRaidWide(run);return}
+    const {camera,yaw,tilt,distance}=run;
+    const radius=Math.cos(tilt)*distance;
+    camera.position.set(Math.sin(yaw)*radius,1.16+Math.sin(tilt)*distance,Math.cos(yaw)*radius);
+    camera.lookAt(0,1.16,0);
+    if(camera.aspect!==cam.aspect){camera.aspect=cam.aspect;camera.updateProjectionMatrix()}
+    renderer.render(run.world,camera);
+    return;
+  }
   const directions=new Set([...run.keys,...run.steering.values()]);
   const x=Number(directions.has('right'))-Number(directions.has('left'));
   const z=Number(directions.has('down'))-Number(directions.has('up'));
   const heading=run.yaw,sin=Math.sin(heading),cos=Math.cos(heading);
+  let speedFraction=0;
   if(x||z){
     const speed=6/Math.hypot(x,z)*dt;
     const dx=(x*cos+z*sin)*speed,dz=(z*cos-x*sin)*speed;
     const pos=run.avatar.position;
-    if(raidCanStand(pos.x+dx,pos.z))pos.x+=dx;
-    if(raidCanStand(pos.x,pos.z+dz))pos.z+=dz;
-    run.avatar.rotation.y=Math.atan2(dx,dz);
+    const priorX=pos.x,priorZ=pos.z;
+    moveRaidAvatar(pos,dx,dz,run);
+    const travelX=pos.x-priorX,travelZ=pos.z-priorZ,moved=Math.hypot(travelX,travelZ);
+    speedFraction=dt>0?Math.min(1,moved/(6*dt)):0;
+    if(moved>.0001){
+      const turn=Math.atan2(travelX,travelZ)-run.avatar.rotation.y;
+      run.avatar.rotation.y+=Math.atan2(Math.sin(turn),Math.cos(turn))*(1-Math.exp(-dt*16));
+    }
   }
   const {x:px,z:pz}=run.avatar.position;
-  run.avatar.position.y=Math.hypot(px,pz)<2.56?.18:.025;
+  run.avatar.position.y=raidGroundAt(px,pz,run.surfaces);
+  run.walkSpeed+=(speedFraction-run.walkSpeed)*(1-Math.exp(-dt*13));
+  const {rider,refs,legs,mount}=run.avatarRig;
+  characterMotion236(rider,refs,legs,mount,performance.now()/1000,run.walkSpeed,0,0,0,0,0,null,false);
+  if(run.viewMode==='wide'){renderRaidWide(run);return}
   const planar=Math.cos(run.tilt)*run.distance;
   run.camera.position.set(px+sin*planar,1.05+Math.sin(run.tilt)*run.distance,pz+cos*planar);
   run.camera.lookAt(px,1.05,pz);
@@ -4292,20 +4824,68 @@ function renderRaidArena(dt){
   renderer.render(run.world,run.camera);
 }
 
+function raidSelectOptions(select,entries){
+  select.replaceChildren(...entries.map(([value,label])=>new Option(label,value)));
+}
+function switchRaidExhibit(){
+  if(!raidRun?.exhibit.scene.visible)return;
+  const index=Number($('raidBossPick').value);
+  $('raidStageLabel').style.display=index===0?'':'none';
+  const poses=Object.entries(raidPoseNames);
+  raidSelectOptions($('raidPosePick'),index===0?poses:poses.slice(0,7));
+  raidRun.exhibit.select(index,Number($('raidStagePick').value));
+}
+function openRaidExhibit(){
+  if(!raidRun||raidRun.exhibit.scene.visible)return;
+  raidClearInput();
+  $('raidNotice').hidden=true;
+  raidRun.exploreView={yaw:raidRun.yaw,tilt:raidRun.tilt,distance:raidRun.distance,viewMode:raidRun.viewMode};
+  Object.assign(raidRun,{yaw:.24,tilt:.25,distance:7.4});
+  raidRun.avatar.visible=false;
+  raidRun.exhibit.guide.visible=false;
+  raidRun.exhibit.scene.visible=true;
+  $('raidExhibitPanel').hidden=false;
+  document.body.classList.add('raidExhibit');
+  switchRaidExhibit();
+  $('raidBossPick').focus({preventScroll:true});
+}
+function closeRaidExhibit(){
+  if(!raidRun?.exhibit.scene.visible)return;
+  raidClearInput();
+  raidRun.exhibit.scene.visible=false;
+  raidRun.avatar.visible=true;
+  raidRun.exhibit.guide.visible=true;
+  setRaidView(raidRun.exploreView.viewMode);
+  Object.assign(raidRun,raidRun.exploreView);
+  $('raidExhibitPanel').hidden=true;
+  document.body.classList.remove('raidExhibit');
+  $('raidExhibitOpen').focus({preventScroll:true});
+}
+raidSelectOptions($('raidBossPick'),raidBossNames.map((name,index)=>[index,name]));
+raidSelectOptions($('raidStagePick'),raidMentorStages.map((name,index)=>[index,name]));
+$('raidBossPick').onchange=switchRaidExhibit;
+$('raidStagePick').onchange=()=>{
+  switchRaidExhibit();
+  raidRun?.exhibit.pose('change');
+};
+$('raidPosePlay').onclick=()=>raidRun?.exhibit.pose($('raidPosePick').value);
+$('raidExhibitOpen').onclick=openRaidExhibit;
+$('raidExhibitClose').onclick=closeRaidExhibit;
+
 $('raidEntrance').hidden=!raidArenaEnabled;
 $('raidEntrance').onclick=openRaidArena;
 $('raidExit').onclick=closeRaidArena;
 $('raidZoomIn').onclick=()=>raidZoom(-2);
 $('raidZoomOut').onclick=()=>raidZoom(2);
-$('raidGuide').onclick=()=>{$('raidNotice').hidden=false;$('raidGuideClose').focus({preventScroll:true})};
+$('raidGuide').onclick=()=>{closeRaidExhibit();$('raidNotice').hidden=false;$('raidGuideClose').focus({preventScroll:true})};
 $('raidGuideClose').onclick=()=>{$('raidNotice').hidden=true;$('raidGuide').focus({preventScroll:true})};
 for(const type of ['keydown','keyup'])addEventListener(type,e=>{
   if(!raidRun)return;
   if(!raidQuiz.hidden){e.stopImmediatePropagation();if(e.key==='Escape'&&type==='keydown')closeRaidQuiz();return}
   const direction=raidDirections[e.key.toLowerCase()];
   e.stopImmediatePropagation();
-  if(e.key==='Escape'&&type==='keydown'){closeRaidArena();return}
-  if(!direction)return;
+  if(e.key==='Escape'&&type==='keydown'){if(raidRun.exhibit.scene.visible)closeRaidExhibit();else closeRaidArena();return}
+  if(!direction||raidRun.exhibit.scene.visible)return;
   e.preventDefault();
   if(type==='keydown')raidRun.keys.add(direction);
   else raidRun.keys.delete(direction);
@@ -4355,6 +4935,33 @@ addEventListener('orientationchange',raidClearInput);
 document.addEventListener('visibilitychange',raidClearInput);
 const raidDuelRules={3:1200,5:1800};
 const raidDuelDamage=100;
+function raidStageAt(hp,maxHp){
+  return hp*4<=maxHp?3:hp*2<=maxHp?2:hp*4<=maxHp*3?1:0;
+}
+function updateRaidStage(run,duel,now){
+  const stage=raidStageAt(run.hp,run.maxHp);
+  if(stage!==duel.stage){
+    duel.stage=stage;duel.transformedAt=now;
+    raidRun.exhibit.setMentorStage(duel.figure,stage);
+  }
+  $('raidBossForm').textContent=raidMentorStages[stage];
+}
+// Only one reaction owns the teacher rig. The newest light reaction
+// can replace another light reaction, but never cancels a transformation or win.
+const raidReactionLengths={cast:1.1,hurt:.64,change:1.1,win:4.95};
+function startRaidReaction(duel,type,now){
+  const prior=duel.reaction;
+  const protectedPose=prior&&(prior.type==='change'||prior.type==='win')&&now<prior.until;
+  if(protectedPose&&type!=='win')return;
+  duel.reaction={type,at:now,until:now+raidReactionLengths[type]*1000};
+}
+function raidReactionPose(reaction,now){
+  if(!reaction||now>=reaction.until)return ['idle',now/1000];
+  const elapsed=(now-reaction.at)/1000;
+  if(reaction.type!=='win')return [reaction.type,reaction.type==='change'?elapsed:elapsed*1650/raidReactionLengths[reaction.type]];
+  const index=Math.min(2,Math.floor(elapsed/1.65));
+  return [['clap','cheer','bow'][index],elapsed-index*1.65];
+}
 function raidDuelSeconds(run){return Math.max(0,Math.ceil((run.deadline-performance.now())/1000))}
 function formatRaidDuelTime(seconds){return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}
 
@@ -4368,8 +4975,8 @@ function paintRaidBossHud(){
 
 function startRaidDuel(){
   const run=raidRun;
-  const source=run.mentor;
-  const foe=source.clone(true),hero=run.avatar.clone(true);
+  const source=run.exhibit.guide;
+  const figure=run.exhibit.battleFigure(),foe=figure.root,hero=run.avatar.clone(true);
   const geometry=new T.SphereGeometry(.17,10,7);
   const material=new T.MeshBasicMaterial({color:0xffd76b});
   const bolt=new T.Mesh(geometry,material);
@@ -4378,8 +4985,10 @@ function startRaidDuel(){
   hero.visible=true;hero.position.set(0,.025,4.2);hero.rotation.set(0,Math.PI,0);
   bolt.visible=false;
   run.world.add(foe,hero,bolt);
-  run.duel={source,foe,hero,bolt,hitAt:-Infinity,marker:new T.Vector3(),view:{yaw:run.yaw,tilt:run.tilt,distance:run.distance}};
-  Object.assign(run,{yaw:.32,tilt:.38,distance:11.8});
+  run.duel={source,figure,foe,hero,bolt,stage:0,transformedAt:-Infinity,reaction:null,hitAt:-Infinity,marker:new T.Vector3(),view:{yaw:run.yaw,tilt:run.tilt,distance:run.distance,viewMode:run.viewMode}};
+  run.exhibit.setMentorStage(figure,0);
+  $('raidBossForm').textContent=raidMentorStages[0];
+  setRaidView('duel');
   $('raidArenaMode').textContent='個人魔王戰';
 }
 
@@ -4387,10 +4996,12 @@ function closeRaidDuel(){
   const run=raidRun,duel=run?.duel;
   if(!duel)return;
   run.world.remove(duel.foe,duel.hero,duel.bolt);
-  for(const clone of [duel.foe,duel.hero])clone.traverse(node=>{if(node.isInstancedMesh)node.dispose()});
+  duel.hero.traverse(node=>{if(node.isInstancedMesh)node.dispose()});
   duel.bolt.geometry.dispose();duel.bolt.material.dispose();
   duel.source.visible=true;run.avatar.visible=true;
+  setRaidView(duel.view.viewMode);
   Object.assign(run,duel.view);
+  styleRaidAltar(run,0,Infinity);
   run.duel=null;
   $('raidArenaMode').textContent='自由探索';
   $('raidStrike').hidden=true;
@@ -4404,17 +5015,18 @@ function renderRaidDuel(run){
   camera.position.set(Math.sin(yaw)*orbit,1.05+Math.sin(tilt)*distance,1.35+Math.cos(yaw)*orbit);
   camera.lookAt(0,innerHeight>innerWidth?-.05:.95,1.35);
   if(camera.aspect!==cam.aspect){camera.aspect=cam.aspect;camera.updateProjectionMatrix()}
-  const impact=hit>=230?Math.max(0,1-(hit-230)/380):0;
-  foe.rotation.x=(raidQuizRun.hp===0?.25:0)-impact*.22;
-  foe.position.z=-impact*.34;
-  foe.scale.setScalar(1.65+impact*.075);
+  const transformed=(now-duel.transformedAt)/1000;
+  const [pose,age]=raidReactionPose(duel.reaction,now);
+  run.exhibit.animateRaidFigure(duel.figure,pose,age);
+  foe.scale.setScalar(1.65);
   hero.rotation.x=hit<230?-.16*Math.sin(hit/230*Math.PI):0;
   bolt.visible=hit<260;
   if(bolt.visible){
     const t=hit/260;
     bolt.position.set(0,1.36+.75*t,4.02-3.9*t);
   }
-  renderer.render(run.world,camera);
+  styleRaidAltar(run,duel.stage,transformed);
+  if(run.viewMode==='wide')renderRaidWide(run);else renderer.render(run.world,camera);
   const hitLabel=$('raidStrike');
   const visible=hit>=180&&hit<=890;
   hitLabel.hidden=!visible;
@@ -4526,6 +5138,9 @@ function answerRaidQuiz(value,button){
       const damage=Math.min(raidDuelDamage,run.hp);
       run.hp-=damage;run.damage+=damage;run.lastHit=damage;
       raidRun.duel.hitAt=performance.now();
+      const duel=raidRun.duel,priorStage=duel.stage;
+      updateRaidStage(run,duel,duel.hitAt);
+      startRaidReaction(duel,run.hp===0?'win':priorStage!==duel.stage?'change':'hurt',duel.hitAt);
       paintRaidBossHud();
       if(run.hp===0){
         raidQuizTitle.textContent='已擊敗齊先生！追加挑戰';
@@ -4533,6 +5148,7 @@ function answerRaidQuiz(value,button){
       }
     }
   }
+  if(value!==answer&&run.hp>0)startRaidReaction(raidRun.duel,'cast',performance.now());
   raidQuizFeedback.textContent='上一題：'+(value===answer?'答對了！':'看一下這題的解法。')+explanation;
   nextRaidQuizQuestion();
   updateRaidQuiz();
