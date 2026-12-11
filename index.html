@@ -238,18 +238,38 @@ body.raidArena :is(#hud,#top,#mapbox,#hint,#action,#skillBtn,#jumpBtn,#potion229
 .raidNotice{position:absolute;bottom:calc(124px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 46px));max-height:43vh;overflow:auto;box-sizing:border-box;font-size:15px}
 .raidNotice p{margin:5px 0 8px}
 #raidHud button.raidPressed{filter:brightness(.82)}
-</style><div id="heal229" aria-hidden="true"></div><div id="hurt227" aria-hidden="true"></div><div id="hud"><div id="hudHead225"><h1>齊思傳說：智慧之境</h1><button id="hudToggle225" type="button" aria-label="展開角色詳細資訊" aria-expanded="false">＋</button></div><small>V2.2.41.2 歡樂交流進階版・雲端冒險</small><div id="stats"></div><div id="health" aria-label="生命值"><span></span></div><progress id="xp" value="0" max="100"></progress><div id="jobline"></div><div id="safeStatus"></div><div id="regionLine"></div><div id="version">V2.2.41.2</div><div id="cloudStatus21"></div><div id="hudDetail225" hidden><div id="gear"></div><div id="questTrack"></div><div id="petHud226"></div></div></div><button id="menuToggle" aria-expanded="false">☰ 選單</button><div id="top" role="dialog" aria-label="冒險者選單" aria-modal="true"><header id="menuHead224"><button id="menuBack224" type="button" hidden>‹ 返回</button><strong id="menuTitle224">冒險者選單</strong><button id="menuClose224" type="button" aria-label="關閉選單">✕</button></header><div id="menuScroll224"><div id="menuGrid224"><button type="button" class="cat224" data-group="explore"><span aria-hidden="true">🧭</span><span><b>冒險探索</b><small>地圖・任務・圖鑑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="role"><span aria-hidden="true">⚔</span><span><b>角色養成</b><small>裝備・轉職・技能樹・坐騎・時裝</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="shop"><span aria-hidden="true">⚒</span><span><b>商店與工坊</b><small>裝備・寵物・鍛造・附魔・兌換</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="study"><span aria-hidden="true">📖</span><span><b>智慧學習</b><small>單元・星星・錯題・安心練習</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="honor"><span aria-hidden="true">🏆</span><span><b>英雄榮耀</b><small>英雄榜・稱號・里程碑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="settings"><span aria-hidden="true">⚙</span><span><b>系統設定</b><small>存檔・畫質・鏡頭</small></span><span aria-hidden="true">›</span></button></div><section class="group224" id="group-explore" hidden><button id="worldBtn">智慧群島地圖</button><button id="raidEntrance" type="button" hidden>智慧王者競技場</button><button id="questBtn">任務日誌</button><button id="atlas228">怪物探索圖鑑</button><button id="goals228">冒險里程碑</button></section><section class="group224" id="group-role" hidden><button id="avatarBtn">角色創建</button><button id="bag">背包</button><button id="jobBtn">轉職公會</button></section><section class="group224" id="group-shop" hidden><button id="shop">裝備商店</button><button id="forge21">鐵匠強化／補給</button><button id="pets221">寵物夥伴</button><button id="craft221">森林工匠・鍛造</button><button id="relic211">群島戰利品・裝備兌換</button></section><section class="group224" id="group-study" hidden><label for="unit">練習數學單元</label><select id="unit"><option value="all">混合數學</option><option value="circle">圓面積與圓周</option><option value="speed">速率</option><option value="factor">因數倍數</option><option value="fraction">分數運算</option><option value="ratio">比例</option></select><button id="learnBtn">學習星星／錯題</button></section><section class="group224" id="group-honor" hidden><button id="heroes211">英雄榜</button><button id="titles221">成就／稱號</button></section><section class="group224" id="group-settings" hidden><button id="cloud21">帳號／雲端存檔</button><button id="help">操作說明</button><button id="quality">畫質：標準畫質</button><button id="artMetrics235" type="button" aria-pressed="false">效能資訊：關</button><button id="zoomIn">鏡頭拉近 ＋</button><button id="zoomOut">鏡頭拉遠 −</button><button id="cameraReset">重設視角</button></section><section id="shop226" hidden></section></div><footer id="menuFoot224">遊戲已暫停・可上下滑動</footer></div><div id="mapbox"><div>探索地圖 <button id="mapToggle" aria-label="切換地圖">−</button></div><canvas id="minimap" width="180" height="180"></canvas><small>● 玩家　◆ 寶箱　▲ 洞穴</small></div><button id="caveBtn" hidden>進入洞穴 G</button><button id="npcBtn" hidden>對話</button><div id="toast"></div><div id="hint">WASD／方向鍵移動・Shift 奔跑・空白鍵跳躍<br>靠近怪物按 E 攻擊・靠近寶箱按 F 開啟</div><button id="skillBtn">職業技能</button><button id="potion229" type="button" aria-label="使用生命藥水">藥水 ×0</button><button id="action">⚔<br>答題攻擊</button><button id="jumpBtn" style="position:absolute;z-index:2;right:104px;bottom:24px;padding:9px">跳躍</button><button id="collect" disabled>探索寶箱 F</button><div id="pad"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div id="joystick" aria-label="虛擬搖桿"><div id="stick"></div></div><section id="raidHud" aria-label="智慧王者競技場操作" hidden>
+#raidQuiz[hidden]{display:none}
+#raidQuiz{position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(15px + env(safe-area-inset-bottom));width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 86px);overflow:auto;box-sizing:border-box;background:#faf5e8;color:#214534;border:2px solid #d9b774;border-radius:16px;padding:15px;box-shadow:0 10px 28px #102d2266;pointer-events:auto;overscroll-behavior:contain;touch-action:pan-y}
+#raidQuiz :is(h2,p){margin:0 0 10px}
+#raidQuiz h2{font-size:1.25rem}
+#raidQuizActions,#raidQuizOptions{display:flex;flex-wrap:wrap;gap:8px}
+#raidQuizOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0}
+#raidQuizOptions button{min-width:0}
+#raidQuizClock{color:#274636;font-weight:750;font-variant-numeric:tabular-nums}
+#raidQuizFeedback:not(:empty){background:#e8eadb;border-radius:8px;padding:7px}
+body.raidQuizzing :is(#raidMove,.raidTools){visibility:hidden}
+@media (orientation:portrait){#raidQuiz{right:50%;transform:translateX(50%);width:min(540px,calc(100vw - 24px))}}
+</style><div id="heal229" aria-hidden="true"></div><div id="hurt227" aria-hidden="true"></div><div id="hud"><div id="hudHead225"><h1>齊思傳說：智慧之境</h1><button id="hudToggle225" type="button" aria-label="展開角色詳細資訊" aria-expanded="false">＋</button></div><small>V2.2.41.3 歡樂交流進階版・雲端冒險</small><div id="stats"></div><div id="health" aria-label="生命值"><span></span></div><progress id="xp" value="0" max="100"></progress><div id="jobline"></div><div id="safeStatus"></div><div id="regionLine"></div><div id="version">V2.2.41.3</div><div id="cloudStatus21"></div><div id="hudDetail225" hidden><div id="gear"></div><div id="questTrack"></div><div id="petHud226"></div></div></div><button id="menuToggle" aria-expanded="false">☰ 選單</button><div id="top" role="dialog" aria-label="冒險者選單" aria-modal="true"><header id="menuHead224"><button id="menuBack224" type="button" hidden>‹ 返回</button><strong id="menuTitle224">冒險者選單</strong><button id="menuClose224" type="button" aria-label="關閉選單">✕</button></header><div id="menuScroll224"><div id="menuGrid224"><button type="button" class="cat224" data-group="explore"><span aria-hidden="true">🧭</span><span><b>冒險探索</b><small>地圖・任務・圖鑑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="role"><span aria-hidden="true">⚔</span><span><b>角色養成</b><small>裝備・轉職・技能樹・坐騎・時裝</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="shop"><span aria-hidden="true">⚒</span><span><b>商店與工坊</b><small>裝備・寵物・鍛造・附魔・兌換</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="study"><span aria-hidden="true">📖</span><span><b>智慧學習</b><small>單元・星星・錯題・安心練習</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="honor"><span aria-hidden="true">🏆</span><span><b>英雄榮耀</b><small>英雄榜・稱號・里程碑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="settings"><span aria-hidden="true">⚙</span><span><b>系統設定</b><small>存檔・畫質・鏡頭</small></span><span aria-hidden="true">›</span></button></div><section class="group224" id="group-explore" hidden><button id="worldBtn">智慧群島地圖</button><button id="raidEntrance" type="button" hidden>智慧王者競技場</button><button id="questBtn">任務日誌</button><button id="atlas228">怪物探索圖鑑</button><button id="goals228">冒險里程碑</button></section><section class="group224" id="group-role" hidden><button id="avatarBtn">角色創建</button><button id="bag">背包</button><button id="jobBtn">轉職公會</button></section><section class="group224" id="group-shop" hidden><button id="shop">裝備商店</button><button id="forge21">鐵匠強化／補給</button><button id="pets221">寵物夥伴</button><button id="craft221">森林工匠・鍛造</button><button id="relic211">群島戰利品・裝備兌換</button></section><section class="group224" id="group-study" hidden><label for="unit">練習數學單元</label><select id="unit"><option value="all">混合數學</option><option value="circle">圓面積與圓周</option><option value="speed">速率</option><option value="factor">因數倍數</option><option value="fraction">分數運算</option><option value="ratio">比例</option></select><button id="learnBtn">學習星星／錯題</button></section><section class="group224" id="group-honor" hidden><button id="heroes211">英雄榜</button><button id="titles221">成就／稱號</button></section><section class="group224" id="group-settings" hidden><button id="cloud21">帳號／雲端存檔</button><button id="help">操作說明</button><button id="quality">畫質：標準畫質</button><button id="artMetrics235" type="button" aria-pressed="false">效能資訊：關</button><button id="zoomIn">鏡頭拉近 ＋</button><button id="zoomOut">鏡頭拉遠 −</button><button id="cameraReset">重設視角</button></section><section id="shop226" hidden></section></div><footer id="menuFoot224">遊戲已暫停・可上下滑動</footer></div><div id="mapbox"><div>探索地圖 <button id="mapToggle" aria-label="切換地圖">−</button></div><canvas id="minimap" width="180" height="180"></canvas><small>● 玩家　◆ 寶箱　▲ 洞穴</small></div><button id="caveBtn" hidden>進入洞穴 G</button><button id="npcBtn" hidden>對話</button><div id="toast"></div><div id="hint">WASD／方向鍵移動・Shift 奔跑・空白鍵跳躍<br>靠近怪物按 E 攻擊・靠近寶箱按 F 開啟</div><button id="skillBtn">職業技能</button><button id="potion229" type="button" aria-label="使用生命藥水">藥水 ×0</button><button id="action">⚔<br>答題攻擊</button><button id="jumpBtn" style="position:absolute;z-index:2;right:104px;bottom:24px;padding:9px">跳躍</button><button id="collect" disabled>探索寶箱 F</button><div id="pad"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div id="joystick" aria-label="虛擬搖桿"><div id="stick"></div></div><section id="raidHud" aria-label="智慧王者競技場操作" hidden>
   <div class="raidHeader"><div class="raidTitle"><strong>智慧王者競技場</strong><small>自由探索</small></div><button id="raidExit" type="button">返回原地圖</button></div>
   <section id="raidNotice" class="raidNotice" aria-labelledby="raidGuideTitle" hidden>
     <strong id="raidGuideTitle">齊先生・智慧大導師</strong>
-    <p>歡迎來到競技場！你可以先熟悉路線，繞到中央召喚台，或走上外圈石板參觀。限時答題與王者賽尚未開放。</p>
+    <p>歡迎來到競技場！你可以先熟悉路線，繞到中央召喚台，或走上外圈石板參觀。個人限時答題已開放，王者賽尚未開放。</p>
     <button id="raidGuideClose" type="button">繼續探索</button>
   </section>
+<section id="raidQuiz" aria-labelledby="raidQuizTitle" hidden>
+  <h2 id="raidQuizTitle" tabindex="-1">個人限時答題</h2>
+  <p id="raidQuizIntro">齊先生：你們提議的限時答題，老師有記得！先來試試 3 分鐘或 5 分鐘。</p>
+  <p id="raidQuizClock" role="timer" aria-live="off" hidden></p>
+  <p id="raidQuizPrompt" tabindex="-1" hidden></p>
+  <div id="raidQuizOptions"></div>
+  <p id="raidQuizFeedback" role="status" aria-live="polite"></p>
+  <div id="raidQuizActions"></div>
+</section>
   <div class="raidBottom">
     <div id="raidMove" aria-label="移動方向">
       <button type="button" data-raid-direction="up" aria-label="向前">↑</button><button type="button" data-raid-direction="left" aria-label="向左">←</button><button type="button" data-raid-direction="down" aria-label="向後">↓</button><button type="button" data-raid-direction="right" aria-label="向右">→</button>
     </div>
-    <div class="raidTools"><button type="button" id="raidGuide">齊先生導覽</button><button type="button" id="raidZoomIn" aria-label="拉近鏡頭">＋</button><button type="button" id="raidZoomOut" aria-label="拉遠鏡頭">−</button></div>
+    <div class="raidTools"><button type="button" id="raidQuizOpen">限時答題</button><button type="button" id="raidGuide">齊先生導覽</button><button type="button" id="raidZoomIn" aria-label="拉近鏡頭">＋</button><button type="button" id="raidZoomOut" aria-label="拉遠鏡頭">−</button></div>
   </div>
 </section>
 <div id="modal"><div id="panel"></div></div><div id="error"><strong id="loadTitle">尚未啟動 3D 遊戲</strong><p id="loadDetail">若此文字一直不變，代表啟動程式尚未執行。請將檔案部署至 HTTPS 網站，再用 Safari 或 Chrome 開啟正式網址。</p><button onclick="location.reload()">重新載入</button></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
@@ -271,7 +291,7 @@ setTimeout(()=>{if(!window.gameReady)gameFail('啟動逾時：請確認網路、
 const cloud={api:'',id:'',code:'',rev:0,remote:null,importGuest:false,active:false,dirty:false,busy:false,conflict:false};
 async function rpc(op,extra={}){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),25000);try{const r=await fetch(cloud.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({op,id:cloud.id,code:cloud.code,...extra}),signal:controller.signal,credentials:'omit'});const j=await r.json();if(!j.ok){const e=new Error(j.message||'雲端操作失敗');e.kind=j.kind;throw e}return j}finally{clearTimeout(timer)}}
 const CLASS211='606', SEATS211=60, API211=''; // 教師可填入部署網址、班級及最大座號
-await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.2 ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.daily246=j.daily246;cloud.revival247=j.revival247;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}}});
+await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.3 ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.daily246=j.daily246;cloud.revival247=j.revival247;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}}});
 
 const test=document.createElement('canvas');const gl=test.getContext('webgl2')||test.getContext('webgl');if(!gl)throw new Error('此環境無法使用 WebGL');gl.getExtension('WEBGL_lose_context')?.loseContext();
 let T;
@@ -4221,6 +4241,7 @@ function openRaidArena(){
 
 function closeRaidArena(){
   if(!raidRun)return;
+  closeRaidQuiz();
   raidClearInput();
   raidRun.assets.forEach(asset=>asset.dispose());
   raidRun=null;keys={};
@@ -4234,6 +4255,7 @@ function raidZoom(delta){
 }
 
 function renderRaidArena(dt){
+  updateRaidQuiz();
   const run=raidRun;
   const directions=new Set([...run.keys,...run.steering.values()]);
   const x=Number(directions.has('right'))-Number(directions.has('left'));
@@ -4265,6 +4287,7 @@ $('raidGuide').onclick=()=>{$('raidNotice').hidden=false;$('raidGuideClose').foc
 $('raidGuideClose').onclick=()=>{$('raidNotice').hidden=true;$('raidGuide').focus({preventScroll:true})};
 for(const type of ['keydown','keyup'])addEventListener(type,e=>{
   if(!raidRun)return;
+  if(!raidQuiz.hidden){e.stopImmediatePropagation();if(e.key==='Escape'&&type==='keydown')closeRaidQuiz();return}
   const direction=raidDirections[e.key.toLowerCase()];
   e.stopImmediatePropagation();
   if(e.key==='Escape'&&type==='keydown'){closeRaidArena();return}
@@ -4316,6 +4339,117 @@ raidCanvas.addEventListener('wheel',e=>{
 addEventListener('blur',raidClearInput);
 addEventListener('orientationchange',raidClearInput);
 document.addEventListener('visibilitychange',raidClearInput);
+const raidQuizMakers=[
+  ()=>{
+    const part=raidQuizRand(3,9),count=raidQuizRand(3,8),total=part*count;
+    return ['因數與倍數',`${total} 顆果實每袋裝 ${part} 顆，剛好裝完。要用幾袋？`,count,[count-1,count+1,count+2],'用果實總數除以每袋的顆數。',`${total} ÷ ${part} = ${count} 袋。`];
+  },
+  ()=>{
+    const den=raidQuizRand(6,12),a=raidQuizRand(1,den-3),b=raidQuizRand(1,den-a-1),sum=a+b;
+    return ['分數',`把 1 桶水平分成 ${den} 份。上午用了 ${a}/${den} 桶，下午用了 ${b}/${den} 桶，共用了幾份？`,sum,[sum-1,sum+1,sum+2],'每份的大小相同，可以直接加總份數。',`${a} + ${b} = ${sum} 份，共 ${sum}/${den} 桶。`];
+  },
+  ()=>{
+    const r=raidQuizRand(3,15),diameter=r*2;
+    return ['圓',`圓形廣場的半徑是 ${r} 公尺，直徑是幾公尺？`,diameter,[r,r+1,diameter+2],'直徑會穿過圓心，包含兩段半徑。',`${r} × 2 = ${diameter} 公尺。`];
+  },
+  ()=>{
+    const a=raidQuizRand(2,6),b=raidQuizRand(2,5),scale=raidQuizRand(2,5),result=b*scale;
+    return ['比與比值',`紅、藍方塊的數量比是 ${a}：${b}。現在有 ${a*scale} 個紅方塊，應配幾個藍方塊？`,result,[result-1,result+1,result+2],'紅色和藍色的份數要乘上相同的倍數。',`紅方塊放大 ${scale} 倍，藍方塊也放大 ${scale} 倍，${b} × ${scale} = ${result}。`];
+  },
+  ()=>{
+    const speed=raidQuizRand(4,16),hours=raidQuizRand(2,7),distance=speed*hours;
+    return ['速率',`小船每小時航行 ${speed} 公里，以相同速率航行 ${hours} 小時可走幾公里？`,distance,[distance-speed,distance+speed,distance+1],'把每小時的距離乘以經過的小時數。',`${speed} × ${hours} = ${distance} 公里。`];
+  }
+];
+function raidQuizRand(low,high){return low+Math.floor(Math.random()*(high-low+1))}
+function raidQuizShuffle(items){
+  for(let i=items.length-1;i>0;i--){const j=raidQuizRand(0,i);[items[i],items[j]]=[items[j],items[i]]}
+  return items;
+}
+let raidQuizRun=null;
+const raidQuiz=$('raidQuiz'),raidQuizIntro=$('raidQuizIntro'),raidQuizTitle=$('raidQuizTitle');
+const raidQuizClock=$('raidQuizClock'),raidQuizPrompt=$('raidQuizPrompt'),raidQuizOptions=$('raidQuizOptions');
+const raidQuizFeedback=$('raidQuizFeedback'),raidQuizActions=$('raidQuizActions');
+function raidQuizButton(label,handler){
+  const button=document.createElement('button');
+  button.type='button';button.textContent=label;button.onclick=handler;
+  return button;
+}
+function openRaidQuiz(){
+  if(!raidRun||!raidQuiz.hidden)return;
+  if(typeof closeRaidExhibit==='function')closeRaidExhibit();
+  raidClearInput();
+  $('raidNotice').hidden=true;raidQuiz.hidden=false;
+  document.body.classList.add('raidQuizzing');
+  raidQuizTitle.textContent='個人限時答題';
+  raidQuizIntro.hidden=false;
+  raidQuizClock.hidden=raidQuizPrompt.hidden=true;
+  raidQuizFeedback.textContent='';
+  raidQuizOptions.replaceChildren();
+  raidQuizActions.replaceChildren(raidQuizButton('3 分鐘',()=>startRaidQuiz(3)),raidQuizButton('5 分鐘',()=>startRaidQuiz(5)),raidQuizButton('返回探索',closeRaidQuiz));
+  raidQuizTitle.focus({preventScroll:true});
+}
+function closeRaidQuiz(){
+  if(raidQuiz.hidden)return;
+  raidQuizRun=null;raidQuiz.hidden=true;document.body.classList.remove('raidQuizzing');
+  $('raidQuizOpen').focus({preventScroll:true});
+}
+function startRaidQuiz(minutes){
+  raidQuizRun={deadline:performance.now()+minutes*60000,total:0,first:0,correct:0,miss:0,deck:[],question:null,lastSecond:-1};
+  raidQuizTitle.textContent=minutes+' 分鐘挑戰';
+  raidQuizIntro.hidden=true;raidQuizClock.hidden=false;raidQuizPrompt.hidden=false;
+  raidQuizFeedback.textContent='';
+  raidQuizActions.replaceChildren(raidQuizButton('提前結束',()=>finishRaidQuiz('本回合已結束。')));
+  nextRaidQuizQuestion();updateRaidQuiz();
+}
+function nextRaidQuizQuestion(){
+  const run=raidQuizRun;
+  if(!run.deck.length)run.deck=raidQuizShuffle([...raidQuizMakers]);
+  const [domain,prompt,answer,wrong,hint,explanation]=run.deck.pop()();
+  run.question={answer,hint,explanation};
+  run.miss=0;
+  raidQuizPrompt.textContent=domain+'｜'+prompt;
+  raidQuizOptions.replaceChildren(...raidQuizShuffle([answer,...wrong]).map(value=>raidQuizButton(String(value),e=>answerRaidQuiz(value,e.currentTarget))));
+  raidQuizPrompt.focus({preventScroll:true});
+}
+function answerRaidQuiz(value,button){
+  const run=raidQuizRun;
+  if(!run||run.finished||!button.isConnected||updateRaidQuiz())return;
+  const {answer,hint,explanation}=run.question;
+  if(value!==answer&&run.miss===0){
+    run.miss=1;button.disabled=true;raidQuizFeedback.textContent='再試一次。'+hint;
+    raidQuizOptions.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
+    return;
+  }
+  run.total++;
+  if(value===answer){run.correct++;run.lastSecond=-1;if(run.miss===0)run.first++}
+  raidQuizFeedback.textContent=(value===answer?'答對了！':'看一下這題的解法。')+explanation;
+  nextRaidQuizQuestion();
+}
+function updateRaidQuiz(){
+  const run=raidQuizRun;
+  if(!run||run.finished)return false;
+  const seconds=Math.max(0,Math.ceil((run.deadline-performance.now())/1000));
+  if(seconds===0){finishRaidQuiz('時間到！');return true}
+  if(seconds!==run.lastSecond){
+    run.lastSecond=seconds;
+    raidQuizClock.textContent=`剩餘 ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}　答對 ${run.correct} 題`;
+  }
+  return false;
+}
+function finishRaidQuiz(heading){
+  const run=raidQuizRun;
+  if(!run||run.finished)return;
+  run.finished=true;
+  raidQuizTitle.textContent=heading;
+  raidQuizClock.hidden=true;raidQuizPrompt.hidden=true;
+  raidQuizOptions.replaceChildren();
+  raidQuizFeedback.textContent=`完成 ${run.total} 題，答對 ${run.correct} 題，其中 ${run.first} 題第一次就答對。`;
+  raidQuizActions.replaceChildren(raidQuizButton('再挑戰',()=>{closeRaidQuiz();openRaidQuiz()}),raidQuizButton('返回探索',closeRaidQuiz));
+  raidQuizTitle.focus({preventScroll:true});
+}
+$('raidQuizOpen').onclick=openRaidQuiz;
+document.addEventListener('visibilitychange',updateRaidQuiz);
 fitViewport();let clock=new T.Clock(),time=0,damageClock=0;cam.position.set(0,7,19);function loop(){let dt=Math.min(clock.getDelta(),.05),gait236=0;if(raidRun){renderRaidArena(dt);requestAnimationFrame(loop);return}tickEffects(dt);tickBattle219(dt);tickGlow213(dt);const uiLocked=modal||menuOpen()||!editor219.hidden;if(!uiLocked){time+=dt;if(!room217){tickChests(dt);tickBoss(dt);}const safe=safeZone();$("safeStatus").textContent=safe?"村莊安全區・自動回血":"冒險區・留意怪物";if(safe&&state.hp<100){healClock+=dt;if(healClock>=1){healClock=0;state.hp=Math.min(100,state.hp+8);update()}}else healClock=0;let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),z=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);x+=joyX;z+=joyZ;const rawX=x,rawZ=z;x=rawX*Math.cos(yaw)+rawZ*Math.sin(yaw);z=-rawX*Math.sin(yaw)+rawZ*Math.cos(yaw);if(x||z){let len=Math.max(1,Math.hypot(x,z)),speed=(keys.shift?8:4.8)*(job()?.speed||1)*(1+buffs210().speed+mountSpeed215());const xx=T.MathUtils.clamp(player.position.x+x/len*speed*dt,room217?96:-45,room217?104:45);
 const zz=T.MathUtils.clamp(player.position.z+z/len*speed*dt,room217?-3.4:-45,room217?3.4:45);
 if(room217||inCave){player.position.x=xx;player.position.z=zz}else moveGround240(state.region,player.position,xx,zz,state.mount215>=0?bodyRadius241.mount:bodyRadius241.foot);
