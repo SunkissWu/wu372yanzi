@@ -222,7 +222,37 @@ body.mathModal240 :is(#panel,#mathCamera242) :focus-visible{outline:2px solid #4
   body.mathModal240 #panel{max-height:min(59dvh,calc(var(--vv-h,100dvh) - 106px))}
   body.mathModal240:has(#mathWork240 input:not([type=range]):focus) #panel{max-height:calc(var(--vv-h,100dvh) - 16px)}
 }
-</style><div id="heal229" aria-hidden="true"></div><div id="hurt227" aria-hidden="true"></div><div id="hud"><div id="hudHead225"><h1>齊思傳說：智慧之境</h1><button id="hudToggle225" type="button" aria-label="展開角色詳細資訊" aria-expanded="false">＋</button></div><small>V2.2.41.1 歡樂交流進階版・雲端冒險</small><div id="stats"></div><div id="health" aria-label="生命值"><span></span></div><progress id="xp" value="0" max="100"></progress><div id="jobline"></div><div id="safeStatus"></div><div id="regionLine"></div><div id="version">V2.2.41.1</div><div id="cloudStatus21"></div><div id="hudDetail225" hidden><div id="gear"></div><div id="questTrack"></div><div id="petHud226"></div></div></div><button id="menuToggle" aria-expanded="false">☰ 選單</button><div id="top" role="dialog" aria-label="冒險者選單" aria-modal="true"><header id="menuHead224"><button id="menuBack224" type="button" hidden>‹ 返回</button><strong id="menuTitle224">冒險者選單</strong><button id="menuClose224" type="button" aria-label="關閉選單">✕</button></header><div id="menuScroll224"><div id="menuGrid224"><button type="button" class="cat224" data-group="explore"><span aria-hidden="true">🧭</span><span><b>冒險探索</b><small>地圖・任務・圖鑑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="role"><span aria-hidden="true">⚔</span><span><b>角色養成</b><small>裝備・轉職・技能樹・坐騎・時裝</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="shop"><span aria-hidden="true">⚒</span><span><b>商店與工坊</b><small>裝備・寵物・鍛造・附魔・兌換</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="study"><span aria-hidden="true">📖</span><span><b>智慧學習</b><small>單元・星星・錯題・安心練習</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="honor"><span aria-hidden="true">🏆</span><span><b>英雄榮耀</b><small>英雄榜・稱號・里程碑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="settings"><span aria-hidden="true">⚙</span><span><b>系統設定</b><small>存檔・畫質・鏡頭</small></span><span aria-hidden="true">›</span></button></div><section class="group224" id="group-explore" hidden><button id="worldBtn">智慧群島地圖</button><button id="questBtn">任務日誌</button><button id="atlas228">怪物探索圖鑑</button><button id="goals228">冒險里程碑</button></section><section class="group224" id="group-role" hidden><button id="avatarBtn">角色創建</button><button id="bag">背包</button><button id="jobBtn">轉職公會</button></section><section class="group224" id="group-shop" hidden><button id="shop">裝備商店</button><button id="forge21">鐵匠強化／補給</button><button id="pets221">寵物夥伴</button><button id="craft221">森林工匠・鍛造</button><button id="relic211">群島戰利品・裝備兌換</button></section><section class="group224" id="group-study" hidden><label for="unit">練習數學單元</label><select id="unit"><option value="all">混合數學</option><option value="circle">圓面積與圓周</option><option value="speed">速率</option><option value="factor">因數倍數</option><option value="fraction">分數運算</option><option value="ratio">比例</option></select><button id="learnBtn">學習星星／錯題</button></section><section class="group224" id="group-honor" hidden><button id="heroes211">英雄榜</button><button id="titles221">成就／稱號</button></section><section class="group224" id="group-settings" hidden><button id="cloud21">帳號／雲端存檔</button><button id="help">操作說明</button><button id="quality">畫質：標準畫質</button><button id="artMetrics235" type="button" aria-pressed="false">效能資訊：關</button><button id="zoomIn">鏡頭拉近 ＋</button><button id="zoomOut">鏡頭拉遠 −</button><button id="cameraReset">重設視角</button></section><section id="shop226" hidden></section></div><footer id="menuFoot224">遊戲已暫停・可上下滑動</footer></div><div id="mapbox"><div>探索地圖 <button id="mapToggle" aria-label="切換地圖">−</button></div><canvas id="minimap" width="180" height="180"></canvas><small>● 玩家　◆ 寶箱　▲ 洞穴</small></div><button id="caveBtn" hidden>進入洞穴 G</button><button id="npcBtn" hidden>對話</button><div id="toast"></div><div id="hint">WASD／方向鍵移動・Shift 奔跑・空白鍵跳躍<br>靠近怪物按 E 攻擊・靠近寶箱按 F 開啟</div><button id="skillBtn">職業技能</button><button id="potion229" type="button" aria-label="使用生命藥水">藥水 ×0</button><button id="action">⚔<br>答題攻擊</button><button id="jumpBtn" style="position:absolute;z-index:2;right:104px;bottom:24px;padding:9px">跳躍</button><button id="collect" disabled>探索寶箱 F</button><div id="pad"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div id="joystick" aria-label="虛擬搖桿"><div id="stick"></div></div><div id="modal"><div id="panel"></div></div><div id="error"><strong id="loadTitle">尚未啟動 3D 遊戲</strong><p id="loadDetail">若此文字一直不變，代表啟動程式尚未執行。請將檔案部署至 HTTPS 網站，再用 Safari 或 Chrome 開啟正式網址。</p><button onclick="location.reload()">重新載入</button></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
+#raidHud[hidden],#raidNotice[hidden]{display:none}
+body.raidArena :is(#hud,#top,#mapbox,#hint,#action,#skillBtn,#jumpBtn,#potion229,#joystick,#interaction225,#social224,#toast,#guide217,#menuToggle,#mathJournal240,#mathEntry240,#voyageBoard241,#roomTools220,#roomExit217,#npcBtn,#collect,#caveBtn,#portalRC,#gather221){visibility:hidden!important;pointer-events:none!important}
+#raidHud{position:fixed;inset:0;z-index:18;pointer-events:none;color:#fff8e7;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box}
+#raidHud :is(button,section,#raidMove){pointer-events:auto}
+.raidHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:12px}
+.raidTitle,.raidNotice{background:#234a37f2;border:1px solid #ebc16c;border-radius:14px;padding:10px 12px}
+.raidTitle strong,.raidTitle small{display:block}
+#raidHud button{padding:7px 11px;min-width:46px;min-height:46px;touch-action:none}
+.raidBottom{position:absolute;inset:auto calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+#raidMove{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:5px;touch-action:none}
+#raidMove button:first-child{grid-column:2}
+#raidMove button:nth-child(2){grid-column:1}
+.raidTools{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:210px}
+.raidNotice{position:absolute;bottom:calc(124px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 46px));max-height:43vh;overflow:auto;box-sizing:border-box;font-size:15px}
+.raidNotice p{margin:5px 0 8px}
+#raidHud button.raidPressed{filter:brightness(.82)}
+</style><div id="heal229" aria-hidden="true"></div><div id="hurt227" aria-hidden="true"></div><div id="hud"><div id="hudHead225"><h1>齊思傳說：智慧之境</h1><button id="hudToggle225" type="button" aria-label="展開角色詳細資訊" aria-expanded="false">＋</button></div><small>V2.2.41.2 歡樂交流進階版・雲端冒險</small><div id="stats"></div><div id="health" aria-label="生命值"><span></span></div><progress id="xp" value="0" max="100"></progress><div id="jobline"></div><div id="safeStatus"></div><div id="regionLine"></div><div id="version">V2.2.41.2</div><div id="cloudStatus21"></div><div id="hudDetail225" hidden><div id="gear"></div><div id="questTrack"></div><div id="petHud226"></div></div></div><button id="menuToggle" aria-expanded="false">☰ 選單</button><div id="top" role="dialog" aria-label="冒險者選單" aria-modal="true"><header id="menuHead224"><button id="menuBack224" type="button" hidden>‹ 返回</button><strong id="menuTitle224">冒險者選單</strong><button id="menuClose224" type="button" aria-label="關閉選單">✕</button></header><div id="menuScroll224"><div id="menuGrid224"><button type="button" class="cat224" data-group="explore"><span aria-hidden="true">🧭</span><span><b>冒險探索</b><small>地圖・任務・圖鑑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="role"><span aria-hidden="true">⚔</span><span><b>角色養成</b><small>裝備・轉職・技能樹・坐騎・時裝</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="shop"><span aria-hidden="true">⚒</span><span><b>商店與工坊</b><small>裝備・寵物・鍛造・附魔・兌換</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="study"><span aria-hidden="true">📖</span><span><b>智慧學習</b><small>單元・星星・錯題・安心練習</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="honor"><span aria-hidden="true">🏆</span><span><b>英雄榮耀</b><small>英雄榜・稱號・里程碑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="settings"><span aria-hidden="true">⚙</span><span><b>系統設定</b><small>存檔・畫質・鏡頭</small></span><span aria-hidden="true">›</span></button></div><section class="group224" id="group-explore" hidden><button id="worldBtn">智慧群島地圖</button><button id="raidEntrance" type="button" hidden>智慧王者競技場</button><button id="questBtn">任務日誌</button><button id="atlas228">怪物探索圖鑑</button><button id="goals228">冒險里程碑</button></section><section class="group224" id="group-role" hidden><button id="avatarBtn">角色創建</button><button id="bag">背包</button><button id="jobBtn">轉職公會</button></section><section class="group224" id="group-shop" hidden><button id="shop">裝備商店</button><button id="forge21">鐵匠強化／補給</button><button id="pets221">寵物夥伴</button><button id="craft221">森林工匠・鍛造</button><button id="relic211">群島戰利品・裝備兌換</button></section><section class="group224" id="group-study" hidden><label for="unit">練習數學單元</label><select id="unit"><option value="all">混合數學</option><option value="circle">圓面積與圓周</option><option value="speed">速率</option><option value="factor">因數倍數</option><option value="fraction">分數運算</option><option value="ratio">比例</option></select><button id="learnBtn">學習星星／錯題</button></section><section class="group224" id="group-honor" hidden><button id="heroes211">英雄榜</button><button id="titles221">成就／稱號</button></section><section class="group224" id="group-settings" hidden><button id="cloud21">帳號／雲端存檔</button><button id="help">操作說明</button><button id="quality">畫質：標準畫質</button><button id="artMetrics235" type="button" aria-pressed="false">效能資訊：關</button><button id="zoomIn">鏡頭拉近 ＋</button><button id="zoomOut">鏡頭拉遠 −</button><button id="cameraReset">重設視角</button></section><section id="shop226" hidden></section></div><footer id="menuFoot224">遊戲已暫停・可上下滑動</footer></div><div id="mapbox"><div>探索地圖 <button id="mapToggle" aria-label="切換地圖">−</button></div><canvas id="minimap" width="180" height="180"></canvas><small>● 玩家　◆ 寶箱　▲ 洞穴</small></div><button id="caveBtn" hidden>進入洞穴 G</button><button id="npcBtn" hidden>對話</button><div id="toast"></div><div id="hint">WASD／方向鍵移動・Shift 奔跑・空白鍵跳躍<br>靠近怪物按 E 攻擊・靠近寶箱按 F 開啟</div><button id="skillBtn">職業技能</button><button id="potion229" type="button" aria-label="使用生命藥水">藥水 ×0</button><button id="action">⚔<br>答題攻擊</button><button id="jumpBtn" style="position:absolute;z-index:2;right:104px;bottom:24px;padding:9px">跳躍</button><button id="collect" disabled>探索寶箱 F</button><div id="pad"><span></span><button data-key="w">▲</button><span></span><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><div id="joystick" aria-label="虛擬搖桿"><div id="stick"></div></div><section id="raidHud" aria-label="智慧王者競技場操作" hidden>
+  <div class="raidHeader"><div class="raidTitle"><strong>智慧王者競技場</strong><small>自由探索</small></div><button id="raidExit" type="button">返回原地圖</button></div>
+  <section id="raidNotice" class="raidNotice" aria-labelledby="raidGuideTitle" hidden>
+    <strong id="raidGuideTitle">齊先生・智慧大導師</strong>
+    <p>歡迎來到競技場！你可以先熟悉路線，繞到中央召喚台，或走上外圈石板參觀。限時答題與王者賽尚未開放。</p>
+    <button id="raidGuideClose" type="button">繼續探索</button>
+  </section>
+  <div class="raidBottom">
+    <div id="raidMove" aria-label="移動方向">
+      <button type="button" data-raid-direction="up" aria-label="向前">↑</button><button type="button" data-raid-direction="left" aria-label="向左">←</button><button type="button" data-raid-direction="down" aria-label="向後">↓</button><button type="button" data-raid-direction="right" aria-label="向右">→</button>
+    </div>
+    <div class="raidTools"><button type="button" id="raidGuide">齊先生導覽</button><button type="button" id="raidZoomIn" aria-label="拉近鏡頭">＋</button><button type="button" id="raidZoomOut" aria-label="拉遠鏡頭">−</button></div>
+  </div>
+</section>
+<div id="modal"><div id="panel"></div></div><div id="error"><strong id="loadTitle">尚未啟動 3D 遊戲</strong><p id="loadDetail">若此文字一直不變，代表啟動程式尚未執行。請將檔案部署至 HTTPS 網站，再用 Safari 或 Chrome 開啟正式網址。</p><button onclick="location.reload()">重新載入</button></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script>
 window.gameReady=false;
 for(const type of ['gesturestart','gesturechange','gestureend']) document.addEventListener(type,e=>{if(e.cancelable)e.preventDefault()},{passive:false,capture:true});
@@ -241,7 +271,7 @@ setTimeout(()=>{if(!window.gameReady)gameFail('啟動逾時：請確認網路、
 const cloud={api:'',id:'',code:'',rev:0,remote:null,importGuest:false,active:false,dirty:false,busy:false,conflict:false};
 async function rpc(op,extra={}){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),25000);try{const r=await fetch(cloud.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({op,id:cloud.id,code:cloud.code,...extra}),signal:controller.signal,credentials:'omit'});const j=await r.json();if(!j.ok){const e=new Error(j.message||'雲端操作失敗');e.kind=j.kind;throw e}return j}finally{clearTimeout(timer)}}
 const CLASS211='606', SEATS211=60, API211=''; // 教師可填入部署網址、班級及最大座號
-await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.1 ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.daily246=j.daily246;cloud.revival247=j.revival247;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}}});
+await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.2 ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.daily246=j.daily246;cloud.revival247=j.revival247;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}}});
 
 const test=document.createElement('canvas');const gl=test.getContext('webgl2')||test.getContext('webgl');if(!gl)throw new Error('此環境無法使用 WebGL');gl.getExtension('WEBGL_lose_context')?.loseContext();
 let T;
@@ -4065,7 +4095,228 @@ function growthRoutes241(){
   }
 }
 actionMath241($('group-honor'),'六條成長路線',growthRoutes241);
-fitViewport();let clock=new T.Clock(),time=0,damageClock=0;cam.position.set(0,7,19);function loop(){let dt=Math.min(clock.getDelta(),.05),gait236=0;tickEffects(dt);tickBattle219(dt);tickGlow213(dt);const uiLocked=modal||menuOpen()||!editor219.hidden;if(!uiLocked){time+=dt;if(!room217){tickChests(dt);tickBoss(dt);}const safe=safeZone();$("safeStatus").textContent=safe?"村莊安全區・自動回血":"冒險區・留意怪物";if(safe&&state.hp<100){healClock+=dt;if(healClock>=1){healClock=0;state.hp=Math.min(100,state.hp+8);update()}}else healClock=0;let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),z=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);x+=joyX;z+=joyZ;const rawX=x,rawZ=z;x=rawX*Math.cos(yaw)+rawZ*Math.sin(yaw);z=-rawX*Math.sin(yaw)+rawZ*Math.cos(yaw);if(x||z){let len=Math.max(1,Math.hypot(x,z)),speed=(keys.shift?8:4.8)*(job()?.speed||1)*(1+buffs210().speed+mountSpeed215());const xx=T.MathUtils.clamp(player.position.x+x/len*speed*dt,room217?96:-45,room217?104:45);
+const raidArenaLive=true; // The release patch enables the exploration area only.
+const raidArenaEnabled=raidArenaLive||new URLSearchParams(location.search).get('raidPreview')==='1';
+const raidRadius=17.8;
+const raidGuidePosition={x:-4.8,z:-2.4,r:1.35};
+const raidPillars=Array.from({length:8},(_,i)=>{
+  const a=(i+.5)*Math.PI/4;
+  return {x:Math.cos(a)*14.6,z:Math.sin(a)*14.6,r:1.02};
+});
+const raidObstacles=[raidGuidePosition,...raidPillars];
+const raidDirections={w:'up',arrowup:'up',a:'left',arrowleft:'left',s:'down',arrowdown:'down',d:'right',arrowright:'right'};
+let raidRun=null;
+
+function raidCanStand(x,z){
+  return Math.hypot(x,z)<=raidRadius&&raidObstacles.every(o=>Math.hypot(x-o.x,z-o.z)>o.r);
+}
+
+function createRaidArena(){
+  const world=new T.Scene();
+  world.background=new T.Color(0x97c9da);
+  world.add(new T.HemisphereLight(0xfffbec,0x8c9a86,2.05));
+  const sun=new T.DirectionalLight(0xffe3ac,1.75);
+  sun.position.set(-9,14,7);
+  world.add(sun);
+  const assets=new Set(),materials=new Map();
+  const unitBox=new T.BoxGeometry(1,1,1);
+  const unitCylinder=new T.CylinderGeometry(1,1,1,48);
+  const unitOrb=new T.SphereGeometry(1,12,8);
+  const crystal=new T.OctahedronGeometry(1);
+  const sample=new T.Object3D();
+  function material(color){
+    if(!materials.has(color)){
+      const entry=new T.MeshStandardMaterial({color,roughness:.84});
+      materials.set(color,entry);assets.add(entry);
+    }
+    return materials.get(color);
+  }
+  function shapes(geometry,color,items,parent=world){
+    assets.add(geometry);
+    const batch=new T.InstancedMesh(geometry,material(color),items.length);
+    items.forEach(([x,y,z,w,h,d,rot=0,tilt=0],i)=>{
+      sample.position.set(x,y,z);sample.rotation.set(0,rot,tilt);sample.scale.set(w,h,d);
+      sample.updateMatrix();batch.setMatrixAt(i,sample.matrix);
+    });
+    parent.add(batch);assets.add(batch);return batch;
+  }
+  shapes(unitCylinder,0x9daea0,[[0,-1.08,0,21,1.4,21]]);
+  shapes(unitCylinder,0xe7ddc4,[[0,-.22,0,18.8,.44,18.8]]);
+  shapes(unitCylinder,0xd1c5a9,[[0,.003,0,14.1,.014,14.1]]);
+  shapes(unitCylinder,0xd8e1ca,[[0,.021,0,8.6,.02,8.6]]);
+  shapes(unitCylinder,0xf0e4c6,[[0,.014,0,4.35,.035,4.35]]);
+  const boundaries=[],trim=[],tiles=[],runes=[];
+  for(let i=0;i<40;i++){
+    const a=i*Math.PI/20,x=Math.cos(a),z=Math.sin(a);
+    if(i!==10&&i!==30){
+      boundaries.push([x*18.6,.84,z*18.6,1.10,1.66,2.82,-a]);
+      trim.push([x*18.6,1.75,z*18.6,1.32,.22,2.78,-a]);
+    }
+    tiles.push([x*15.8,.025,z*15.8,1.35,.045,2.30,-a]);
+    if(i%2===0)runes.push([x*6.4,.052,z*6.4,.19,.06,.82,-a+Math.PI/4]);
+  }
+  shapes(unitBox,0x758d85,boundaries);
+  shapes(unitBox,0xf1dfad,trim);
+  shapes(unitBox,0xfff1d2,tiles);
+  shapes(unitBox,0xb18740,runes);
+  const posts=[],caps=[],flags=[],gems=[];
+  raidPillars.forEach(({x,z},i)=>{
+    posts.push([x,1.4,z,.64,2.8,.64]);
+    caps.push([x,.26,z,1.44,.52,1.44],[x,2.88,z,1.15,.23,1.15]);
+    gems.push([x,3.36,z,.38,.61,.38]);
+    if(i%2===0)flags.push([x,2.02,z-.44,.65,.92,.10]);
+  });
+  shapes(unitBox,0xe2d4ad,posts);
+  shapes(unitBox,0xc6984e,caps);
+  shapes(unitBox,0x234a37,flags);
+  shapes(crystal,0x76d0e6,gems);
+  const center=new T.Group();
+  center.position.set(0,0,0);world.add(center);
+  shapes(unitCylinder,0x52897d,[[0,.085,0,2.56,.13,2.56]],center);
+  shapes(unitCylinder,0xa9d6ce,[[0,.159,0,2.20,.045,2.20]],center);
+  const ring=new T.RingGeometry(3.28,3.42,48);
+  assets.add(ring);
+  const marker=new T.Mesh(ring,material(0x43897d));
+  marker.rotation.x=-Math.PI/2;marker.position.y=.07;world.add(marker);
+  shapes(unitBox,0x936e40,[[0,.22,-13.1,4.8,.44,1.56]]);
+  shapes(unitBox,0xe8c674,[[-2.08,1.0,-13.1,.35,1.9,.35],[2.08,1.0,-13.1,.35,1.9,.35],[0,2.05,-13.1,4.55,.24,.40]]);
+  shapes(crystal,0xffd671,[[0,2.7,-13.1,.55,.64,.55]]);
+  shapes(unitBox,0x476c5a,[[8.55,.10,-6.2,3.4,.20,3.0],[8.55,.15,-7.7,3.2,.30,.25]]);
+  shapes(unitBox,0xe1b86d,[[8.55,.60,-7.12,2.5,.50,.68]]);
+  const mentor=new T.Group();
+  mentor.position.set(raidGuidePosition.x,0,raidGuidePosition.z);
+  world.add(mentor);
+  shapes(unitOrb,0xf2bb86,[[0,1.83,0,.61,.60,.53],[0,1.78,.48,.13,.13,.11]],mentor);
+  shapes(unitOrb,0x4b2f20,[[-.30,2.19,.02,.34,.28,.51,-.23,.30],[.23,2.22,.02,.37,.28,.51,.38,-.40],[0,2.29,-.22,.42,.26,.39]],mentor);
+  shapes(unitOrb,0x302018,[[-.22,1.89,.49,.074,.10,.05],[.22,1.89,.49,.074,.10,.05]],mentor);
+  shapes(unitOrb,0x904e36,[[0,1.65,.48,.13,.055,.045]],mentor);
+  shapes(unitBox,0x2f342b,[[0,1,0,.76,.85,.53],[-.24,.36,0,.28,.53,.33],[.24,.36,0,.28,.53,.33]],mentor);
+  shapes(unitBox,0x234a37,[[0,1.0,-.29,.82,.99,.21,0,.04]],mentor);
+  shapes(unitBox,0xd6a745,[[0,1.34,.299,.68,.13,.06],[0,.62,.315,.73,.12,.08],[.58,1.03,.24,.11,1.49,.11]],mentor);
+  shapes(crystal,0x80c5de,[[.58,1.91,.24,.23,.34,.23]],mentor);
+  shapes(unitBox,0xb68b51,[[-1.48,1.05,16.35,.28,2.1,.42],[1.48,1.05,16.35,.28,2.1,.42],[0,2.19,16.35,3.23,.25,.38]]);
+  shapes(crystal,0x9bdfdc,[[0,2.54,16.35,.32,.39,.32]]);
+  const avatar=player.clone(true);
+  avatar.position.set(0,0,11.6);
+  avatar.rotation.set(0,Math.PI,0);
+  world.add(avatar);
+  return {world,avatar,camera:new T.PerspectiveCamera(53,cam.aspect,.1,100),assets};
+}
+
+function raidClearInput(){
+  if(!raidRun)return;
+  raidRun.keys.clear();raidRun.steering.clear();raidRun.orbit.clear();
+  for(const button of $('raidMove').querySelectorAll('button'))button.classList.remove('raidPressed');
+}
+
+function openRaidArena(){
+  if(!raidArenaEnabled||raidRun||modal||!editor219.hidden)return;
+  setMenu(false);
+  raidRun={...createRaidArena(),keys:new Set(),steering:new Map(),orbit:new Map(),yaw:0,tilt:.45,distance:14};
+  $('raidHud').hidden=false;
+  $('raidNotice').hidden=true;
+  document.body.classList.add('raidArena');
+  $('raidExit').focus({preventScroll:true});
+}
+
+function closeRaidArena(){
+  if(!raidRun)return;
+  raidClearInput();
+  raidRun.assets.forEach(asset=>asset.dispose());
+  raidRun=null;keys={};
+  $('raidHud').hidden=true;
+  document.body.classList.remove('raidArena');
+  renderer.domElement.focus({preventScroll:true});
+}
+
+function raidZoom(delta){
+  if(raidRun)raidRun.distance=T.MathUtils.clamp(raidRun.distance+delta,6,26);
+}
+
+function renderRaidArena(dt){
+  const run=raidRun;
+  const directions=new Set([...run.keys,...run.steering.values()]);
+  const x=Number(directions.has('right'))-Number(directions.has('left'));
+  const z=Number(directions.has('down'))-Number(directions.has('up'));
+  const heading=run.yaw,sin=Math.sin(heading),cos=Math.cos(heading);
+  if(x||z){
+    const speed=6/Math.hypot(x,z)*dt;
+    const dx=(x*cos+z*sin)*speed,dz=(z*cos-x*sin)*speed;
+    const pos=run.avatar.position;
+    if(raidCanStand(pos.x+dx,pos.z))pos.x+=dx;
+    if(raidCanStand(pos.x,pos.z+dz))pos.z+=dz;
+    run.avatar.rotation.y=Math.atan2(dx,dz);
+  }
+  const {x:px,z:pz}=run.avatar.position;
+  run.avatar.position.y=Math.hypot(px,pz)<2.56?.18:.025;
+  const planar=Math.cos(run.tilt)*run.distance;
+  run.camera.position.set(px+sin*planar,1.05+Math.sin(run.tilt)*run.distance,pz+cos*planar);
+  run.camera.lookAt(px,1.05,pz);
+  if(run.camera.aspect!==cam.aspect){run.camera.aspect=cam.aspect;run.camera.updateProjectionMatrix()}
+  renderer.render(run.world,run.camera);
+}
+
+$('raidEntrance').hidden=!raidArenaEnabled;
+$('raidEntrance').onclick=openRaidArena;
+$('raidExit').onclick=closeRaidArena;
+$('raidZoomIn').onclick=()=>raidZoom(-2);
+$('raidZoomOut').onclick=()=>raidZoom(2);
+$('raidGuide').onclick=()=>{$('raidNotice').hidden=false;$('raidGuideClose').focus({preventScroll:true})};
+$('raidGuideClose').onclick=()=>{$('raidNotice').hidden=true;$('raidGuide').focus({preventScroll:true})};
+for(const type of ['keydown','keyup'])addEventListener(type,e=>{
+  if(!raidRun)return;
+  const direction=raidDirections[e.key.toLowerCase()];
+  e.stopImmediatePropagation();
+  if(e.key==='Escape'&&type==='keydown'){closeRaidArena();return}
+  if(!direction)return;
+  e.preventDefault();
+  if(type==='keydown')raidRun.keys.add(direction);
+  else raidRun.keys.delete(direction);
+},true);
+const raidMove=$('raidMove');
+raidMove.addEventListener('pointerdown',e=>{
+  const button=e.target.closest('[data-raid-direction]');
+  if(!raidRun||!button)return;
+  e.preventDefault();
+  raidRun.steering.set(e.pointerId,button.dataset.raidDirection);
+  button.classList.add('raidPressed');
+  button.setPointerCapture(e.pointerId);
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])raidMove.addEventListener(type,e=>{
+  raidRun?.steering.delete(e.pointerId);
+  e.target.classList.remove('raidPressed');
+});
+const raidCanvas=renderer.domElement;
+for(const type of ['pointerdown','pointermove','pointerup','pointercancel','lostpointercapture'])raidCanvas.addEventListener(type,e=>{
+  const run=raidRun;
+  if(!run)return;
+  e.stopImmediatePropagation();
+  const point={x:e.clientX,y:e.clientY};
+  if(type==='pointerdown'){
+    if(run.orbit.size>=2)return;
+    raidCanvas.setPointerCapture(e.pointerId);
+    run.orbit.set(e.pointerId,point);
+  }else if(type==='pointermove'){
+    const previous=run.orbit.get(e.pointerId);
+    if(!previous)return;
+    if(run.orbit.size===2){
+      const other=Array.from(run.orbit.entries()).find(([id])=>id!==e.pointerId)[1];
+      raidZoom((Math.hypot(previous.x-other.x,previous.y-other.y)-Math.hypot(point.x-other.x,point.y-other.y))*.045);
+    }else{
+      run.yaw-=(point.x-previous.x)*.008;
+      run.tilt=T.MathUtils.clamp(run.tilt+(point.y-previous.y)*.006,.22,1.22);
+    }
+    run.orbit.set(e.pointerId,point);
+  }else run.orbit.delete(e.pointerId);
+},true);
+raidCanvas.addEventListener('wheel',e=>{
+  if(!raidRun)return;
+  e.preventDefault();e.stopImmediatePropagation();raidZoom(e.deltaY*.014);
+},{capture:true,passive:false});
+addEventListener('blur',raidClearInput);
+addEventListener('orientationchange',raidClearInput);
+document.addEventListener('visibilitychange',raidClearInput);
+fitViewport();let clock=new T.Clock(),time=0,damageClock=0;cam.position.set(0,7,19);function loop(){let dt=Math.min(clock.getDelta(),.05),gait236=0;if(raidRun){renderRaidArena(dt);requestAnimationFrame(loop);return}tickEffects(dt);tickBattle219(dt);tickGlow213(dt);const uiLocked=modal||menuOpen()||!editor219.hidden;if(!uiLocked){time+=dt;if(!room217){tickChests(dt);tickBoss(dt);}const safe=safeZone();$("safeStatus").textContent=safe?"村莊安全區・自動回血":"冒險區・留意怪物";if(safe&&state.hp<100){healClock+=dt;if(healClock>=1){healClock=0;state.hp=Math.min(100,state.hp+8);update()}}else healClock=0;let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),z=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);x+=joyX;z+=joyZ;const rawX=x,rawZ=z;x=rawX*Math.cos(yaw)+rawZ*Math.sin(yaw);z=-rawX*Math.sin(yaw)+rawZ*Math.cos(yaw);if(x||z){let len=Math.max(1,Math.hypot(x,z)),speed=(keys.shift?8:4.8)*(job()?.speed||1)*(1+buffs210().speed+mountSpeed215());const xx=T.MathUtils.clamp(player.position.x+x/len*speed*dt,room217?96:-45,room217?104:45);
 const zz=T.MathUtils.clamp(player.position.z+z/len*speed*dt,room217?-3.4:-45,room217?3.4:45);
 if(room217||inCave){player.position.x=xx;player.position.z=zz}else moveGround240(state.region,player.position,xx,zz,state.mount215>=0?bodyRadius241.mount:bodyRadius241.foot);
 const angle=Math.atan2(x,z),delta=Math.atan2(Math.sin(angle-player.rotation.y),Math.cos(angle-player.rotation.y));player.rotation.y+=delta*(1-Math.exp(-dt*14));gait236=Math.min(1,Math.hypot(rawX,rawZ))*(keys.shift?1:.66)}
