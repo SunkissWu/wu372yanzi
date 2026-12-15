@@ -289,7 +289,19 @@ body.raidQuizzing #raidPlaza{display:none}
 #plazaHudLines span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;color:#dce5ce}
 #plazaHudLines span[data-kind=notice]{color:#fff2c7}
 #plazaHudLines span[data-kind=honor]{color:#edcb91}
-#plazaDialog{width:min(570px,calc(100vw - 22px));height:min(650px,calc(var(--vv-h,100dvh) - 26px));max-height:none;max-width:none;padding:0;border:2px solid #bd9e62;border-radius:18px;background:#fcf7e9;color:#17392b;box-shadow:0 15px 45px #0d291d90;overflow:hidden;box-sizing:border-box}
+.plazaAvatar{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;margin-inline-end:4px;background:#dce5ce;color:#234a37;vertical-align:middle;font-style:normal}
+#plazaHudLines .plazaAvatar{width:1.25em;height:1.25em}
+#plazaPolicy{color:#634c21;font-weight:650}
+#plazaQuick button:disabled{opacity:.45}
+@media(max-width:600px) and (orientation:portrait){
+  #plazaHudLines span:not(:last-child){display:none}
+}
+#plazaDialog.plazaKeyboard header{padding:3px 8px}
+#plazaDialog.plazaKeyboard #plazaAnnouncement{display:none}
+#plazaDialog.plazaKeyboard #plazaRules{display:none}
+#plazaDialog.plazaKeyboard #plazaCompose{padding-block:3px}
+
+#plazaDialog{width:min(570px,calc(100vw - 22px));height:min(650px,calc(var(--plaza-vv-height,var(--vv-h,100dvh)) - 18px));max-height:none;max-width:none;padding:0;border:2px solid #bd9e62;border-radius:18px;background:#fcf7e9;color:#17392b;box-shadow:0 15px 45px #0d291d90;overflow:hidden;box-sizing:border-box}
 #plazaDialog[open]{position:fixed;top:50%;bottom:auto;transform:translateY(-50%);margin-block:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto}
 #plazaDialog::backdrop{background:#0d291f80}
 #plazaDialog header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#234936;color:#fff2cc}
@@ -320,6 +332,7 @@ body.raidQuizzing #raidPlaza{display:none}
 #plazaQuick{min-width:0;display:flex;gap:6px;overflow:auto;touch-action:pan-x;padding-bottom:6px}
 #plazaQuick button{white-space:nowrap;background:#e5eddc}
 #plazaSendRow{display:flex;gap:6px;align-items:center}
+#plazaSendRow[hidden]{display:none}
 #plazaInput{flex:1;width:0;min-height:44px;box-sizing:border-box;padding:7px;border:1px solid #9fae94;border-radius:8px;background:#fffdf5;color:#17392b;font-size:16px;user-select:text;-webkit-user-select:text}
 #plazaStatus{padding:0 12px;margin:0;min-height:1.35em;font-size:.83rem;color:#354938;overflow-wrap:anywhere}
 #plazaRules{margin:4px 12px 8px;font-size:.77rem;color:#425945}
@@ -484,7 +497,7 @@ body.raidFighting #raidQuiz{max-height:calc(100dvh - 160px)}
   #raidQuizOptions button{min-height:56px}
 }
 @media (orientation:portrait){#raidQuiz{right:50%;transform:translateX(50%);width:min(540px,calc(100vw - 24px))}}
-</style><div id="heal229" aria-hidden="true"></div><div id="hurt227" aria-hidden="true"></div><div id="hud"><div id="hudHead225"><h1>齊思傳說：智慧之境</h1><button id="hudToggle225" type="button" aria-label="展開角色詳細資訊" aria-expanded="false">＋</button></div><small>V2.2.41.8 beta 冒險者的羈絆</small><div id="stats"></div><div id="health" aria-label="生命值"><span></span></div><progress id="xp" value="0" max="100"></progress><div id="jobline"></div><div id="safeStatus"></div><div id="regionLine"></div><div id="version">V2.2.41.8 beta</div><div id="cloudStatus21"></div><div id="hudDetail225" hidden><div id="gear"></div><div id="questTrack"></div><div id="petHud226"></div></div></div><button id="menuToggle" aria-expanded="false">☰ 選單</button><div id="top" role="dialog" aria-label="冒險者選單" aria-modal="true"><header id="menuHead224"><button id="menuBack224" type="button" hidden>‹ 返回</button><strong id="menuTitle224">冒險者選單</strong><button id="menuClose224" type="button" aria-label="關閉選單">✕</button></header><div id="menuScroll224"><div id="menuGrid224"><button type="button" class="cat224" data-group="explore"><span aria-hidden="true">🧭</span><span><b>冒險探索</b><small>地圖・任務・圖鑑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="role"><span aria-hidden="true">⚔</span><span><b>角色養成</b><small>裝備・轉職・技能樹・坐騎・時裝</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="shop"><span aria-hidden="true">⚒</span><span><b>商店與工坊</b><small>裝備・寵物・鍛造・附魔・兌換</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="study"><span aria-hidden="true">📖</span><span><b>智慧學習</b><small>單元・星星・錯題・安心練習</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="honor"><span aria-hidden="true">🏆</span><span><b>英雄榮耀</b><small>英雄榜・稱號・里程碑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="settings"><span aria-hidden="true">⚙</span><span><b>系統設定</b><small>存檔・畫質・鏡頭</small></span><span aria-hidden="true">›</span></button></div><section class="group224" id="group-explore" hidden><button id="worldBtn">智慧群島地圖</button><button id="plazaOpen" type="button">班級廣場</button><button id="raidEntrance" type="button" hidden>智慧王者競技場</button><button id="questBtn">任務日誌</button><button id="atlas228">怪物探索圖鑑</button><button id="goals228">冒險里程碑</button></section><section class="group224" id="group-role" hidden><button id="avatarBtn">角色創建</button><button id="bag">背包</button><button id="jobBtn">轉職公會</button></section><section class="group224" id="group-shop" hidden><button id="shop">裝備商店</button><button id="forge21">鐵匠強化／補給</button><button id="pets221">寵物夥伴</button><button id="craft221">森林工匠・鍛造</button><button id="relic211">群島戰利品・裝備兌換</button></section><section class="group224" id="group-study" hidden><label for="unit">練習數學單元</label><select id="unit"><option value="all">混合數學</option><option value="circle">圓面積與圓周</option><option value="speed">速率</option><option value="factor">因數倍數</option><option value="fraction">分數運算</option><option value="ratio">比例</option></select><button id="learnBtn">學習星星／錯題</button></section><section class="group224" id="group-honor" hidden><button id="heroes211">英雄榜</button><button id="titles221">成就／稱號</button></section><section class="group224" id="group-settings" hidden><button id="cloud21">帳號／雲端存檔</button><button id="help">操作說明</button><button id="quality">畫質：標準畫質</button><button id="artMetrics235" type="button" aria-pressed="false">效能資訊：關</button><button id="zoomIn">鏡頭拉近 ＋</button><button id="zoomOut">鏡頭拉遠 −</button><button id="cameraReset">重設視角</button><button id="openTouchB" type="button">平板操作配置</button><label for="plazaHudPref">交流提示</label><select id="plazaHudPref"><option value="full">完整顯示</option><option value="compact">精簡顯示</option><option value="unread">只顯示未讀</option><option value="off">關閉聊天通知</option></select><label for="plazaHudChannel">交流頻道</label><select id="plazaHudChannel"><option value="all">全部</option><option value="chat">同班聊天</option><option value="honor">冒險快報</option><option value="notice">教師公告</option></select></section><section id="shop226" hidden></section></div><footer id="menuFoot224">遊戲已暫停・可上下滑動</footer></div><div id="mapbox"><div>探索地圖 <button id="mapToggle" aria-label="切換地圖">−</button></div><canvas id="minimap" width="180" height="180"></canvas><small>● 玩家　◆ 寶箱　▲ 洞穴</small></div><button id="caveBtn" hidden>進入洞穴 G</button><button id="npcBtn" hidden>對話</button><div id="toast"></div><div id="hint">WASD／方向鍵移動・Shift 奔跑・空白鍵跳躍<br>靠近怪物按 E 攻擊・靠近寶箱按 F 開啟</div><button id="skillBtn">職業技能</button><button id="potion229" type="button" aria-label="使用生命藥水">藥水 ×0</button><button id="action">⚔<br>答題攻擊</button><button id="jumpBtn" style="position:absolute;z-index:2;right:104px;bottom:24px;padding:9px">跳躍</button><button id="collect" disabled>探索寶箱 F</button><div id="pad" role="group" aria-label="移動方向"><span></span><button type="button" data-direction="up" aria-label="向前">▲</button><span></span><button type="button" data-direction="left" aria-label="向左">◀</button><button type="button" data-direction="down" aria-label="向後">▼</button><button type="button" data-direction="right" aria-label="向右">▶</button></div><div id="joystick" class="movementDialA" role="img" aria-label="拖曳圓盤移動"><div id="stick"></div><span>▴</span><span>▴</span><span>▴</span><span>▴</span></div><div id="touchSafeB" aria-hidden="true"></div>
+</style><div id="heal229" aria-hidden="true"></div><div id="hurt227" aria-hidden="true"></div><div id="hud"><div id="hudHead225"><h1>齊思傳說：智慧之境</h1><button id="hudToggle225" type="button" aria-label="展開角色詳細資訊" aria-expanded="false">＋</button></div><small>V2.2.41.9 冒險者的羈絆</small><div id="stats"></div><div id="health" aria-label="生命值"><span></span></div><progress id="xp" value="0" max="100"></progress><div id="jobline"></div><div id="safeStatus"></div><div id="regionLine"></div><div id="version">V2.2.41.9</div><div id="cloudStatus21"></div><div id="hudDetail225" hidden><div id="gear"></div><div id="questTrack"></div><div id="petHud226"></div></div></div><button id="menuToggle" aria-expanded="false">☰ 選單</button><div id="top" role="dialog" aria-label="冒險者選單" aria-modal="true"><header id="menuHead224"><button id="menuBack224" type="button" hidden>‹ 返回</button><strong id="menuTitle224">冒險者選單</strong><button id="menuClose224" type="button" aria-label="關閉選單">✕</button></header><div id="menuScroll224"><div id="menuGrid224"><button type="button" class="cat224" data-group="explore"><span aria-hidden="true">🧭</span><span><b>冒險探索</b><small>地圖・任務・圖鑑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="role"><span aria-hidden="true">⚔</span><span><b>角色養成</b><small>裝備・轉職・技能樹・坐騎・時裝</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="shop"><span aria-hidden="true">⚒</span><span><b>商店與工坊</b><small>裝備・寵物・鍛造・附魔・兌換</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="study"><span aria-hidden="true">📖</span><span><b>智慧學習</b><small>單元・星星・錯題・安心練習</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="honor"><span aria-hidden="true">🏆</span><span><b>英雄榮耀</b><small>英雄榜・稱號・里程碑</small></span><span aria-hidden="true">›</span></button><button type="button" class="cat224" data-group="settings"><span aria-hidden="true">⚙</span><span><b>系統設定</b><small>存檔・畫質・鏡頭</small></span><span aria-hidden="true">›</span></button></div><section class="group224" id="group-explore" hidden><button id="worldBtn">智慧群島地圖</button><button id="plazaOpen" type="button">班級廣場</button><button id="raidEntrance" type="button" hidden>智慧王者競技場</button><button id="questBtn">任務日誌</button><button id="atlas228">怪物探索圖鑑</button><button id="goals228">冒險里程碑</button></section><section class="group224" id="group-role" hidden><button id="avatarBtn">角色創建</button><button id="bag">背包</button><button id="jobBtn">轉職公會</button></section><section class="group224" id="group-shop" hidden><button id="shop">裝備商店</button><button id="forge21">鐵匠強化／補給</button><button id="pets221">寵物夥伴</button><button id="craft221">森林工匠・鍛造</button><button id="relic211">群島戰利品・裝備兌換</button></section><section class="group224" id="group-study" hidden><label for="unit">練習數學單元</label><select id="unit"><option value="all">混合數學</option><option value="circle">圓面積與圓周</option><option value="speed">速率</option><option value="factor">因數倍數</option><option value="fraction">分數運算</option><option value="ratio">比例</option></select><button id="learnBtn">學習星星／錯題</button></section><section class="group224" id="group-honor" hidden><button id="heroes211">英雄榜</button><button id="titles221">成就／稱號</button></section><section class="group224" id="group-settings" hidden><button id="cloud21">帳號／雲端存檔</button><button id="help">操作說明</button><button id="quality">畫質：標準畫質</button><button id="artMetrics235" type="button" aria-pressed="false">效能資訊：關</button><button id="zoomIn">鏡頭拉近 ＋</button><button id="zoomOut">鏡頭拉遠 −</button><button id="cameraReset">重設視角</button><button id="openTouchB" type="button">平板操作配置</button><label for="plazaHudPref">交流提示</label><select id="plazaHudPref"><option value="full">完整顯示</option><option value="compact">精簡顯示</option><option value="unread">只顯示未讀</option><option value="off">關閉聊天通知</option></select><label for="plazaHudChannel">交流頻道</label><select id="plazaHudChannel"><option value="all">全部</option><option value="chat">同班聊天</option><option value="honor">冒險快報</option><option value="notice">教師公告</option></select></section><section id="shop226" hidden></section></div><footer id="menuFoot224">遊戲已暫停・可上下滑動</footer></div><div id="mapbox"><div>探索地圖 <button id="mapToggle" aria-label="切換地圖">−</button></div><canvas id="minimap" width="180" height="180"></canvas><small>● 玩家　◆ 寶箱　▲ 洞穴</small></div><button id="caveBtn" hidden>進入洞穴 G</button><button id="npcBtn" hidden>對話</button><div id="toast"></div><div id="hint">WASD／方向鍵移動・Shift 奔跑・空白鍵跳躍<br>靠近怪物按 E 攻擊・靠近寶箱按 F 開啟</div><button id="skillBtn">職業技能</button><button id="potion229" type="button" aria-label="使用生命藥水">藥水 ×0</button><button id="action">⚔<br>答題攻擊</button><button id="jumpBtn" style="position:absolute;z-index:2;right:104px;bottom:24px;padding:9px">跳躍</button><button id="collect" disabled>探索寶箱 F</button><div id="pad" role="group" aria-label="移動方向"><span></span><button type="button" data-direction="up" aria-label="向前">▲</button><span></span><button type="button" data-direction="left" aria-label="向左">◀</button><button type="button" data-direction="down" aria-label="向後">▼</button><button type="button" data-direction="right" aria-label="向右">▶</button></div><div id="joystick" class="movementDialA" role="img" aria-label="拖曳圓盤移動"><div id="stick"></div><span>▴</span><span>▴</span><span>▴</span><span>▴</span></div><div id="touchSafeB" aria-hidden="true"></div>
 <section id="touchEditorB" aria-labelledby="touchEditorTitleB" hidden>
   <h2 id="touchEditorTitleB">平板操作配置</h2>
   <div class="touchFieldsB">
@@ -590,7 +603,7 @@ body.raidFighting #raidQuiz{max-height:calc(100dvh - 160px)}
     <div id="plazaQuick" aria-label="快速短句"></div><button id="plazaInvite" type="button" hidden>召集冒險夥伴</button>
     <div id="plazaSendRow"><input id="plazaInput" aria-label="聊天訊息，最多 60 字" placeholder="輸入訊息（最多 60 字）" maxlength="120" autocomplete="off"><button id="plazaSend" type="submit">送出</button></div>
   </form>
-  <div><p id="plazaStatus" role="status"></p><p id="plazaRules">同班可見，老師可管理訊息。請友善發言，勿留電話、帳號或網址。</p></div>
+  <div><p id="plazaPolicy" hidden></p><p id="plazaStatus" role="status"></p><p id="plazaRules">同班可見，老師可管理訊息。請友善發言，勿留電話、帳號或網址。</p></div>
 </dialog>
 <div id="modal"><div id="panel"></div></div><div id="error"><strong id="loadTitle">尚未啟動 3D 遊戲</strong><p id="loadDetail">若此文字一直不變，代表啟動程式尚未執行。請將檔案部署至 HTTPS 網站，再用 Safari 或 Chrome 開啟正式網址。</p><button onclick="location.reload()">重新載入</button></div><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"}}</script>
 <script>
@@ -634,7 +647,7 @@ async function rpc(op,extra={}){
   }finally{clearTimeout(timer);}
 }
 const CLASS211='606', SEATS211=60, API211=''; // 教師可填入部署網址、班級及最大座號
-await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.8 beta ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';const waiting=setTimeout(()=>{by('msg21').textContent='已送出登入請求，正在等待雲端回覆…'},4000);try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.homeProtocol=j.homeProtocol;cloud.homeResearch=j.homeResearch;cloud.homeMail=j.homeMail;cloud.plazaProtocol=j.plazaProtocol;cloud.plazaSync=j.plazaSync;cloud.daily246=j.daily246;cloud.revival247=j.revival247;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}finally{clearTimeout(waiting)}}});
+await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.9 ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';const waiting=setTimeout(()=>{by('msg21').textContent='已送出登入請求，正在等待雲端回覆…'},4000);try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.homeProtocol=j.homeProtocol;cloud.homeResearch=j.homeResearch;cloud.homeMail=j.homeMail;cloud.plazaProtocol=j.plazaProtocol;cloud.plazaSync=j.plazaSync;cloud.daily246=j.daily246;cloud.revival247=j.revival247;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}finally{clearTimeout(waiting)}}});
 
 const test=document.createElement('canvas');const gl=test.getContext('webgl2')||test.getContext('webgl');if(!gl)throw new Error('此環境無法使用 WebGL');gl.getExtension('WEBGL_lose_context')?.loseContext();
 let T;
@@ -7359,26 +7372,41 @@ document.addEventListener('visibilitychange',updateRaidQuiz);
 
 const plazaDialog=$('plazaDialog'),plazaStream=$('plazaStream'),plazaInput=$('plazaInput');
 const plazaDate=new Intl.DateTimeFormat('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Taipei'});
-const plaza={tab:'chat',messages:[],honors:[],sequence:0,loaded:false,timer:0,readPending:false,writePending:false,retry:null,identity:'',blocked:'',unread:new Set(),cursor:null,failures:0,lastInput:performance.now(),queued:false};
+const plaza={tab:'chat',messages:[],honors:[],sequence:0,loaded:false,timer:0,readPending:false,writePending:false,retry:null,identity:'',blocked:'',unread:new Set(),cursor:null,failures:0,lastInput:performance.now(),queued:false,latency:0,settings:null};
 function plazaNode(tag,value){
   const element=document.createElement(tag);element.textContent=value;return element;
 }
 function plazaHonorText(item){
   return [item.titles?.length?'解鎖稱號「'+item.titles.join('、')+'」':'',item.text].filter(Boolean).join('｜');
 }
+function plazaAuthor(item){
+  return item.nickname||item.author;
+}
+function plazaAvatar(item){
+  const avatar=plazaNode('i',['🧙','🛡','🦉','🏹'][item.style]||'🧙');
+  avatar.className='plazaAvatar';avatar.setAttribute('aria-hidden','true');
+  return avatar;
+}
 function paintPlaza(force=false){
   const chat=plaza.tab==='chat',notice=plaza.tab==='notice',items=chat?plaza.messages:notice?plaza.notices||[]:plaza.honors;
   $('plazaChatTab').setAttribute('aria-pressed',String(chat));
   $('plazaHonorTab').setAttribute('aria-pressed',String(!chat&&!notice));
   $('plazaNoticeTab').setAttribute('aria-pressed',String(notice));
-  $('plazaInvite').hidden=cloud.plazaSync!==2||!raidArenaEnabled;
-  $('plazaCompose').hidden=!chat||!cloud.active||cloud.plazaProtocol!==1||plaza.identity===plaza.blocked;
+  const restricted=plaza.settings?.paused||plaza.settings?.mode==='off';
+  const quickOnly=plaza.settings?.mode==='quick';
+  $('plazaInvite').hidden=cloud.plazaSync!==2||!raidArenaEnabled||quickOnly;
+  $('plazaCompose').hidden=!chat||!cloud.active||cloud.plazaProtocol!==1||plaza.identity===plaza.blocked||restricted;
+  $('plazaSendRow').hidden=quickOnly;
+  for(const button of $('plazaQuick').children)button.disabled=plaza.writePending;
+  const policy=restricted?(plaza.settings?.mode==='off'?'老師已關閉班級聊天，仍可查看公告。':'老師已暫停全班發言。'):quickOnly?'本班目前只開放快捷語句。':'';
+  $('plazaPolicy').textContent=policy;
+  $('plazaPolicy').hidden=!policy;
   const featuredNotice=chat&&plaza.notices?.[0];
   const headline=featuredNotice||chat&&plaza.honors[0];
   $('plazaAnnouncement').hidden=!headline;
   if(headline)$('plazaAnnouncement').textContent=featuredNotice?'▣ 教師公告｜'+headline.text:'✦ 冒險快報｜'+headline.author+' '+plazaHonorText(headline);
   if(!plaza.loaded&&cloud.plazaProtocol===1)return;
-  const view=JSON.stringify([plaza.tab,items]);
+  const view=JSON.stringify([plaza.tab,items,plaza.blocked,plaza.settings?.mode]);
   if(!force&&plaza.view===view)return;
   const nearEnd=plazaStream.scrollHeight-plazaStream.scrollTop-plazaStream.clientHeight<55;
   const priorTop=plazaStream.scrollTop;
@@ -7388,7 +7416,9 @@ function paintPlaza(force=false){
     for(const item of items){
       const row=document.createElement('li');
       row.className=chat?(item.self?'plazaSelf':''):notice?'plazaNotice':'plazaHonor';
-      row.append(plazaNode('strong',item.author+(item.self?'（我）':'')),plazaNode('time',plazaDate.format(item.at)),plazaNode('p',chat||notice?item.text:plazaHonorText(item)));
+      const author=plazaNode('strong',plazaAuthor(item)+(item.self?'（我）':''));
+      if(chat)author.prepend(plazaAvatar(item));
+      row.append(author,plazaNode('time',plazaDate.format(item.at)),plazaNode('p',chat||notice?item.text:plazaHonorText(item)));
       if(chat&&cloud.plazaSync===2){
         const tools=document.createElement('div');tools.className='plazaActions';
         if(item.type==='invite'&&raidArenaEnabled){
@@ -7429,7 +7459,7 @@ function plazaSession(){
   plaza.sequence++;plaza.identity=identity;plaza.loaded=false;plaza.queued=false;
   plaza.messages=[];plaza.honors=[];plaza.notices=[];plaza.unread.clear();
   clearPlazaBubbles();
-  plaza.cursor=null;plaza.retry=null;plaza.writePending=false;plaza.honorsAt=0;
+  plaza.cursor=null;plaza.retry=null;plaza.writePending=false;plaza.honorsAt=0;plaza.latency=0;plaza.settings=null;
   plaza.failures=0;plaza.view=null;plazaInput.value='';$('plazaSend').disabled=false;
   if(!identity||identity!==plaza.blocked)plaza.blocked='';
   if(plazaDialog.open)plazaStream.replaceChildren(plazaNode('p','正在讀取班級廣場…'));
@@ -7443,11 +7473,12 @@ function schedulePlaza(delay){
   if(plazaReadAllowed())plaza.timer=setTimeout(refreshPlaza,delay);
 }
 function plazaDelay(){
-  const normal=plazaDialog.open?7500:raidQuizRun&&!raidQuizRun.finished?25000:performance.now()-plaza.lastInput>90000?45000:17000;
-  return plaza.failures?Math.min(120000,normal*2**Math.min(plaza.failures,4)):normal;
+  const normal=plazaDialog.open?2500:raidQuizRun&&!raidQuizRun.finished?25000:performance.now()-plaza.lastInput>90000?45000:5000;
+  const delay=plaza.latency>2000?Math.max(normal,Math.min(30000,plaza.latency*2)):normal;
+  return (plaza.failures?Math.min(120000,delay*2**Math.min(plaza.failures,4)):delay)+Math.random()*400;
 }
 function plazaMessageKey(message){
-  return message.author+'|'+message.id;
+  return (message.seat||message.author)+'|'+message.id;
 }
 function mergePlaza(result){
   const prior=new Set(plaza.messages.map(plazaMessageKey));
@@ -7476,11 +7507,17 @@ async function refreshPlaza(force=false){
   if(plaza.readPending){if(force)plaza.queued=true;return}
   clearTimeout(plaza.timer);plaza.timer=0;
   const session=plaza.sequence,honors=force||Date.now()-plaza.honorsAt>45000;
+  const started=performance.now();
   plaza.readPending=true;
   try{
     const result=await rpc('plazaList',{honors,...(cloud.plazaSync===2?{sync:2,after:plaza.cursor}:{})});
     if(session!==plaza.sequence||plazaIdentity()!==plaza.identity)return;
+    const latency=performance.now()-started;
+    plaza.latency=plaza.latency?plaza.latency*.75+latency*.25:latency;
+    const settingsChanged=!!plaza.cursor&&plaza.settings?.retentionDays!==result.settings?.retentionDays;
+    if(result.settings)plaza.settings=result.settings;
     mergePlaza(result);
+    if(settingsChanged){plaza.cursor=null;plaza.queued=true}
     if(honors){plaza.honors=result.honors||[];plaza.honorsAt=Date.now()}
     if(Array.isArray(result.notices))plaza.notices=result.notices;
     plaza.loaded=true;plaza.failures=0;
@@ -7490,7 +7527,7 @@ async function refreshPlaza(force=false){
     }
   }catch(error){
     if(session===plaza.sequence){
-      if(error.kind==='plaza-auth'||/帳號或通行碼錯誤|帳號已停用/.test(error.message||'')){
+      if(error.kind==='plaza-disabled'||error.kind==='plaza-auth'||/帳號或通行碼錯誤|帳號已停用/.test(error.message||'')){
         plaza.blocked=plaza.identity;plaza.messages=[];plaza.honors=[];plaza.notices=[];
         plaza.unread.clear();plaza.cursor=null;plaza.retry=null;plazaInput.value='';
         plaza.loaded=true;publishPlaza();
@@ -7528,6 +7565,7 @@ function updatePlazaBubbles(prior){
   for(const {key,item,scope} of positions.sort((a,b)=>a.distance-b.distance).slice(0,Math.max(0,3-plazaBubbles.size))){
     const text=Array.from(item.text);
     const node=plazaNode('span',text.slice(0,16).join('')+(text.length>16?'…':''));
+    node.title=plazaAuthor(item);
     $('plazaBubbles').append(node);
     plazaBubbles.set(key,{node,scope,seat:item.seat,expires:performance.now()+5000});
   }
@@ -7615,8 +7653,10 @@ function syncPlazaHud(){
       const notices=(plaza.notices||[]).map(item=>({...item,kind:'notice'}));
       const rows=[...messages,...honors,...notices].filter(item=>plazaChannel==='all'||plazaChannel===item.kind).sort((a,b)=>b.at-a.at).slice(0,limit).reverse();
       $('plazaHudLines').replaceChildren(...rows.map(item=>{
-        const icon=item.kind==='notice'?'▣ 教師公告':item.kind==='honor'?'✦ 冒險快報':item.author;
-        const line=plazaNode('span',icon+'　'+item.text);line.dataset.kind=item.kind;return line;
+        const icon=item.kind==='notice'?'▣ 教師公告':item.kind==='honor'?'✦ 冒險快報':plazaAuthor(item);
+        const line=plazaNode('span',icon+'　'+item.text);line.dataset.kind=item.kind;
+        if(item.kind==='chat')line.prepend(plazaAvatar(item));
+        return line;
       }));
       plazaHudNeedsLayout=true;
     }
@@ -7640,6 +7680,7 @@ function openPlaza(requestedTab){
   if(!plaza.loaded)plazaStream.replaceChildren(plazaNode('p','正在讀取班級廣場…'));
   $('plazaStatus').textContent='';
   plazaDialog.showModal();fitPlazaVisualViewport();
+  if(plaza.blocked===plaza.identity&&plaza.identity){plaza.blocked='';plaza.failures=0;}
   $('plazaClose').focus({preventScroll:true});
   paintPlaza(true);
   publishPlaza();
@@ -7663,35 +7704,46 @@ for(const [id,tab] of [['plazaChatTab','chat'],['plazaHonorTab','honor'],['plaza
 }
 for(const text of ['👍 做得好','🎉 恭喜解鎖！','一起加油！','謝謝你的幫忙','一起挑戰齊先生！','可以一起想這題嗎？']){
   const button=plazaNode('button',text);button.type='button';
-  button.onclick=()=>{plazaInput.value=text;plazaInput.focus()};
+  button.onclick=()=>sendPlaza('chat',text);
   $('plazaQuick').append(button);
 }
 function fitPlazaVisualViewport(){
   if(!plazaDialog.open||!window.visualViewport)return;
   const viewport=window.visualViewport;
   plazaDialog.style.top=(viewport.offsetTop+viewport.height/2)+'px';
+  plazaDialog.style.setProperty('--plaza-vv-height',viewport.height+'px');
+  plazaDialog.classList.toggle('plazaKeyboard',viewport.height<420);
 }
 for(const type of ['resize','scroll'])window.visualViewport?.addEventListener(type,fitPlazaVisualViewport);
 $('plazaCompose').onsubmit=e=>{e.preventDefault();sendPlaza('chat')};
 $('plazaInvite').onclick=()=>sendPlaza('invite');
-async function sendPlaza(type){
-  if(plaza.writePending||cloud.plazaProtocol!==1||plaza.identity===plaza.blocked)return;
-  const text=type==='invite'?'一起前往智慧王者競技場！':plazaInput.value.trim();
+async function sendPlaza(type,quickText){
+  if(plaza.writePending||cloud.plazaProtocol!==1||plaza.identity===plaza.blocked||raidQuizRun&&!raidQuizRun.finished)return;
+  const text=type==='invite'?'一起前往智慧王者競技場！':quickText??plazaInput.value.trim();
   if(!text||Array.from(text).length>60){$('plazaStatus').textContent='請輸入 1 至 60 字。';return}
   if(plaza.retry?.text!==text||plaza.retry?.type!==type)plaza.retry={text,type,nonce:crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-p'};
   const session=plaza.sequence;
-  plaza.writePending=true;$('plazaSend').disabled=true;$('plazaStatus').textContent='送出中…';
+  plaza.writePending=true;$('plazaSend').disabled=true;$('plazaStatus').textContent='送出中…';paintPlaza();
   try{
     const result=await rpc('plazaSend',plaza.retry);
     if(session!==plaza.sequence||plazaIdentity()!==plaza.identity)return;
     if(!result.ok)throw Error(result.message||'訊息尚未送出。');
     if(plazaInput.value.trim()===text)plazaInput.value='';
     plaza.retry=null;
-    $('plazaStatus').textContent='已送出。';
+    $('plazaSend').textContent='送出';$('plazaStatus').textContent='已送出。';
     await refreshPlaza(true);
   }catch(error){
-    if(session===plaza.sequence)$('plazaStatus').textContent=error.message||'暫時無法送出，請重試。';
-  }finally{if(session===plaza.sequence){plaza.writePending=false;$('plazaSend').disabled=false}}
+    if(session===plaza.sequence){
+      const status=$('plazaStatus');
+      status.textContent=error.message||'暫時無法送出。';
+      if(error.kind==='plaza-restricted')void refreshPlaza(true);
+      if(plaza.retry&&error.kind!=='plaza-auth'){
+        const retry=plazaNode('button','重試');retry.type='button';
+        retry.onclick=()=>sendPlaza(type,text);
+        status.append(' ',retry);
+      }
+    }
+  }finally{if(session===plaza.sequence){plaza.writePending=false;$('plazaSend').disabled=false;paintPlaza()}}
 };
 $('raidMoveMode').onchange=e=>{
   resetTouchInputB();
