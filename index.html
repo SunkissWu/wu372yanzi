@@ -7461,15 +7461,19 @@ function plazaSession(){
   clearPlazaBubbles();
   plaza.cursor=null;plaza.retry=null;plaza.writePending=false;plaza.honorsAt=0;plaza.latency=0;plaza.settings=null;
   plaza.failures=0;plaza.view=null;plazaInput.value='';$('plazaSend').disabled=false;
+  const status=$('plazaStatus');delete status.dataset.readError;status.textContent='';
   if(!identity||identity!==plaza.blocked)plaza.blocked='';
   if(plazaDialog.open)plazaStream.replaceChildren(plazaNode('p','正在讀取班級廣場…'));
   publishPlaza();
 }
 function plazaReadAllowed(){
-  return plaza.identity&&plaza.identity!==plaza.blocked&&!document.hidden;
+  return plaza.identity&&plaza.identity!==plaza.blocked&&!document.hidden&&navigator.onLine;
+}
+function stopPlazaTimer(){
+  clearTimeout(plaza.timer);plaza.timer=0;
 }
 function schedulePlaza(delay){
-  clearTimeout(plaza.timer);plaza.timer=0;
+  stopPlazaTimer();
   if(plazaReadAllowed())plaza.timer=setTimeout(refreshPlaza,delay);
 }
 function plazaDelay(){
@@ -7490,7 +7494,8 @@ function mergePlaza(result){
     for(const [key,item] of merged)if(!visible.has(item.id))merged.delete(key);
   }
   plaza.messages=[...merged.values()].sort((a,b)=>a.at-b.at||String(a.id).localeCompare(String(b.id))).slice(-60);
-  for(const id of plaza.unread)if(!merged.has(id))plaza.unread.delete(id);
+  const retained=new Set(plaza.messages.map(plazaMessageKey));
+  for(const id of plaza.unread)if(!retained.has(id))plaza.unread.delete(id);
   if(plaza.loaded&&!(plazaDialog.open&&plaza.tab==='chat')){
     for(const item of plaza.messages)if(!item.self&&!prior.has(plazaMessageKey(item)))plaza.unread.add(plazaMessageKey(item));
   }
@@ -7505,8 +7510,9 @@ async function refreshPlaza(force=false){
   plazaSession();
   if(!plazaReadAllowed())return;
   if(plaza.readPending){if(force)plaza.queued=true;return}
-  clearTimeout(plaza.timer);plaza.timer=0;
-  const session=plaza.sequence,honors=force||Date.now()-plaza.honorsAt>45000;
+  stopPlazaTimer();
+  const session=plaza.sequence;
+  const honors=Date.now()-plaza.honorsAt>45000||(force&&plazaDialog.open&&plaza.tab==='honor');
   const started=performance.now();
   plaza.readPending=true;
   try{
@@ -7533,8 +7539,11 @@ async function refreshPlaza(force=false){
         plaza.loaded=true;publishPlaza();
       }
       plaza.failures++;
-      $('plazaStatus').dataset.readError='1';
-      $('plazaStatus').textContent=error.message||'暫時讀取不到廣場。';
+      if(!plaza.writePending&&!plaza.retry){
+        const status=$('plazaStatus');
+        status.dataset.readError='1';
+        status.textContent=error.message||'暫時讀取不到廣場。';
+      }
     }
   }finally{
     plaza.readPending=false;
@@ -7587,6 +7596,7 @@ function tickPlazaBubbles(){
 const plazaHud=$('plazaHud'),plazaHudPreference=$('plazaHudPref');
 const plazaHudModes=['full','compact','unread','off'],plazaChannels=['all','chat','honor','notice'];
 let plazaHudMode='full',plazaChannel='all',plazaHudFolded=false,plazaHudState='',plazaHudNeedsLayout=true;
+let plazaHudContentDirty=true,plazaHudContent='';
 try{
   const saved=localStorage.getItem('wisdom.plazaHud.2');
   if(plazaHudModes.includes(saved))plazaHudMode=saved;
@@ -7633,37 +7643,55 @@ function layoutPlazaHud(){
 }
 function syncPlazaHud(){
   const fighting=!!raidQuizRun;
+  const activeFight=fighting&&!raidQuizRun.finished;
   const blocked=modal||menuOpen()||!editor219.hidden||!!ratioRunB||!!touchDraftB||plazaDialog.open||
     !!raidRun&&(raidRun.exhibit.scene.visible||!$('raidNotice').hidden||!raidQuiz.hidden&&!fighting);
   const phase=fighting?'battle':raidRun?'arena':room217?'home':'world';
-  const key=[phase,blocked,plazaHudMode,plazaChannel,plazaHudFolded,plaza.loaded,plaza.blocked,plaza.unread.size,plaza.identity].join('|');
-  if(key!==plazaHudState){
+  const key=[phase,activeFight,blocked,plazaHudMode,plazaChannel,plazaHudFolded,plaza.loaded,plaza.blocked,plaza.unread.size,plaza.identity].join('|');
+  const layoutChanged=key!==plazaHudState;
+  if(layoutChanged||plazaHudContentDirty){
     plazaHudState=key;
+    plazaHudContentDirty=false;
     const count=plaza.unread.size;
     const hide=blocked||!plaza.identity||plaza.blocked===plaza.identity||plazaHudMode==='off'||(fighting||plazaHudMode==='unread')&&!count;
-    plazaHud.hidden=hide;
+    if(layoutChanged)plazaHud.hidden=hide;
     if(!hide){
-      $('plazaUnread').textContent=count?String(count):'';
-      $('plazaHudOpen').disabled=fighting&&!raidQuizRun.finished;
       const minimal=fighting||plazaHudMode==='unread';
-      $('plazaHudFold').hidden=minimal;
+      if(layoutChanged){
+        $('plazaUnread').textContent=count?String(count):'';
+        $('plazaHudOpen').disabled=activeFight;
+        $('plazaHudFold').hidden=minimal;
+      }
       const limit=minimal||plazaHudFolded?0:plazaHudMode==='compact'?1:3;
-      const messages=plaza.messages.map(item=>({...item,kind:'chat'}));
-      const honors=plaza.honors.filter(item=>item.type!=='notice').map(item=>({...item,kind:'honor',text:plazaHonorText(item)}));
-      const notices=(plaza.notices||[]).map(item=>({...item,kind:'notice'}));
-      const rows=[...messages,...honors,...notices].filter(item=>plazaChannel==='all'||plazaChannel===item.kind).sort((a,b)=>b.at-a.at).slice(0,limit).reverse();
-      $('plazaHudLines').replaceChildren(...rows.map(item=>{
-        const icon=item.kind==='notice'?'▣ 教師公告':item.kind==='honor'?'✦ 冒險快報':plazaAuthor(item);
-        const line=plazaNode('span',icon+'　'+item.text);line.dataset.kind=item.kind;
-        if(item.kind==='chat')line.prepend(plazaAvatar(item));
-        return line;
-      }));
-      plazaHudNeedsLayout=true;
+      const rows=[];
+      if(limit){
+        if(plazaChannel==='all'||plazaChannel==='chat'){
+          for(const item of plaza.messages)rows.push({kind:'chat',at:item.at,text:plazaAuthor(item)+'　'+item.text,style:item.style});
+        }
+        if(plazaChannel==='all'||plazaChannel==='honor'){
+          for(const item of plaza.honors)if(item.type!=='notice')rows.push({kind:'honor',at:item.at,text:'✦ 冒險快報　'+plazaHonorText(item)});
+        }
+        if(plazaChannel==='all'||plazaChannel==='notice'){
+          for(const item of plaza.notices||[])rows.push({kind:'notice',at:item.at,text:'▣ 教師公告　'+item.text});
+        }
+      }
+      const visible=rows.sort((a,b)=>b.at-a.at).slice(0,limit).reverse();
+      const content=JSON.stringify(visible);
+      if(content!==plazaHudContent){
+        plazaHudContent=content;
+        $('plazaHudLines').replaceChildren(...visible.map(item=>{
+          const line=plazaNode('span',item.text);line.dataset.kind=item.kind;
+          if(item.kind==='chat')line.prepend(plazaAvatar(item));
+          return line;
+        }));
+        plazaHudNeedsLayout=true;
+      }
+      if(layoutChanged)plazaHudNeedsLayout=true;
     }
   }
   if(!plazaHud.hidden&&plazaHudNeedsLayout)layoutPlazaHud();
 }
-document.addEventListener('plaza-update',()=>{plazaHudState=''});
+document.addEventListener('plaza-update',()=>{plazaHudContentDirty=true});
 const plazaLayoutObserver=new ResizeObserver(()=>{plazaHudNeedsLayout=true});
 for(const id of ['touchSafeB','joystick','pad','raidStick','raidMove','raidQuiz','action','skillBtn','interaction225','social224','mathEntry240']){
   const node=$(id);if(node)plazaLayoutObserver.observe(node);
@@ -7678,7 +7706,9 @@ function openPlaza(requestedTab){
   plazaSession();plaza.tab=plazaChannels.includes(requestedTab)&&requestedTab!=='all'?requestedTab:'chat';
   if(plaza.tab==='chat')plaza.unread.clear();
   if(!plaza.loaded)plazaStream.replaceChildren(plazaNode('p','正在讀取班級廣場…'));
-  $('plazaStatus').textContent='';
+  if(!plaza.retry&&!plaza.writePending){
+    const status=$('plazaStatus');delete status.dataset.readError;status.textContent='';
+  }
   plazaDialog.showModal();fitPlazaVisualViewport();
   if(plaza.blocked===plaza.identity&&plaza.identity){plaza.blocked='';plaza.failures=0;}
   $('plazaClose').focus({preventScroll:true});
@@ -7693,10 +7723,11 @@ plazaDialog.addEventListener('close',()=>{
   publishPlaza();
 });
 plazaDialog.addEventListener('keydown',e=>e.stopPropagation());
-document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(plaza.timer);plaza.timer=0}else refreshPlaza(true)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlazaTimer();else refreshPlaza(true)});
 for(const type of ['pointerdown','keydown'])addEventListener(type,()=>{plaza.lastInput=performance.now()},true);
 addEventListener('online',()=>{plaza.failures=0;refreshPlaza(true)});
-addEventListener('pagehide',()=>{clearTimeout(plaza.timer);plaza.timer=0});
+addEventListener('offline',stopPlazaTimer);
+addEventListener('pagehide',stopPlazaTimer);
 addEventListener('pageshow',()=>refreshPlaza(true));
 plazaSession();schedulePlaza(0);
 for(const [id,tab] of [['plazaChatTab','chat'],['plazaHonorTab','honor'],['plazaNoticeTab','notice']]){
@@ -7723,7 +7754,10 @@ async function sendPlaza(type,quickText){
   if(!text||Array.from(text).length>60){$('plazaStatus').textContent='請輸入 1 至 60 字。';return}
   if(plaza.retry?.text!==text||plaza.retry?.type!==type)plaza.retry={text,type,nonce:crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-p'};
   const session=plaza.sequence;
-  plaza.writePending=true;$('plazaSend').disabled=true;$('plazaStatus').textContent='送出中…';paintPlaza();
+  const status=$('plazaStatus');
+  delete status.dataset.readError;
+  status.textContent='送出中…';
+  plaza.writePending=true;$('plazaSend').disabled=true;paintPlaza();
   try{
     const result=await rpc('plazaSend',plaza.retry);
     if(session!==plaza.sequence||plazaIdentity()!==plaza.identity)return;
