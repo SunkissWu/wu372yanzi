@@ -647,7 +647,7 @@ async function rpc(op,extra={}){
   }finally{clearTimeout(timer);}
 }
 const CLASS211='606', SEATS211=60, API211=''; // 教師可填入部署網址、班級及最大座號
-await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.9 ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p><a href="./courtyard-preview/" style="color:#ffe5a1">試玩智慧庭院・免登入</a></p><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';const waiting=setTimeout(()=>{by('msg21').textContent='已送出登入請求，正在等待雲端回覆…'},4000);try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.homeProtocol=j.homeProtocol;cloud.homeResearch=j.homeResearch;cloud.homeMail=j.homeMail;cloud.plazaProtocol=j.plazaProtocol;cloud.plazaSync=j.plazaSync;cloud.daily246=j.daily246;cloud.revival247=j.revival247;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}finally{clearTimeout(waiting)}}});
+await new Promise(resolve=>{const el=document.createElement('div');el.id='login21';el.innerHTML=`<section><h1>齊思傳說：智慧之境</h1><p>V2.2.41.9 ・ 晨光森語</p><details id="config211"><summary>教師連線設定</summary><label>班級雲端網址<input id="api21" type="url" placeholder="Apps Script /exec"></label><label>班級代碼<input id="class211" maxlength="12"></label></details><label>座號<select id="seat211" style="width:100%;padding:10px;font-size:16px"></select></label><label id="codeLabel211">個人通行碼<input id="code21" type="password" autocomplete="current-password"></label><div id="first211" hidden><label>新通行碼（8–32 位英數字）<input id="new211" type="password" autocomplete="new-password"></label><label>再次輸入<input id="confirm211" type="password" autocomplete="new-password"></label></div><label class="check21"><input id="import21" type="checkbox">僅在自己的裝置：首次登入且沒有雲端存檔時匯入訪客進度</label><button id="enter21">登入冒險</button><button id="toggle211">首次登入／教師重設後啟用</button><button id="guest21">訪客遊玩（僅本機）</button><p><a href="./courtyard-preview/" style="color:#ffe5a1">試玩智慧庭院・免登入</a></p><p id="msg21" role="status">忘記通行碼請聯絡老師。共用平板請儲存並登出。</p></section>`;document.body.append(el);const by=id=>document.getElementById(id);const params=new URLSearchParams(location.search);let first=false;try{by('api21').value=API211||params.get('api')||localStorage.getItem('wisdomApi21')||'';by('class211').value=params.get('class')||localStorage.getItem('wisdomClass211')||CLASS211}catch{};if(!by('api21').value)by('config211').open=true;for(let i=1;i<=SEATS211;i++){const o=document.createElement('option');o.value=String(i).padStart(2,'0');o.textContent=i+' 號';by('seat211').append(o)}function mode(v){first=v;by('first211').hidden=!v;by('codeLabel211').firstChild.nodeValue=v?'教師發放的一次性驗證碼':'個人通行碼';by('enter21').textContent=v?'設定通行碼並登入':'登入冒險';by('toggle211').textContent=v?'返回一般登入':'首次登入／教師重設後啟用';by('code21').value='';by('new211').value='';by('confirm211').value=''}by('toggle211').onclick=()=>mode(!first);by('guest21').onclick=()=>{el.remove();resolve()};by('enter21').onclick=async()=>{cloud.api=by('api21').value.trim();const cls=by('class211').value.trim();cloud.id=cls+'-'+by('seat211').value;cloud.code=by('code21').value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(cloud.api)||! /^[A-Za-z0-9]{1,12}$/.test(cls)||!cloud.code){by('msg21').textContent='請確認班級、部署網址及通行碼。';return}const np=by('new211').value;if(first&&(!/^[A-Za-z0-9]{8,32}$/.test(np)||np!==by('confirm211').value||np===cloud.code)){by('msg21').textContent='新通行碼須為 8–32 位英數字、與驗證碼不同，且兩次一致。';return}for(const id of ['enter21','guest21','toggle211'])by(id).disabled=true;by('msg21').textContent='正在驗證…';const waiting=setTimeout(()=>{by('msg21').textContent='已送出登入請求，正在等待雲端回覆…'},4000);try{const j=await rpc(first?'activate':'load',first?{newCode:np}:{});if(first)cloud.code=np;cloud.rev=j.rev;cloud.remote=j.state;cloud.homeProtocol=j.homeProtocol;cloud.home2PilotChoice=j.home2PilotChoice;cloud.homeResearch=j.homeResearch;cloud.homeMail=j.homeMail;cloud.plazaProtocol=j.plazaProtocol;cloud.plazaSync=j.plazaSync;cloud.daily246=j.daily246;cloud.revival247=j.revival247;cloud.importGuest=by('import21').checked&&!j.state;cloud.active=true;try{localStorage.setItem('wisdomApi21',cloud.api);localStorage.setItem('wisdomClass211',cls)}catch{}el.remove();resolve()}catch(e){by('msg21').textContent=e.message;for(const id of ['enter21','guest21','toggle211'])by(id).disabled=false}finally{clearTimeout(waiting)}}});
 
 const test=document.createElement('canvas');const gl=test.getContext('webgl2')||test.getContext('webgl');if(!gl)throw new Error('此環境無法使用 WebGL');gl.getExtension('WEBGL_lose_context')?.loseContext();
 let T;
@@ -4249,27 +4249,41 @@ function homeUpgradePanelA(){
     if(homeUpgradeSavingA)return;
     homeUpgradeSavingA=true;
     status.textContent='正在儲存房屋設定…';
-    const previous=home216.phaseA,dirty=cloud.dirty;
+    const previous=home216.phaseA;
     buttons.forEach(b=>b.disabled=true);
-    home216.phaseA=next;
     if(cloud.active){
-      cloud.dirty=true;
-      if(!await syncHomeCloud21(text=>status.textContent=text)){
-        if(previous)home216.phaseA=previous;else delete home216.phaseA;
-        cloud.dirty=dirty;
+      try{
+        if(cloud.pendingSave&&!await cloud.pendingSave)throw Error('上一筆存檔尚未完成，請重試。');
+        if(cloud.conflict||cloud.busy)throw Error('目前無法更新房屋設定，請重新登入。');
+        cloud.busy=true;
+        const request=rpc(next?'home2Write':'home2Restore',{
+          rev:cloud.rev,phaseA:next,expected:cloud.home2PilotChoice??null
+        }).finally(()=>{cloud.busy=false;cloud.pendingSave=null;});
+        cloud.pendingSave=request.then(()=>true,()=>false);
+        const result=await request;
+        cloud.home2PilotChoice=result.choice;
+        if(result.phaseA)home216.phaseA=result.phaseA;
+        else delete home216.phaseA;
+      }catch(error){
         homeUpgradeSavingA=false;
         buttons.forEach(b=>b.disabled=b.dataset.homeDisabled==='1');
-        status.textContent=cloud.conflict?'另一裝置已有較新存檔，請重新登入。':'雲端儲存未確認，請重試。';
+        status.textContent=error.message;
         return;
       }
     }else{
+      home216.phaseA=next;
       try{localStorage.setItem('wisdomRPGv1',JSON.stringify(state));}
       catch{if(previous)home216.phaseA=previous;else delete home216.phaseA;homeUpgradeSavingA=false;buttons.forEach(b=>b.disabled=b.dataset.homeDisabled==='1');status.textContent='本機儲存未完成。';return;}
     }
     homeUpgradeSavingA=false;
     buildHome216();
-    if(room217?.own){room217.annex=next.annex;buildRoom217(home216);}
-    toast(next.annex&&!config.annex?'側房已擴建並儲存':'房屋外觀已儲存');
+    if(room217?.own){room217.annex=homePhaseA(home216).annex;
+      if(!room217.annex&&player.position.x>104.8){
+        player.position.set(100,0,1.8);
+        petGroup221.position.copy(player.position);
+      }
+      buildRoom217(home216);}
+    toast(!next?'已還原試行前的房屋設定':next.annex&&!config.annex?'側房已擴建並儲存':'房屋外觀已儲存');
     if(status.isConnected)homeUpgradePanelA();
   }
   function add(label,disabled,callback){
@@ -4278,6 +4292,13 @@ function homeUpgradePanelA(){
   }
   for(const [id,label] of Object.entries(homeExteriorsA))add(label,!compatible||config.exterior===id,()=>change({...config,exterior:id}));
   add(config.annex?'已擴建一間側房':'免費擴建一間側房',!compatible||config.annex,()=>change({...config,annex:true}));
+
+  if(cloud.active&&compatible){
+    const note=document.createElement('p');
+    note.textContent='試行側房開放走動。請將家具留在原有室內。';
+    a.append(note);
+    add('還原試行前的房屋設定',!cloud.home2PilotChoice,()=>change(null));
+  }
   a.append(status);action221(a,'返回家園',false,homePanel216);
 }
 function buildForestHomeB(g,h){
@@ -4752,7 +4773,7 @@ function homeFootprintA(f,[x,z,rot]){
 }
 function homePlacementAllowedA(id,pose,pending){
   const f=furnitureGroups219.get(id),[x,z,hx,hz]=homeFootprintA(f,pose);
-  if(x-hx < -4.85||x+hx> (room217.annex?9.85:4.85)||Math.abs(z)+hz>3.85)return false;
+  if(x-hx < -4.85||x+hx> (room217.annex&&!(cloud.active&&cloud.home2PilotChoice?.annex)?9.85:4.85)||Math.abs(z)+hz>3.85)return false;
   // Keep the annex doorway and its approach clear.
   if(room217.annex&&x-hx<5.65&&x+hx>4.35)return false;
   if(id==='rug')return true;
