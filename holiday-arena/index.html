@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>晨光假期擂台｜齊思傳說</title>
+<link rel="stylesheet" href="arena.css">
+<script type="module" src="arena.mjs"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="遊戲"><a href="../">← 回到智慧之境</a><span>齊思傳說</span></nav>
+  <header>
+    <div><p class="eyebrow">晨霧城鎮 · 假期活動</p><h1>晨光假期擂台</h1><p>兩位冒險者，共用一台裝置。先搶答、想清楚，再選答案。</p></div>
+    <div class="crest" aria-hidden="true">✦</div>
+  </header>
+  <section class="players" aria-label="雙方狀態">
+    <article class="player leaf"><h2>森林隊</h2><p id="p0"></p></article>
+    <article class="player sky"><h2>晨空隊</h2><p id="p1"></p></article>
+  </section>
+  <section class="board" aria-labelledby="title">
+    <p id="caption" class="eyebrow"></p><h2 id="title" tabindex="-1"></h2>
+    <div id="actions" class="actions"></div>
+    <p id="message" role="status" aria-live="polite"></p>
+  </section>
+  <details>
+    <summary>活動道具與巡守規則</summary>
+    <ul>
+      <li>雙方同意才開戰。森林隊按 Q、晨空隊按 P，也可點畫面上的按鈕。</li>
+      <li>每場 7 題。先搶到答題權的人答錯，對手可以補答。</li>
+      <li>勝方可撿取一件擂台借用裝備。平手不掉落，活動徽章也不會掉落。</li>
+      <li>同一隊連續三次邀戰被拒，巡守員會出面追緝並暫停該隊邀戰。完成三道和解委託可解除。</li>
+      <li>完成一場比試或三題巡守練習，可獲得「晨光假期徽章」。紀念品和活動進度只保存在這個瀏覽器。</li>
+    </ul>
+  </details>
+  <footer>不用登入 · 適合面對面一起玩</footer>
+</main>
+<noscript>這個活動需要啟用 JavaScript。</noscript>
+</body>
+</html>
